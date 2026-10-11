@@ -27,7 +27,7 @@ measurement/
     extended-fixture/    same seven-frame fixture on WebView 145 (research image) and stock WebView 133 (`stock/`) (§3.2, §3.5, Table 9)
     base-fixture/        two-frame fixture, framework callback + standalone collector, full extras (§3.2 counts 191/164/93/11)
 gate/
-  patches/               OS-side patches (reference table, authenticated delivery) and content_shell stamp patches
+  patches/               OS-side patch for authenticated delivery (a delta against the reference-table build, whose source is not included) and the content_shell committed-origin stamp patch
   impersonator/          zero-permission impersonating application (manifest, activity)
   harness/               shell harnesses for each gate experiment
   logs/                  per-condition logs for §6 (see map below)
@@ -60,8 +60,8 @@ cost/                    component timing samples cited in §5
 | §6.2 Table 4 non-tuple through the gate (S `null`, D host-inherited; {P} vs {P,H}) and the Evidence-trace excerpt | `gate/logs/nontuple_gate_e3_out.txt`, `nontuple_gate_e3_run.log`, `nontuple_gate_e3_origin_log.jsonl`, harness `gate/harness/e3.sh` | `mint [MARKS] … org=null`, `mint [MARKD] … org=http://127.0.0.1:8900`; decisions under both approved sets |
 | §6.3 Table 5 lifetime (immutable admit after navigation; live `stale`) | `gate/logs/binding_lifetime_b1b2_out.txt` (section B2), harness `gate/harness/b1b2.sh` | `decision=stale-navigated` for live after P→P′ and P→Q |
 | §6.3 preparation/finalization pair (navigation between arm and commit aborts issuance) | `gate/logs/finalization_race_out.txt`, harness `gate/harness/e4.sh` | control: minted and admitted; race: `SRCREF-COMMIT-ABORT`, 0 mints, later call `unknown` |
-| §6.3 in-place change: snapshot transmitted; live re-check did not detect the mutation (one mutated, one unmutated case) | `gate/logs/inplace_f1_out.txt`, harness `gate/harness/f1.sh` | approved digests vs transmitted digests; the node-id keyed re-check results |
-| §6.3 desktop: in-place leaves `loaderId`/`backendDOMNodeId` unchanged; stale ref rejected before refresh, string reused after | `measurement/desktop/mcp-join-click/result.json`, `run.log` | `Ref … not found` before refresh; same ref string after |
+| §6.3 in-place change: snapshot transmitted; live re-check did not detect the mutation (one mutated, one unmutated case) | `gate/logs/inplace_f1_out.txt`, harness `gate/harness/f1.sh` | approved digests vs transmitted digests; the live reference is admitted in the mutated case (no re-check diagnostics are logged) |
+| §6.3 desktop: in-place leaves origin, `frameId`, `loaderId` unchanged; stale ref rejected before refresh, string reused after | `measurement/desktop/mcp-join-click/result.json`, `run.log` | `Ref … not found` before refresh; same ref string after |
 | §6.4 Table 6 authenticated delivery (T1 admit; T2 impersonator `unauthenticated-stamp`; T3 check off admit; T4 wrong cert withheld) | `gate/logs/authenticated_stamp_e2_out.txt`, `authenticated_stamp_e2_run.log`, harness `gate/harness/e2.sh`, app `gate/impersonator/` | `src=com.example.impersonator|<uid>|<cert>|…` vs `src=org.chromium.content_shell_apk|…`; `transmit=-` for withheld rows |
 | §6.2 "re-selecting P costs one extra broker request" (removed from v2 body; kept for completeness) | `gate/logs/recovery_cprime_out.txt` | direct-Q gate on/off and recovery rows |
 | Limitations: pilot 0 of 24 | `live-pilot/f2_out.txt`, `f2.sh`, `parse.py`; 8/8 pilot in `gate/logs/recovery_cprime_out.txt` | per-style `Q-selected=0/6` |
@@ -74,7 +74,7 @@ cost/                    component timing samples cited in §5
 - Stock Android collector (A3): install the public-API accessibility service from the base-fixture collector source (`standalone_WebOriginDumpService.java`), serve `extended-fixture/{host,a,b}` with `srv.py` on ports 8900–8902, `adb reverse` them, and run `f3e1.sh` on a stock `google_apis` Android 16 AVD with System WebView Shell. Expected: the counts in Table 9, column "Ext. A3".
 - AgentDojo proxy: in an environment with `agentdojo` v1 installed, `python measure_b1.py` and `python measure_b1b.py` (re-run outputs are included).
 - Offline policy function: `javac S1.java && java S1`.
-- Gate experiments require the modified AOSP image and the patched `content_shell`; the patches are included as applied diffs and the harness scripts show every property and command used. Logs are included for every condition in the paper.
+- Gate experiments require the modified AOSP image and the patched `content_shell`; the two deltas (authenticated delivery, committed-origin stamp) are included as applied diffs, the base reference-table, broker, and provider sources are not, and the harness scripts show every property and command used. Logs are included for every condition in the paper.
 
 ## 5. What is not claimed
 
