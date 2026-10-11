@@ -1,5 +1,5 @@
-f872448deb57a7c68fb112cd431a520ecaf974665dd08947eda8c33302bc96c5 *./NOTES_ON_LOGS.md
-d679b20974951d465914c045ecd1752651bb0b384637c3c3a564eda6cbf556e9 *./README.md
+887e26e6c6e53d0eab5cdcd6675bd23bd648aca082345b7c1ec4bc4e5e5e456f *./NOTES_ON_LOGS.md
+c487be85fa586d3088a8395ead42febaf0f72d3f0883a1f8b2e3de2ddb1dc981 *./README.md
 c729b861ac5f3858a1fda32714a21cc5067978dc0d9958c2ed7140659df50a23 *./cost/pcaf_latency.txt
 463ff1352274a8ec869160f0c237e1471847231ee6f99c637c631f07f00212e1 *./gate/harness/b1b2.sh
 0e702a88ce61c4e0b61560fd48bbc5fd30f2dc9af420e6fae59ec32702b76179 *./gate/harness/b2only.sh
@@ -32,7 +32,7 @@ b2fef3920ceedf070357f1c8118fdb2c286555505ae4049ed458a30ec0f2498a *./live-pilot/f
 d3d2897b1f863cf9f070eb2fdfa3f73a6e60865fc723524c5d1a31247e315263 *./live-pilot/parse.py
 9620b118e4d55977daeaba3fe76bced5848bf327b99e593d1b646fb3b7069bae *./measurement/android/base-fixture/a/host.html
 3d7b045fa1f3654ea0bad4dc911d7ecbe74aef3f319d38dc20dd67310ccaa54c *./measurement/android/base-fixture/b/evil.html
-1a6951f55807fc7275b5c30f1e3124a2ba16920d7dddbad5448d41f4d3fb851e *./measurement/android/base-fixture/env_info.txt
+781dcca82af4c06ac958cf6be9eacfd2135d0396d2c2fe52b655a8334fd2cfff *./measurement/android/base-fixture/env_info.txt
 eeece4c0a4e6a3a372b8031c3b783c77e3c8ce2689166991a7a60a660eb969a6 *./measurement/android/base-fixture/extras_finding.txt
 262c8995895bf0c1486dda2cf170c76ab3244a87cca4bbd1437abf2e82410845 *./measurement/android/base-fixture/full_extras.log
 cc2faee6b8c1dacf006474001f095e6b7a0e8af155584bdb32cdf3ee758758ad *./measurement/android/base-fixture/measurement_PcafContentCapturingCallback.java

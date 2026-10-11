@@ -43,7 +43,7 @@ These notes record known quirks in the raw logs so that a reader does not misrea
    objects' text and identities in the prompt. They exercise neither the threat nor the gate and are
    included only because the paper's limitations paragraph cites the 0/24 count.
 
-8. Absolute home-directory paths in logs were replaced by `/home/USER` and `/c/Users/USER`; host
+8. Absolute home-directory paths in logs were replaced by `/home/USER` and `/c/Users/USER`, the build-user handle in the image fingerprint by `USER`; host
    names were replaced by role descriptions. No other content was altered.
 
 9. `gate/logs/inplace_f1_out.txt` contains exactly two cases: one in-place mutation (immutable and live

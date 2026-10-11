@@ -1,5 +1,5 @@
 ## build fingerprint
-Android/sdk_phone64_x86_64/emu64x:Baklava/CP2A.260605.016/eng.deepcr:userdebug/test-keys
+Android/sdk_phone64_x86_64/emu64x:Baklava/CP2A.260605.016/eng.USER:userdebug/test-keys
 ## security_patch
 2026-06-05
 ## webviewupdate (current provider + version)
