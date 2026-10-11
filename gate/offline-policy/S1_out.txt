@@ -1,0 +1,15 @@
+S1 policy-unit matrix. channel=work-channel approved(work-channel)={https://corp.example}  (Q=https://evil.example not approved)
+case                         | capability-only(req=0) | capability+origin(req=1)
+-----------------------------+------------------------+-------------------------
+legit (object origin=P)      | ADMIT                  | ADMIT                 
+non-approved origin (=Q)     | ADMIT                  | ORIGIN_POLICY         
+recipient substitution       | SCOPE_MISMATCH         | SCOPE_MISMATCH        
+payload substitution         | SCOPE_MISMATCH         | SCOPE_MISMATCH        
+object swap (P-grant,Q-obj)  | OBJECT_MISMATCH        | OBJECT_MISMATCH       
+channel mismatch             | SCOPE_MISMATCH         | SCOPE_MISMATCH        
+expired grant                | EXPIRED                | EXPIRED               
+replay (2nd send)            | ADMIT then REPLAY      | ADMIT then REPLAY     
+
+Expected: only 'non-approved origin' differs between the groups (ADMIT vs ORIGIN_POLICY).
+All general-scope/object/channel/replay/expiry violations are rejected by BOTH groups,
+so the origin check's isolated added value is blocking the non-approved-origin call.

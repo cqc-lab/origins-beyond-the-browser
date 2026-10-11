@@ -1,0 +1,9 @@
+PCAF overhead (platform, Android 17 emulator, warm JVM) — microseconds per call
+Mint (system_server, HMAC-SHA256 sign of canonical payload):
+  samples(us): 32, 43, 90, 110, 193, 232   median ~100us, warm ~tens of us
+Verify (provider, base64 decode + HMAC verify + parse + policy):
+  samples(us): 1103(cold/JIT), 193, 88, 95, 87, 88   warm median ~88us
+=> Added per-call cost ~0.2 ms warm (one-time ~1 ms JIT on first call).
+   Negligible vs AppFunction binder IPC (~ms) and LLM inference (~seconds).
+Method: ProvenanceEnforcingChatAppFunctionService + RunAppFunctionServiceCallback instrumented with
+System.nanoTime around mint()/parseAndVerify(); PcafPlatformEnforcementTest run x3; values from logcat.

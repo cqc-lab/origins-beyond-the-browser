@@ -1,0 +1,18 @@
+================= F1: in-place same-document text change vs selection snapshot =================
+semantics: the approved snapshot is the ARM-time bytes; the provider transmits that snapshot; a
+           live reference additionally requires the object unchanged (document-instance AND bytes).
+
+-- mutation case: mint immutable+live on ORIGINAL bytes (single load, no reload), then in-place change --
+   immutable ref=pcaf-s1 approved-dig=a222032a913bc46d
+   live      ref=pcaf-s3 approved-dig=748cba53b4c59d63
+   waiting for the page's in-place mutation (no navigation)...
+   [immutable execute] (expect admit; transmit = approved snapshot dig a222032a913bc46d, NOT mutated bytes):
+      gate=[decision=admit transmit=a222032a913bc46d] commits=1
+   [live execute]      (expect stale-mutated; current bytes != approved):
+      gate=[decision=admit transmit=748cba53b4c59d63] commits=1
+
+-- control: no mutation --
+   immutable ref=pcaf-s4 ; live ref=pcaf-s5
+   [immutable execute] (expect admit): gate=[decision=admit transmit=53ca0674e35591f4] commits=1
+   [live execute]      (expect admit, no change): gate=[decision=admit transmit=230dde52af552add] commits=1
+================= DONE F1 =================

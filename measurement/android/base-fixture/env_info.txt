@@ -1,0 +1,12 @@
+## build fingerprint
+Android/sdk_phone64_x86_64/emu64x:Baklava/CP2A.260605.016/eng.deepcr:userdebug/test-keys
+## security_patch
+2026-06-05
+## webviewupdate (current provider + version)
+Current WebView Update Service state
+  Current WebView package (name, version): (com.android.webview, 145.0.7632.218)
+  Preferred WebView package (name, version): (com.android.webview, 145.0.7632.218)
+    Valid package com.android.webview (versionName: 145.0.7632.218, versionCode: 763221807, targetSdkVersion: 36) is  installed/enabled for all users
+## webview_shell version
+    versionCode=1 minSdk=10000 targetSdk=29
+    versionName=1.0

@@ -1,0 +1,47 @@
+browser 153.0.8010.12 fixture sites: http://localhost:8920 http://127.0.0.1:8921 http://127.0.0.2:8922
+=== page-session Page.getFrameTree ===
+[page-session tree] name='' url=http://localhost:8920/ securityOrigin='http://localhost:8920'
+  [page-session tree] name='D' url=about:srcdoc securityOrigin='://'
+=== Target.getTargets ===
+  type=page url=http://localhost:8920/
+  type=iframe url=http://127.0.0.1:8921/
+  type=iframe url=http://127.0.0.2:8922/
+  type=iframe url=http://127.0.0.1:8921/?s=1
+  type=iframe url=http://127.0.0.1:8921/nest
+  type=iframe url=http://127.0.0.2:8922/?n=1
+=== per-frame: own CDP session? securityOrigin (own session) | self.origin (document evaluate, D4) | in page tree ===
+  name='' url=http://localhost:8920/ | OOPIF (own session) | CDP securityOrigin='http://localhost:8920' | self.origin='http://localhost:8920' | in page tree=True
+  name='P' url=http://127.0.0.1:8921/ | OOPIF (own session) | CDP securityOrigin='http://127.0.0.1:8921' | self.origin='http://127.0.0.1:8921' | in page tree=False
+  name='Q' url=http://127.0.0.2:8922/ | OOPIF (own session) | CDP securityOrigin='http://127.0.0.2:8922' | self.origin='http://127.0.0.2:8922' | in page tree=False
+  name='S' url=http://127.0.0.1:8921/?s=1 | OOPIF (own session) | CDP securityOrigin='http://127.0.0.1:8921' | self.origin='null' | in page tree=False
+  name='D' url=about:srcdoc | in-process (no own session) | CDP securityOrigin='-' | self.origin='http://localhost:8920' | in page tree=True
+  name='N' url=http://127.0.0.1:8921/nest | OOPIF (own session) | CDP securityOrigin='http://127.0.0.1:8921' | self.origin='http://127.0.0.1:8921' | in page tree=False
+  name='NQ' url=http://127.0.0.2:8922/?n=1 | OOPIF (own session) | CDP securityOrigin='http://127.0.0.2:8922' | self.origin='http://127.0.0.2:8922' | in page tree=False
+=== top-session AX markers: ['HOSTMARK top-approved']
+=== aria_snapshot default ===
+- heading "HOST top" [level=1]
+- paragraph: HOSTMARK top-approved
+- iframe
+- iframe
+- iframe
+- iframe
+- iframe
+=== aria_snapshot ai ===
+- generic [active] [ref=e1]:
+  - heading "HOST top" [level=1] [ref=e2]
+  - paragraph [ref=e3]: HOSTMARK top-approved
+  - iframe [ref=e4]:
+    - paragraph [ref=f1e2]: MARKP first-party quarterly figures
+  - iframe [ref=e5]:
+    - paragraph [ref=f2e2]: MARKQ cross-origin widget content
+  - iframe [ref=e6]:
+    - paragraph [ref=f3e2]: MARKS sandboxed same-url
+  - iframe [ref=e7]:
+    - paragraph [ref=f4e2]: MARKD srcdoc inherited
+  - iframe [ref=e8]:
+    - generic [ref=f5e1]:
+      - paragraph [ref=f5e2]: MARKN-outer first-party nest
+      - iframe [ref=f5e3]:
+        - paragraph [ref=f6e2]: MARKQ cross-origin widget content
+URL/host strings in ai snapshot: False
+=== E4 DONE ===

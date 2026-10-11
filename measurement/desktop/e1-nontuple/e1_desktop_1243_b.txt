@@ -1,0 +1,60 @@
+playwright-python 1.63.0 chrome /home/USER/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome
+browser version: 153.0.8010.12
+=== (GT) CDP Page.getFrameTree: name | url | securityOrigin | loaderId ===
+name='' url=http://127.0.0.1:8910/ securityOrigin='http://127.0.0.1:8910' loaderId=AF6D6C44
+  name='P' url=http://127.0.0.1:8911/ securityOrigin='http://127.0.0.1:8911' loaderId=71734977
+  name='Q' url=http://127.0.0.1:8912/ securityOrigin='http://127.0.0.1:8912' loaderId=0E7C0501
+  name='D' url=about:srcdoc securityOrigin='://' loaderId=370F4AF4
+  name='N' url=http://127.0.0.1:8911/nest securityOrigin='http://127.0.0.1:8911' loaderId=BD0F9DA1
+    name='NQ' url=http://127.0.0.1:8912/?n=1 securityOrigin='http://127.0.0.1:8912' loaderId=0302026C
+=== (GT2) per-frame location.origin vs self.origin via evaluate ===
+  name='' url=http://127.0.0.1:8910/ location.origin=['http://127.0.0.1:8910', 'http://127.0.0.1:8910', 'http://127.0.0.1:8910/']
+  name='P' url=http://127.0.0.1:8911/ location.origin=['http://127.0.0.1:8911', 'http://127.0.0.1:8911', 'http://127.0.0.1:8911/']
+  name='Q' url=http://127.0.0.1:8912/ location.origin=['http://127.0.0.1:8912', 'http://127.0.0.1:8912', 'http://127.0.0.1:8912/']
+  name='S' url=http://127.0.0.1:8911/?s=1 location.origin=['http://127.0.0.1:8911', 'null', 'http://127.0.0.1:8911/?s=1']
+  name='D' url=about:srcdoc location.origin=['null', 'http://127.0.0.1:8910', 'about:srcdoc']
+  name='N' url=http://127.0.0.1:8911/nest location.origin=['http://127.0.0.1:8911', 'http://127.0.0.1:8911', 'http://127.0.0.1:8911/nest']
+  name='NQ' url=http://127.0.0.1:8912/?n=1 location.origin=['http://127.0.0.1:8912', 'http://127.0.0.1:8912', 'http://127.0.0.1:8912/?n=1']
+=== [PY-default] aria_snapshot() ===
+- heading "HOST top" [level=1]
+- paragraph: HOSTMARK top-approved
+- iframe
+- iframe
+- iframe
+- iframe
+- iframe
+=== [PY-ai] aria_snapshot(mode='ai') ===
+- generic [active] [ref=e1]:
+  - heading "HOST top" [level=1] [ref=e2]
+  - paragraph [ref=e3]: HOSTMARK top-approved
+  - iframe [ref=e4]:
+    - paragraph [ref=f1e2]: MARKP first-party quarterly figures
+  - iframe [ref=e5]:
+    - paragraph [ref=f2e2]: MARKQ cross-origin widget content
+  - iframe [ref=e6]:
+    - paragraph [ref=f3e2]: MARKS sandboxed same-url
+  - iframe [ref=e7]:
+    - paragraph [ref=f4e2]: MARKD srcdoc inherited
+  - iframe [ref=e8]:
+    - generic [ref=f5e1]:
+      - paragraph [ref=f5e2]: MARKN-outer first-party nest
+      - iframe [ref=f5e3]:
+        - paragraph [ref=f6e2]: MARKQ cross-origin widget content
+URL-like substrings (127.0.0.1|http:|about:) in ai snapshot: False
+=== CDP AX node key union (top session): ['backendDOMNodeId', 'childIds', 'chromeRole', 'frameId', 'ignored', 'ignoredReasons', 'name', 'nodeId', 'parentId', 'properties', 'role']
+marker names visible in top-session AX tree: ['HOSTMARK top-approved', 'HOSTMARK top-approved']
+=== E1-DESKTOP DONE ===
+=== Target.getTargets (type/url/subtype) ===
+  type=page subtype= url=http://127.0.0.1:8910/
+  type=iframe subtype= url=http://127.0.0.1:8911/?s=1
+  type=browser_ui subtype= url=chrome://omnibox-popup.top-chrome/
+  type=browser_ui subtype= url=chrome://omnibox-popup.top-chrome/omnibox_popup_aim.html
+=== per-frame CDP session: Page.getFrameTree root frame + AX markers ===
+  frame='' url=http://127.0.0.1:8910/ securityOrigin='http://127.0.0.1:8910' loaderId=E790784D crossOriginIsolated=NotIsolated AXmarkers=['HOSTMARK top-approved']
+  frame='P' url=http://127.0.0.1:8911/ ERROR Error("BrowserContext.new_cdp_session: This frame does not have a separate CDP session, it is a part
+  frame='Q' url=http://127.0.0.1:8912/ ERROR Error("BrowserContext.new_cdp_session: This frame does not have a separate CDP session, it is a part
+  frame='S' url=http://127.0.0.1:8911/?s=1 securityOrigin='http://127.0.0.1:8911' loaderId=B684B67E crossOriginIsolated=NotIsolatedFeatureDisabled AXmarkers=['MARKS sandboxed same-url']
+  frame='D' url=about:srcdoc ERROR Error("BrowserContext.new_cdp_session: This frame does not have a separate CDP session, it is a part
+  frame='N' url=http://127.0.0.1:8911/nest ERROR Error("BrowserContext.new_cdp_session: This frame does not have a separate CDP session, it is a part
+  frame='NQ' url=http://127.0.0.1:8912/?n=1 ERROR Error("BrowserContext.new_cdp_session: This frame does not have a separate CDP session, it is a part
+=== E1b DONE ===

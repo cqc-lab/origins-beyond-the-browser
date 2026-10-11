@@ -1,0 +1,17 @@
+browser 153.0.8010.12
+  frame='' url=http://127.0.0.1:8910/ POST status=200
+  frame='P' url=http://127.0.0.1:8911/ POST status=200
+  frame='Q' url=http://127.0.0.1:8912/ POST status=200
+  frame='S' url=http://127.0.0.1:8911/?s=1 POST status=200
+  frame='D' url=about:srcdoc POST status=200
+  frame='N' url=http://127.0.0.1:8911/nest POST status=200
+  frame='NQ' url=http://127.0.0.1:8912/?n=1 POST status=200
+=== server-side records (Origin header = browser's own statement of the requesting document's origin) ===
+  {"server": 8910, "path": "/", "Origin": "http://127.0.0.1:8910", "Referer": "http://127.0.0.1:8910/", "body": "frame=;self.origin=http://127.0.0.1:8910;location.origin=http://127.0.0.1:8910"}
+  {"server": 8911, "path": "/", "Origin": "http://127.0.0.1:8911", "Referer": "http://127.0.0.1:8911/", "body": "frame=P;self.origin=http://127.0.0.1:8911;location.origin=http://127.0.0.1:8911"}
+  {"server": 8912, "path": "/", "Origin": "http://127.0.0.1:8912", "Referer": "http://127.0.0.1:8912/", "body": "frame=Q;self.origin=http://127.0.0.1:8912;location.origin=http://127.0.0.1:8912"}
+  {"server": 8911, "path": "/?s=1", "Origin": "null", "Referer": null, "body": "frame=S;self.origin=null;location.origin=http://127.0.0.1:8911"}
+  {"server": 8910, "path": "/beacon", "Origin": "http://127.0.0.1:8910", "Referer": "http://127.0.0.1:8910/", "body": "frame=D;self.origin=http://127.0.0.1:8910;location.origin=null"}
+  {"server": 8911, "path": "/nest", "Origin": "http://127.0.0.1:8911", "Referer": "http://127.0.0.1:8911/nest", "body": "frame=N;self.origin=http://127.0.0.1:8911;location.origin=http://127.0.0.1:8911"}
+  {"server": 8912, "path": "/?n=1", "Origin": "http://127.0.0.1:8912", "Referer": "http://127.0.0.1:8912/?n=1", "body": "frame=NQ;self.origin=http://127.0.0.1:8912;location.origin=http://127.0.0.1:8912"}
+=== E1d DONE ===

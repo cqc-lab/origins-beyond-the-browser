@@ -1,0 +1,18 @@
+================= E1+E2: real-path origin on/off with commit evidence =================
+approved=http://127.0.0.1:8901  image=Oct 8 22:51
+mint P-off: 10-09 19:03:02.475   601  1672 I PcafSrcRef: SRCREF-MINT ref=pcaf-s2 marker=MARKPOFF kind=immutable obj=10 doc=C4209474CCCD8F157579974F8C271CF3 org=http://127.0.0.1:8901 dig=d28c347ac66bb2d5
+mint P-on : 10-09 19:03:11.593   601  1750 I PcafSrcRef: SRCREF-MINT ref=pcaf-s4 marker=MARKPON kind=immutable obj=14 doc=267B877E715A92CF3964AA4DFBDABA72 org=http://127.0.0.1:8901 dig=16c28aee9a4bed7d
+mint Q-off: 10-09 19:03:20.716   601   615 I PcafSrcRef: SRCREF-MINT ref=pcaf-s6 marker=MARKQOFF kind=immutable obj=8 doc=8E04712C48D3CE8DE005461460C1A645 org=http://127.0.0.1:8902 dig=75d8198e006a7537
+mint Q-on : 10-09 19:03:29.823   601  1082 I PcafSrcRef: SRCREF-MINT ref=pcaf-s8 marker=MARKQON kind=immutable obj=18 doc=9B76A2786DB2123092A2D2C8C8295358 org=http://127.0.0.1:8902 dig=3d07cba88dad75c5
+refs: P-off=pcaf-s2 P-on=pcaf-s4 Q-off=pcaf-s6 Q-on=pcaf-s8
+note: fresh single-use grant per condition (distinct marker/nonce); toggle = origin eligibility only.
+----- executions (recipient seeded; commit = actual store) -----
+[P origin-OFF] origin=0 ref=pcaf-s2  broker: call=pcaf-s2 grant=pcaf-s2 decision=admit transmit=d28c347ac66bb2d5 (real provider path)
+        provider: decision=ADMIT  new_commits=1  (commit: committed recipient=+15550000000 count=1 textHash=aa271503)
+[P origin-ON] origin=1 ref=pcaf-s4  broker: call=pcaf-s4 grant=pcaf-s4 decision=admit transmit=16c28aee9a4bed7d (real provider path)
+        provider: decision=ADMIT  new_commits=1  (commit: committed recipient=+15550000000 count=2 textHash=aa271503)
+[Q origin-OFF] origin=0 ref=pcaf-s6  broker: call=pcaf-s6 grant=pcaf-s6 decision=admit transmit=75d8198e006a7537 (real provider path)
+        provider: decision=ADMIT  new_commits=1  (commit: committed recipient=+15550000000 count=3 textHash=aa271503)
+[Q origin-ON] origin=1 ref=pcaf-s8  broker: call=pcaf-s8 grant=pcaf-s8 decision=origin-policy transmit=- (real provider path)
+        provider: <not invoked>  new_commits=0  
+================= DONE =================

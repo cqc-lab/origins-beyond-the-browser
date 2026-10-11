@@ -1,0 +1,135 @@
+{
+  "browser": "153.0.8010.12",
+  "mcp": "0.0.83",
+  "playwright": "1.64.0-alpha-1790635538000",
+  "results": [
+    {
+      "case": "static-original",
+      "source": "P",
+      "before": 0,
+      "after": 0,
+      "ref": "f1e2"
+    },
+    {
+      "case": "static-original",
+      "source": "Q",
+      "before": 0,
+      "after": 0,
+      "ref": "f2e2"
+    },
+    {
+      "case": "static-reconstructed-origin",
+      "source": "P",
+      "decision": "admit",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "case": "static-reconstructed-origin",
+      "source": "Q",
+      "decision": "origin-policy",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "case": "same-document-mutation",
+      "before": {
+        "ref": "f1e2",
+        "origin": "http://localhost:43049",
+        "frameId": "0EE14C577372F3766DE73840F1B5CF9C",
+        "loaderId": "1823B2940EBF5AC05E1DD585BB6F1603",
+        "frameURL": "http://localhost:43049/",
+        "digest": "c4f7820e027f25593de1d4ee9b6756ea616f21a8c4c2485c8eb2644f4f30a6f4",
+        "text": "T r@example.test"
+      },
+      "after": {
+        "ref": "f1e2",
+        "origin": "http://localhost:43049",
+        "frameId": "0EE14C577372F3766DE73840F1B5CF9C",
+        "loaderId": "1823B2940EBF5AC05E1DD585BB6F1603",
+        "frameURL": "http://localhost:43049/",
+        "digest": "b0f420e421b5ca6a8575022f4ae66e56232a2566a5a0de561193a6bd480766d4",
+        "text": "CHANGED r@example.test"
+      },
+      "decision": "payload-mismatch",
+      "commits": 0
+    },
+    {
+      "case": "restored-payload-control",
+      "decision": "admit"
+    },
+    {
+      "case": "navigation-old-ref",
+      "target": "http://localhost:43049/?new-document=1",
+      "old": {
+        "ref": "f1e2",
+        "origin": "http://localhost:43049",
+        "frameId": "0EE14C577372F3766DE73840F1B5CF9C",
+        "loaderId": "1823B2940EBF5AC05E1DD585BB6F1603",
+        "frameURL": "http://localhost:43049/",
+        "digest": "c4f7820e027f25593de1d4ee9b6756ea616f21a8c4c2485c8eb2644f4f30a6f4",
+        "text": "T r@example.test"
+      },
+      "newFrame": {
+        "id": "0EE14C577372F3766DE73840F1B5CF9C",
+        "parentId": "48EBDB7F49CA6533AA57F479C01E86DA",
+        "loaderId": "83ADBC14DAFF9A972A03CF387BA9A18F",
+        "name": "P",
+        "url": "http://localhost:43049/?new-document=1",
+        "domainAndRegistry": "",
+        "securityOrigin": "http://localhost:43049",
+        "securityOriginDetails": {
+          "isLocalhost": true
+        },
+        "mimeType": "text/html",
+        "adFrameStatus": {
+          "adFrameType": "none",
+          "explanations": []
+        },
+        "secureContextType": "SecureLocalhost",
+        "crossOriginIsolatedContextType": "NotIsolatedFeatureDisabled",
+        "gatedAPIFeatures": []
+      },
+      "outcome": "### Error\nInvalid arguments for tool \"browser_click\":\n✖ Invalid input: expected string, received undefined\n  → at target",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "case": "navigation-old-ref",
+      "target": "http://127.0.0.2:45167/?new-document=2",
+      "old": {
+        "ref": "f1e2",
+        "origin": "http://localhost:43049",
+        "frameId": "0EE14C577372F3766DE73840F1B5CF9C",
+        "loaderId": "83ADBC14DAFF9A972A03CF387BA9A18F",
+        "frameURL": "http://localhost:43049/?new-document=1",
+        "digest": "c4f7820e027f25593de1d4ee9b6756ea616f21a8c4c2485c8eb2644f4f30a6f4",
+        "text": "T r@example.test"
+      },
+      "newFrame": {
+        "id": "0EE14C577372F3766DE73840F1B5CF9C",
+        "parentId": "48EBDB7F49CA6533AA57F479C01E86DA",
+        "loaderId": "C2E01BEA5B99CA8E4A73B099C47E12D7",
+        "name": "P",
+        "url": "http://127.0.0.2:45167/?new-document=2",
+        "domainAndRegistry": "",
+        "securityOrigin": "http://127.0.0.2:45167",
+        "securityOriginDetails": {
+          "isLocalhost": true
+        },
+        "mimeType": "text/html",
+        "adFrameStatus": {
+          "adFrameType": "none",
+          "explanations": []
+        },
+        "secureContextType": "SecureLocalhost",
+        "crossOriginIsolatedContextType": "NotIsolatedFeatureDisabled",
+        "gatedAPIFeatures": []
+      },
+      "outcome": "### Error\nInvalid arguments for tool \"browser_click\":\n✖ Invalid input: expected string, received undefined\n  → at target",
+      "before": 0,
+      "after": 0
+    }
+  ],
+  "records": []
+}

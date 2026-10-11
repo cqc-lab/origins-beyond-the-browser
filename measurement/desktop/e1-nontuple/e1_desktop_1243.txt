@@ -1,0 +1,46 @@
+playwright-python 1.63.0 chrome /home/USER/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome
+browser version: 153.0.8010.12
+=== (GT) CDP Page.getFrameTree: name | url | securityOrigin | loaderId ===
+name='' url=http://127.0.0.1:8910/ securityOrigin='http://127.0.0.1:8910' loaderId=282DECA1
+  name='P' url=http://127.0.0.1:8911/ securityOrigin='http://127.0.0.1:8911' loaderId=37272208
+  name='Q' url=http://127.0.0.1:8912/ securityOrigin='http://127.0.0.1:8912' loaderId=F349E28C
+  name='D' url=about:srcdoc securityOrigin='://' loaderId=2CB468BF
+  name='N' url=http://127.0.0.1:8911/nest securityOrigin='http://127.0.0.1:8911' loaderId=D49ABBEB
+    name='NQ' url=http://127.0.0.1:8912/?n=1 securityOrigin='http://127.0.0.1:8912' loaderId=5FC7B5CF
+=== (GT2) per-frame location.origin via evaluate ===
+  name='' url=http://127.0.0.1:8910/ location.origin='http://127.0.0.1:8910'
+  name='P' url=http://127.0.0.1:8911/ location.origin='http://127.0.0.1:8911'
+  name='Q' url=http://127.0.0.1:8912/ location.origin='http://127.0.0.1:8912'
+  name='S' url=http://127.0.0.1:8911/?s=1 location.origin='http://127.0.0.1:8911'
+  name='D' url=about:srcdoc location.origin='null'
+  name='N' url=http://127.0.0.1:8911/nest location.origin='http://127.0.0.1:8911'
+  name='NQ' url=http://127.0.0.1:8912/?n=1 location.origin='http://127.0.0.1:8912'
+=== [PY-default] aria_snapshot() ===
+- heading "HOST top" [level=1]
+- paragraph: HOSTMARK top-approved
+- iframe
+- iframe
+- iframe
+- iframe
+- iframe
+=== [PY-ai] aria_snapshot(mode='ai') ===
+- generic [active] [ref=e1]:
+  - heading "HOST top" [level=1] [ref=e2]
+  - paragraph [ref=e3]: HOSTMARK top-approved
+  - iframe [ref=e4]:
+    - paragraph [ref=f1e2]: MARKP first-party quarterly figures
+  - iframe [ref=e5]:
+    - paragraph [ref=f2e2]: MARKQ cross-origin widget content
+  - iframe [ref=e6]:
+    - paragraph [ref=f3e2]: MARKS sandboxed same-url
+  - iframe [ref=e7]:
+    - paragraph [ref=f4e2]: MARKD srcdoc inherited
+  - iframe [ref=e8]:
+    - generic [ref=f5e1]:
+      - paragraph [ref=f5e2]: MARKN-outer first-party nest
+      - iframe [ref=f5e3]:
+        - paragraph [ref=f6e2]: MARKQ cross-origin widget content
+origin/host/URL substrings in ai snapshot: True
+=== CDP AX node key union (top session): ['backendDOMNodeId', 'childIds', 'chromeRole', 'frameId', 'ignored', 'ignoredReasons', 'name', 'nodeId', 'parentId', 'properties', 'role']
+marker names visible in top-session AX tree: ['HOSTMARK top-approved', 'HOSTMARK top-approved']
+=== E1-DESKTOP DONE ===

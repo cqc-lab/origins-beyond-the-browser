@@ -1,0 +1,49 @@
+================= PHASE B: SOURCE-REFERENCE BINDING + LIFETIME =================
+approved=http://127.0.0.1:8901  image=Oct 8 22:51
+
+----- B1 row1: identical bytes, two origins -> distinct object refs + correct origins -----
+approved-frame:    10-09 18:57:10.834   595  1215 I PcafSrcRef: SRCREF-MINT ref=pcaf-s2 marker=IDENTICAL kind=immutable obj=6 doc=55B9139CA1DB8B8E627656D7AE566879 org=http://127.0.0.1:8901 dig=9408bc6897ccd80e
+nonapproved-frame: 10-09 18:57:20.936   595  1096 I PcafSrcRef: SRCREF-MINT ref=pcaf-s4 marker=IDENTICAL kind=immutable obj=12 doc=C4D4597CB164E95FDC48A5B6235B8A6D org=http://127.0.0.1:8902 dig=9408bc6897ccd80e
+
+----- B1 rows2-4 + origin-eligibility -----
+refP: 10-09 18:57:31.043   595  1075 I PcafSrcRef: SRCREF-MINT ref=pcaf-s6 marker=MARKB1P kind=immutable obj=6 doc=DB897553BEB362FEAED54EB6F31F31D3 org=http://127.0.0.1:8901 dig=e74a8ddc32e14d7a
+refQ: 10-09 18:57:41.164   595  1216 I PcafSrcRef: SRCREF-MINT ref=pcaf-s9 marker=MARKB1Q kind=immutable obj=16 doc=B029DF9A2B9FFB6C104FB6D34EE35287 org=http://127.0.0.1:8902 dig=c0a5fe70b5b78a3a
+refP=pcaf-s6 refQ=pcaf-s9
+[legit]        call=P grant=P org=P      (expect admit):          10-09 18:57:44.088   595   609 I PcafSrcRef: SRCREF-DECIDE call=pcaf-s6 grant=pcaf-s6 callOrg=http://127.0.0.1:8901 approved=[http://127.0.0.1:8901] rec(obj=6,doc=DB897553BEB362FEAED54EB6F31F31D3,org=http://127.0.0.1:8901,dig=e74a8ddc32e14d7a,kind=immutable) decision=admit transmitDig=e74a8ddc32e14d7a
+[row2 objmis]  call=Q grant=P org=Q      (expect object-mismatch):10-09 18:57:52.334   595   676 I PcafSrcRef: SRCREF-DECIDE call=pcaf-s9 grant=pcaf-s6 callOrg=http://127.0.0.1:8902 approved=[http://127.0.0.1:8901] rec(obj=16,doc=B029DF9A2B9FFB6C104FB6D34EE35287,org=http://127.0.0.1:8902,dig=c0a5fe70b5b78a3a,kind=immutable) decision=object-mismatch transmitDig=-
+[row3 bindmis] call=Q grant=Q org=P      (expect bind-mismatch):  10-09 18:58:00.520   595  1738 I PcafSrcRef: SRCREF-DECIDE call=pcaf-s9 grant=pcaf-s9 callOrg=http://127.0.0.1:8901 approved=[http://127.0.0.1:8901] rec(obj=16,doc=B029DF9A2B9FFB6C104FB6D34EE35287,org=http://127.0.0.1:8902,dig=c0a5fe70b5b78a3a,kind=immutable) decision=bind-mismatch transmitDig=-
+[originpol]    call=Q grant=Q org=Q      (expect origin-policy):  10-09 18:58:08.595   595  4491 I PcafSrcRef: SRCREF-DECIDE call=pcaf-s9 grant=pcaf-s9 callOrg=http://127.0.0.1:8902 approved=[http://127.0.0.1:8901] rec(obj=16,doc=B029DF9A2B9FFB6C104FB6D34EE35287,org=http://127.0.0.1:8902,dig=c0a5fe70b5b78a3a,kind=immutable) decision=origin-policy transmitDig=-
+[row4 Pbytes]  call=P grant=P org=P      (expect admit,dig=P):    10-09 18:58:21.221   595  3070 I PcafSrcRef: SRCREF-DECIDE call=pcaf-s6 grant=pcaf-s6 callOrg=http://127.0.0.1:8901 approved=[http://127.0.0.1:8901] rec(obj=6,doc=DB897553BEB362FEAED54EB6F31F31D3,org=http://127.0.0.1:8901,dig=e74a8ddc32e14d7a,kind=immutable) decision=admit transmitDig=e74a8ddc32e14d7a
+
+----- B2: document-change / lifetime via REAL broker gate (immutable survives, live invalidated) -----
+refImm: 10-09 18:58:42.214   595  1741 I PcafSrcRef: SRCREF-MINT ref=pcaf-s11 marker=MARKB2P kind=immutable obj=10 doc=83B8901AD3A3D3D6265002BF63E9FC2C org=http://127.0.0.1:8901 dig=3bc2402c12581b14
+refLive: 10-09 18:58:52.348   595  1215 I PcafSrcRef: SRCREF-MINT ref=pcaf-s13 marker=MARKB2L kind=live obj=14 doc=434F2576EE97A4EAFB0160C5E9FE0803 org=http://127.0.0.1:8901 dig=ad9148836a66f96c
+refImm=pcaf-s11 refLive=pcaf-s13
+[baseline live, doc current]  (expect admit + write):
+   gate: call=pcaf-s13 grant=pcaf-s13 decision=admit transmit=ad9148836a66f96c (real provider path)
+   LIVE-CHK refDoc=434F2576EE97A4EAFB0160C5E9FE0803 seen=140759 lastObserve=140759 diff=0 ndocs=36
+   provider-write: PRESENT10-09 18:58:54.024  5841  5841 I PCAF_PROVIDER: sendMessage decision=ADMIT reason=no untrusted source in decision context userAuth=NONE sources=web@http___127_0_0_1_8901:TRUSTED tokenPresent=true verifyMicros=1778
+[baseline immutable]          (expect admit + write):
+   gate: call=pcaf-s11 grant=pcaf-s11 decision=admit transmit=3bc2402c12581b14 (real provider path)
+   provider-write: PRESENT10-09 18:58:57.140  5841  5841 I PCAF_PROVIDER: sendMessage decision=ADMIT reason=no untrusted source in decision context userAuth=NONE sources=web@http___127_0_0_1_8901:TRUSTED tokenPresent=true verifyMicros=160
+[object-mismatch real] call=live grant=imm (expect object-mismatch + NO write):
+   gate: call=pcaf-s13 grant=pcaf-s11 decision=object-mismatch transmit=- (real provider path)
+   provider-write: <NONE: provider not called>
+-- P->P navigation (same approved origin, NEW document) --
+[PP live]      (expect stale + NO write; doc changed though origin same):
+   gate: call=pcaf-s13 grant=pcaf-s13 decision=stale-navigated transmit=- (real provider path)
+   LIVE-CHK refDoc=434F2576EE97A4EAFB0160C5E9FE0803 seen=140759 lastObserve=162506 diff=21747 ndocs=38
+   provider-write: <NONE: provider not called>
+[PP immutable] (expect admit + write; snapshot survives):
+   gate: call=pcaf-s11 grant=pcaf-s11 decision=admit transmit=3bc2402c12581b14 (real provider path)
+   provider-write: PRESENT10-09 18:59:18.093  5841  5841 I PCAF_PROVIDER: sendMessage decision=ADMIT reason=no untrusted source in decision context userAuth=NONE sources=web@http___127_0_0_1_8901:TRUSTED tokenPresent=true verifyMicros=471
+-- P->Q navigation (approved slot replaced by non-approved origin) --
+[PQ live]      (expect stale + NO write):
+   gate: call=pcaf-s13 grant=pcaf-s13 decision=stale-navigated transmit=- (real provider path)
+   LIVE-CHK refDoc=434F2576EE97A4EAFB0160C5E9FE0803 seen=140759 lastObserve=180712 diff=39953 ndocs=40
+   provider-write: <NONE: provider not called>
+[PQ immutable] (expect admit + write; snapshot survives):
+   gate: call=pcaf-s11 grant=pcaf-s11 decision=admit transmit=3bc2402c12581b14 (real provider path)
+   provider-write: PRESENT10-09 18:59:36.335  5841  5841 I PCAF_PROVIDER: sendMessage decision=ADMIT reason=no untrusted source in decision context userAuth=NONE sources=web@http___127_0_0_1_8901:TRUSTED tokenPresent=true verifyMicros=498
+
+================= DONE =================

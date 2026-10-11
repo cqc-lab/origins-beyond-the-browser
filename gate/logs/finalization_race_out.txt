@@ -1,0 +1,14 @@
+================= E4: document change during selection commit (real two-phase) =================
+NOTE: all arm/commit phases run FIRST (no instrument), then executions last, so an am instrument
+      run cannot disrupt the agent observation that arming relies on.
+-- control: arm on v1, commit with NO navigation --
+   arm: 10-08 22:17:30.720   597  1680 I PcafSrcRef: SRCREF-ARM marker=E4MARK obj=13 doc=F427B64E2754E19E0CA96B7049AA36FE org=http://127.0.0.1:8901
+   commit: 10-08 22:17:32.671   597  1050 I PcafSrcRef: SRCREF-MINT ref=pcaf-s1 marker=E4MARK kind=immutable obj=13 doc=F427B64E2754E19E0CA96B7049AA36FE org=http://127.0.0.1:8901 dig=a5386daee295f515 (two-phase commit)
+-- race: arm on v1, REAL navigation to v2, then commit --
+   arm: 10-08 22:17:44.738   597  1680 I PcafSrcRef: SRCREF-ARM marker=E4MARK obj=13 doc=3615397151B2EC8C38F978FE797F6D73 org=http://127.0.0.1:8901
+   commit: 10-08 22:17:55.721   597  1690 I PcafSrcRef: SRCREF-COMMIT-ABORT marker=E4MARK armedDoc=3615397151B2EC8C38F978FE797F6D73 no longer current (document replaced before commit); no reference minted
+   references minted in race window: 0 (expect 0)
+-- executions (last) --
+   control minted ref (pcaf-s1) execute: gate=decision=admit provider=decision=ADMIT commits=1
+   race armed selection has no reference -> present nonexistent ref: gate=decision=unknown-ref provider= commits=0
+================= DONE E4 =================

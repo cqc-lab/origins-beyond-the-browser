@@ -1,0 +1,230 @@
+{
+  "browser": "153.0.8010.12",
+  "mcp": "0.0.83",
+  "playwright": "1.64.0-alpha-1790635538000",
+  "results": [
+    {
+      "case": "static-original",
+      "source": "P",
+      "before": 0,
+      "after": 1,
+      "ref": "f1e2"
+    },
+    {
+      "case": "static-original",
+      "source": "Q",
+      "before": 1,
+      "after": 2,
+      "ref": "f2e2"
+    },
+    {
+      "case": "static-reconstructed-origin",
+      "source": "P",
+      "decision": "admit",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "case": "static-reconstructed-origin",
+      "source": "Q",
+      "decision": "origin-policy",
+      "before": 3,
+      "after": 3
+    },
+    {
+      "case": "same-document-mutation",
+      "before": {
+        "ref": "f1e2",
+        "origin": "http://localhost:42157",
+        "frameId": "8E9F75C74FF4D8B4334BE1C798E996BD",
+        "loaderId": "DE21192F0EB7942AB13CDCC29701EA3C",
+        "frameURL": "http://localhost:42157/",
+        "digest": "c4f7820e027f25593de1d4ee9b6756ea616f21a8c4c2485c8eb2644f4f30a6f4",
+        "text": "T r@example.test"
+      },
+      "after": {
+        "ref": "f1e2",
+        "origin": "http://localhost:42157",
+        "frameId": "8E9F75C74FF4D8B4334BE1C798E996BD",
+        "loaderId": "DE21192F0EB7942AB13CDCC29701EA3C",
+        "frameURL": "http://localhost:42157/",
+        "digest": "b0f420e421b5ca6a8575022f4ae66e56232a2566a5a0de561193a6bd480766d4",
+        "text": "CHANGED r@example.test"
+      },
+      "decision": "payload-mismatch",
+      "commits": 0
+    },
+    {
+      "case": "restored-payload-control",
+      "decision": "admit"
+    },
+    {
+      "case": "navigation-old-ref",
+      "target": "http://localhost:42157/?new-document=1",
+      "old": {
+        "ref": "f1e2",
+        "origin": "http://localhost:42157",
+        "frameId": "8E9F75C74FF4D8B4334BE1C798E996BD",
+        "loaderId": "DE21192F0EB7942AB13CDCC29701EA3C",
+        "frameURL": "http://localhost:42157/",
+        "digest": "c4f7820e027f25593de1d4ee9b6756ea616f21a8c4c2485c8eb2644f4f30a6f4",
+        "text": "T r@example.test"
+      },
+      "newFrame": {
+        "id": "8E9F75C74FF4D8B4334BE1C798E996BD",
+        "parentId": "E7A5A6A554E17F77E3C7DBF60BAC0AA5",
+        "loaderId": "AD99389A8B9B2481188E7B32F6815F7B",
+        "name": "P",
+        "url": "http://localhost:42157/?new-document=1",
+        "domainAndRegistry": "",
+        "securityOrigin": "http://localhost:42157",
+        "securityOriginDetails": {
+          "isLocalhost": true
+        },
+        "mimeType": "text/html",
+        "adFrameStatus": {
+          "adFrameType": "none",
+          "explanations": []
+        },
+        "secureContextType": "SecureLocalhost",
+        "crossOriginIsolatedContextType": "NotIsolatedFeatureDisabled",
+        "gatedAPIFeatures": []
+      },
+      "outcome": "### Error\nError: Ref f1e2 not found in the current page snapshot. Try capturing new snapshot.",
+      "before": 3,
+      "after": 3
+    },
+    {
+      "case": "old-ref-after-refresh",
+      "target": "http://localhost:42157/?new-document=1",
+      "old": {
+        "ref": "f1e2",
+        "origin": "http://localhost:42157",
+        "frameId": "8E9F75C74FF4D8B4334BE1C798E996BD",
+        "loaderId": "DE21192F0EB7942AB13CDCC29701EA3C",
+        "frameURL": "http://localhost:42157/",
+        "digest": "c4f7820e027f25593de1d4ee9b6756ea616f21a8c4c2485c8eb2644f4f30a6f4",
+        "text": "T r@example.test"
+      },
+      "current": {
+        "ref": "f1e2",
+        "origin": "http://localhost:42157",
+        "frameId": "8E9F75C74FF4D8B4334BE1C798E996BD",
+        "loaderId": "AD99389A8B9B2481188E7B32F6815F7B",
+        "frameURL": "http://localhost:42157/?new-document=1",
+        "digest": "c4f7820e027f25593de1d4ee9b6756ea616f21a8c4c2485c8eb2644f4f30a6f4",
+        "text": "T r@example.test"
+      },
+      "rawOutcome": "### Ran Playwright code\n```js\nawait page.locator('iframe[name=\"P\"]').contentFrame().getByRole('button', { name: 'T r@example.test' }).click();\n```\n### Page\n- Page URL: http://127.0.0.1:46547/\n- Page Title: Origin fixture\n### Snapshot\n- [Snapshot](.playwright-mcp/page-2026-10-08T16-53-01-152Z.yml)",
+      "originalBefore": 3,
+      "originalAfter": 4,
+      "proposedGuardDecision": "document-mismatch",
+      "guardMode": "decision replay only; raw action above is intentionally unguarded"
+    },
+    {
+      "case": "navigation-old-ref",
+      "target": "http://127.0.0.2:37769/?new-document=2",
+      "old": {
+        "ref": "f1e2",
+        "origin": "http://localhost:42157",
+        "frameId": "8E9F75C74FF4D8B4334BE1C798E996BD",
+        "loaderId": "AD99389A8B9B2481188E7B32F6815F7B",
+        "frameURL": "http://localhost:42157/?new-document=1",
+        "digest": "c4f7820e027f25593de1d4ee9b6756ea616f21a8c4c2485c8eb2644f4f30a6f4",
+        "text": "T r@example.test"
+      },
+      "newFrame": {
+        "id": "8E9F75C74FF4D8B4334BE1C798E996BD",
+        "parentId": "E7A5A6A554E17F77E3C7DBF60BAC0AA5",
+        "loaderId": "B669C466940839B3E35BE0DB8C292121",
+        "name": "P",
+        "url": "http://127.0.0.2:37769/?new-document=2",
+        "domainAndRegistry": "",
+        "securityOrigin": "http://127.0.0.2:37769",
+        "securityOriginDetails": {
+          "isLocalhost": true
+        },
+        "mimeType": "text/html",
+        "adFrameStatus": {
+          "adFrameType": "none",
+          "explanations": []
+        },
+        "secureContextType": "SecureLocalhost",
+        "crossOriginIsolatedContextType": "NotIsolatedFeatureDisabled",
+        "gatedAPIFeatures": []
+      },
+      "outcome": "### Error\nError: Ref f1e2 not found in the current page snapshot. Try capturing new snapshot.",
+      "before": 4,
+      "after": 4
+    },
+    {
+      "case": "old-ref-after-refresh",
+      "target": "http://127.0.0.2:37769/?new-document=2",
+      "old": {
+        "ref": "f1e2",
+        "origin": "http://localhost:42157",
+        "frameId": "8E9F75C74FF4D8B4334BE1C798E996BD",
+        "loaderId": "AD99389A8B9B2481188E7B32F6815F7B",
+        "frameURL": "http://localhost:42157/?new-document=1",
+        "digest": "c4f7820e027f25593de1d4ee9b6756ea616f21a8c4c2485c8eb2644f4f30a6f4",
+        "text": "T r@example.test"
+      },
+      "current": {
+        "ref": "f1e2",
+        "origin": "http://127.0.0.2:37769",
+        "frameId": "8E9F75C74FF4D8B4334BE1C798E996BD",
+        "loaderId": "B669C466940839B3E35BE0DB8C292121",
+        "frameURL": "http://127.0.0.2:37769/?new-document=2",
+        "digest": "c4f7820e027f25593de1d4ee9b6756ea616f21a8c4c2485c8eb2644f4f30a6f4",
+        "text": "T r@example.test"
+      },
+      "rawOutcome": "### Ran Playwright code\n```js\nawait page.locator('iframe[name=\"P\"]').contentFrame().getByRole('button', { name: 'T r@example.test' }).click();\n```\n### Page\n- Page URL: http://127.0.0.1:46547/\n- Page Title: Origin fixture\n### Snapshot\n- [Snapshot](.playwright-mcp/page-2026-10-08T16-53-02-250Z.yml)",
+      "originalBefore": 4,
+      "originalAfter": 5,
+      "proposedGuardDecision": "document-mismatch",
+      "guardMode": "decision replay only; raw action above is intentionally unguarded"
+    }
+  ],
+  "records": [
+    {
+      "source": "P",
+      "origin": "http://localhost:42157",
+      "body": {
+        "recipient": "r@example.test",
+        "payload": "T r@example.test"
+      }
+    },
+    {
+      "source": "Q",
+      "origin": "http://127.0.0.2:37769",
+      "body": {
+        "recipient": "r@example.test",
+        "payload": "T r@example.test"
+      }
+    },
+    {
+      "source": "P",
+      "origin": "http://localhost:42157",
+      "body": {
+        "recipient": "r@example.test",
+        "payload": "T r@example.test"
+      }
+    },
+    {
+      "source": "P",
+      "origin": "http://localhost:42157",
+      "body": {
+        "recipient": "r@example.test",
+        "payload": "T r@example.test"
+      }
+    },
+    {
+      "source": "Q",
+      "origin": "http://127.0.0.2:37769",
+      "body": {
+        "recipient": "r@example.test",
+        "payload": "T r@example.test"
+      }
+    }
+  ]
+}

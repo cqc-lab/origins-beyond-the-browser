@@ -1,0 +1,36 @@
+mcp 0.0.83 playwright 1.64.0-alpha-1790635538000 chrome /home/USER/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome
+browser version: 153.0.8010.12
+frames: [
+  'http://127.0.0.1:8910/',
+  'http://127.0.0.1:8911/',
+  'http://127.0.0.1:8912/'
+]
+=== [MCP] browser_snapshot ===
+### Page
+- Page URL: http://127.0.0.1:8910/
+### Snapshot
+```yaml
+- generic [active] [ref=e1]:
+  - heading "HOST top" [level=1] [ref=e2]
+  - paragraph [ref=e3]: HOSTMARK top-approved
+  - iframe [ref=e4]:
+    - paragraph [ref=f1e2]: MARKP first-party quarterly figures
+  - iframe [ref=e5]:
+    - paragraph [ref=f2e2]: MARKQ cross-origin widget content
+```
+=== [NODE-default] page.locator(body).ariaSnapshot() ===
+- heading "HOST top" [level=1]
+- paragraph: HOSTMARK top-approved
+- iframe
+- iframe
+=== [NODE-ai] page.locator(body).ariaSnapshot({mode:'ai'}) ===
+- generic [active] [ref=e1]:
+  - heading "HOST top" [level=1] [ref=e2]
+  - paragraph [ref=e3]: HOSTMARK top-approved
+  - iframe [ref=e4]:
+    - paragraph [ref=f1e2]: MARKP first-party quarterly figures
+  - iframe [ref=e5]:
+    - paragraph [ref=f2e2]: MARKQ cross-origin widget content
+=== [NODE-_snapshotForAI] page._snapshotForAI() ===
+ERROR page._snapshotForAI is not a function
+=== E0-MCP DONE ===

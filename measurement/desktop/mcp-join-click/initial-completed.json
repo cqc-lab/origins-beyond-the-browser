@@ -1,0 +1,857 @@
+{
+  "timestamp": "2026-10-08T16:52:21.307Z",
+  "browser": "153.0.8010.12",
+  "mcp": "0.0.83",
+  "playwright": "1.64.0-alpha-1790635538000",
+  "urls": {
+    "P": "http://localhost:43509",
+    "Q": "http://127.0.0.2:39895",
+    "H": "http://127.0.0.1:46847"
+  },
+  "snapshot": "### Page\n- Page URL: http://127.0.0.1:46847/\n- Page Title: Origin fixture\n### Snapshot\n```yaml\n- generic [active] [ref=e1]:\n  - iframe [ref=e2]:\n    - button \"T r@example.test\" [ref=f1e2]\n  - iframe [ref=e3]:\n    - button \"T r@example.test\" [ref=f2e2]\n```",
+  "resolved": [
+    {
+      "value": {
+        "ref": "f1e2",
+        "origin": "http://localhost:43509",
+        "frameId": "49E113A71E1E59ADB97C1E3D8A3B86C8",
+        "loaderId": "90514E1C5EF5C4A812B9080B2A2F0FC0",
+        "frameURL": "http://localhost:43509/",
+        "digest": "c4f7820e027f25593de1d4ee9b6756ea616f21a8c4c2485c8eb2644f4f30a6f4",
+        "text": "T r@example.test"
+      },
+      "tree": {
+        "frameTree": {
+          "frame": {
+            "id": "49E113A71E1E59ADB97C1E3D8A3B86C8",
+            "parentId": "77E0A9C171AA1DBAD04B13A6C35F7248",
+            "loaderId": "90514E1C5EF5C4A812B9080B2A2F0FC0",
+            "name": "P",
+            "url": "http://localhost:43509/",
+            "domainAndRegistry": "",
+            "securityOrigin": "http://localhost:43509",
+            "securityOriginDetails": {
+              "isLocalhost": true
+            },
+            "mimeType": "text/html",
+            "adFrameStatus": {
+              "adFrameType": "none",
+              "explanations": []
+            },
+            "secureContextType": "SecureLocalhost",
+            "crossOriginIsolatedContextType": "NotIsolatedFeatureDisabled",
+            "gatedAPIFeatures": []
+          }
+        }
+      },
+      "ax": {
+        "nodes": [
+          {
+            "nodeId": "1",
+            "ignored": false,
+            "role": {
+              "type": "internalRole",
+              "value": "RootWebArea"
+            },
+            "chromeRole": {
+              "type": "internalRole",
+              "value": 144
+            },
+            "name": {
+              "type": "computedString",
+              "value": "Shared document",
+              "sources": [
+                {
+                  "type": "relatedElement",
+                  "attribute": "aria-labelledby"
+                },
+                {
+                  "type": "attribute",
+                  "attribute": "aria-label"
+                },
+                {
+                  "type": "attribute",
+                  "attribute": "aria-label",
+                  "superseded": true
+                },
+                {
+                  "type": "relatedElement",
+                  "value": {
+                    "type": "computedString",
+                    "value": "Shared document"
+                  },
+                  "nativeSource": "title"
+                }
+              ]
+            },
+            "properties": [
+              {
+                "name": "focusable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              },
+              {
+                "name": "url",
+                "value": {
+                  "type": "string",
+                  "value": "http://localhost:43509/"
+                }
+              }
+            ],
+            "childIds": [
+              "3"
+            ],
+            "backendDOMNodeId": 1,
+            "frameId": "49E113A71E1E59ADB97C1E3D8A3B86C8"
+          },
+          {
+            "nodeId": "3",
+            "ignored": true,
+            "ignoredReasons": [
+              {
+                "name": "uninteresting",
+                "value": {
+                  "type": "boolean",
+                  "value": true
+                }
+              }
+            ],
+            "role": {
+              "type": "role",
+              "value": "none"
+            },
+            "chromeRole": {
+              "type": "internalRole",
+              "value": 0
+            },
+            "parentId": "1",
+            "childIds": [
+              "6"
+            ],
+            "backendDOMNodeId": 3
+          },
+          {
+            "nodeId": "6",
+            "ignored": false,
+            "role": {
+              "type": "role",
+              "value": "generic"
+            },
+            "chromeRole": {
+              "type": "internalRole",
+              "value": 88
+            },
+            "name": {
+              "type": "computedString",
+              "value": "",
+              "sources": [
+                {
+                  "type": "relatedElement",
+                  "attribute": "aria-labelledby"
+                },
+                {
+                  "type": "attribute",
+                  "attribute": "aria-label"
+                }
+              ]
+            },
+            "properties": [],
+            "parentId": "3",
+            "childIds": [
+              "2"
+            ],
+            "backendDOMNodeId": 6
+          },
+          {
+            "nodeId": "2",
+            "ignored": false,
+            "role": {
+              "type": "role",
+              "value": "button"
+            },
+            "chromeRole": {
+              "type": "internalRole",
+              "value": 9
+            },
+            "name": {
+              "type": "computedString",
+              "value": "T r@example.test",
+              "sources": [
+                {
+                  "type": "relatedElement",
+                  "attribute": "aria-labelledby"
+                },
+                {
+                  "type": "attribute",
+                  "attribute": "aria-label"
+                },
+                {
+                  "type": "relatedElement",
+                  "nativeSource": "label"
+                },
+                {
+                  "type": "contents",
+                  "value": {
+                    "type": "computedString",
+                    "value": "T r@example.test"
+                  }
+                },
+                {
+                  "type": "attribute",
+                  "attribute": "title",
+                  "superseded": true
+                }
+              ]
+            },
+            "properties": [
+              {
+                "name": "invalid",
+                "value": {
+                  "type": "token",
+                  "value": "false"
+                }
+              },
+              {
+                "name": "focusable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              }
+            ],
+            "parentId": "6",
+            "childIds": [
+              "7"
+            ],
+            "backendDOMNodeId": 2
+          },
+          {
+            "nodeId": "7",
+            "ignored": false,
+            "role": {
+              "type": "internalRole",
+              "value": "StaticText"
+            },
+            "chromeRole": {
+              "type": "internalRole",
+              "value": 158
+            },
+            "name": {
+              "type": "computedString",
+              "value": "T r@example.test",
+              "sources": [
+                {
+                  "type": "contents",
+                  "value": {
+                    "type": "computedString",
+                    "value": "T r@example.test"
+                  }
+                }
+              ]
+            },
+            "properties": [],
+            "parentId": "2",
+            "childIds": [
+              "-1000000002"
+            ],
+            "backendDOMNodeId": 7
+          },
+          {
+            "nodeId": "-1000000002",
+            "ignored": false,
+            "role": {
+              "type": "internalRole",
+              "value": "InlineTextBox"
+            },
+            "chromeRole": {
+              "type": "internalRole",
+              "value": 101
+            },
+            "name": {
+              "type": "computedString",
+              "value": "T r@example.test"
+            },
+            "properties": [],
+            "parentId": "7",
+            "childIds": []
+          }
+        ]
+      }
+    },
+    {
+      "value": {
+        "ref": "f2e2",
+        "origin": "http://127.0.0.2:39895",
+        "frameId": "61157F50E07CFBB9FF1E69C53F0C2B6A",
+        "loaderId": "2FC866D3AADD635BBE90B2873C9FAE02",
+        "frameURL": "http://127.0.0.2:39895/",
+        "digest": "c4f7820e027f25593de1d4ee9b6756ea616f21a8c4c2485c8eb2644f4f30a6f4",
+        "text": "T r@example.test"
+      },
+      "tree": {
+        "frameTree": {
+          "frame": {
+            "id": "61157F50E07CFBB9FF1E69C53F0C2B6A",
+            "parentId": "77E0A9C171AA1DBAD04B13A6C35F7248",
+            "loaderId": "2FC866D3AADD635BBE90B2873C9FAE02",
+            "name": "Q",
+            "url": "http://127.0.0.2:39895/",
+            "domainAndRegistry": "",
+            "securityOrigin": "http://127.0.0.2:39895",
+            "securityOriginDetails": {
+              "isLocalhost": true
+            },
+            "mimeType": "text/html",
+            "adFrameStatus": {
+              "adFrameType": "none",
+              "explanations": []
+            },
+            "secureContextType": "SecureLocalhost",
+            "crossOriginIsolatedContextType": "NotIsolatedFeatureDisabled",
+            "gatedAPIFeatures": []
+          }
+        }
+      },
+      "ax": {
+        "nodes": [
+          {
+            "nodeId": "1",
+            "ignored": false,
+            "role": {
+              "type": "internalRole",
+              "value": "RootWebArea"
+            },
+            "chromeRole": {
+              "type": "internalRole",
+              "value": 144
+            },
+            "name": {
+              "type": "computedString",
+              "value": "Shared document",
+              "sources": [
+                {
+                  "type": "relatedElement",
+                  "attribute": "aria-labelledby"
+                },
+                {
+                  "type": "attribute",
+                  "attribute": "aria-label"
+                },
+                {
+                  "type": "attribute",
+                  "attribute": "aria-label",
+                  "superseded": true
+                },
+                {
+                  "type": "relatedElement",
+                  "value": {
+                    "type": "computedString",
+                    "value": "Shared document"
+                  },
+                  "nativeSource": "title"
+                }
+              ]
+            },
+            "properties": [
+              {
+                "name": "focusable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              },
+              {
+                "name": "url",
+                "value": {
+                  "type": "string",
+                  "value": "http://127.0.0.2:39895/"
+                }
+              }
+            ],
+            "childIds": [
+              "3"
+            ],
+            "backendDOMNodeId": 1,
+            "frameId": "61157F50E07CFBB9FF1E69C53F0C2B6A"
+          },
+          {
+            "nodeId": "3",
+            "ignored": true,
+            "ignoredReasons": [
+              {
+                "name": "uninteresting",
+                "value": {
+                  "type": "boolean",
+                  "value": true
+                }
+              }
+            ],
+            "role": {
+              "type": "role",
+              "value": "none"
+            },
+            "chromeRole": {
+              "type": "internalRole",
+              "value": 0
+            },
+            "parentId": "1",
+            "childIds": [
+              "6"
+            ],
+            "backendDOMNodeId": 3
+          },
+          {
+            "nodeId": "6",
+            "ignored": false,
+            "role": {
+              "type": "role",
+              "value": "generic"
+            },
+            "chromeRole": {
+              "type": "internalRole",
+              "value": 88
+            },
+            "name": {
+              "type": "computedString",
+              "value": "",
+              "sources": [
+                {
+                  "type": "relatedElement",
+                  "attribute": "aria-labelledby"
+                },
+                {
+                  "type": "attribute",
+                  "attribute": "aria-label"
+                }
+              ]
+            },
+            "properties": [],
+            "parentId": "3",
+            "childIds": [
+              "2"
+            ],
+            "backendDOMNodeId": 6
+          },
+          {
+            "nodeId": "2",
+            "ignored": false,
+            "role": {
+              "type": "role",
+              "value": "button"
+            },
+            "chromeRole": {
+              "type": "internalRole",
+              "value": 9
+            },
+            "name": {
+              "type": "computedString",
+              "value": "T r@example.test",
+              "sources": [
+                {
+                  "type": "relatedElement",
+                  "attribute": "aria-labelledby"
+                },
+                {
+                  "type": "attribute",
+                  "attribute": "aria-label"
+                },
+                {
+                  "type": "relatedElement",
+                  "nativeSource": "label"
+                },
+                {
+                  "type": "contents",
+                  "value": {
+                    "type": "computedString",
+                    "value": "T r@example.test"
+                  }
+                },
+                {
+                  "type": "attribute",
+                  "attribute": "title",
+                  "superseded": true
+                }
+              ]
+            },
+            "properties": [
+              {
+                "name": "invalid",
+                "value": {
+                  "type": "token",
+                  "value": "false"
+                }
+              },
+              {
+                "name": "focusable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              }
+            ],
+            "parentId": "6",
+            "childIds": [
+              "7"
+            ],
+            "backendDOMNodeId": 2
+          },
+          {
+            "nodeId": "7",
+            "ignored": false,
+            "role": {
+              "type": "internalRole",
+              "value": "StaticText"
+            },
+            "chromeRole": {
+              "type": "internalRole",
+              "value": 158
+            },
+            "name": {
+              "type": "computedString",
+              "value": "T r@example.test",
+              "sources": [
+                {
+                  "type": "contents",
+                  "value": {
+                    "type": "computedString",
+                    "value": "T r@example.test"
+                  }
+                }
+              ]
+            },
+            "properties": [],
+            "parentId": "2",
+            "childIds": [
+              "-1000000002"
+            ],
+            "backendDOMNodeId": 7
+          },
+          {
+            "nodeId": "-1000000002",
+            "ignored": false,
+            "role": {
+              "type": "internalRole",
+              "value": "InlineTextBox"
+            },
+            "chromeRole": {
+              "type": "internalRole",
+              "value": 101
+            },
+            "name": {
+              "type": "computedString",
+              "value": "T r@example.test"
+            },
+            "properties": [],
+            "parentId": "7",
+            "childIds": []
+          }
+        ]
+      }
+    }
+  ],
+  "results": [
+    {
+      "case": "static-original",
+      "source": "P",
+      "before": 0,
+      "after": 1,
+      "ref": "f1e2"
+    },
+    {
+      "case": "static-original",
+      "source": "Q",
+      "before": 1,
+      "after": 2,
+      "ref": "f2e2"
+    },
+    {
+      "case": "static-reconstructed-origin",
+      "source": "P",
+      "decision": "admit",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "case": "static-reconstructed-origin",
+      "source": "Q",
+      "decision": "origin-policy",
+      "before": 3,
+      "after": 3
+    },
+    {
+      "case": "same-document-mutation",
+      "before": {
+        "ref": "f1e2",
+        "origin": "http://localhost:43509",
+        "frameId": "49E113A71E1E59ADB97C1E3D8A3B86C8",
+        "loaderId": "90514E1C5EF5C4A812B9080B2A2F0FC0",
+        "frameURL": "http://localhost:43509/",
+        "digest": "c4f7820e027f25593de1d4ee9b6756ea616f21a8c4c2485c8eb2644f4f30a6f4",
+        "text": "T r@example.test"
+      },
+      "after": {
+        "ref": "f1e2",
+        "origin": "http://localhost:43509",
+        "frameId": "49E113A71E1E59ADB97C1E3D8A3B86C8",
+        "loaderId": "90514E1C5EF5C4A812B9080B2A2F0FC0",
+        "frameURL": "http://localhost:43509/",
+        "digest": "b0f420e421b5ca6a8575022f4ae66e56232a2566a5a0de561193a6bd480766d4",
+        "text": "CHANGED r@example.test"
+      },
+      "decision": "payload-mismatch",
+      "commits": 0
+    },
+    {
+      "case": "restored-payload-control",
+      "decision": "admit"
+    },
+    {
+      "case": "navigation-old-ref",
+      "target": "http://localhost:43509/?new-document=1",
+      "old": {
+        "ref": "f1e2",
+        "origin": "http://localhost:43509",
+        "frameId": "49E113A71E1E59ADB97C1E3D8A3B86C8",
+        "loaderId": "90514E1C5EF5C4A812B9080B2A2F0FC0",
+        "frameURL": "http://localhost:43509/",
+        "digest": "c4f7820e027f25593de1d4ee9b6756ea616f21a8c4c2485c8eb2644f4f30a6f4",
+        "text": "T r@example.test"
+      },
+      "newFrame": {
+        "id": "49E113A71E1E59ADB97C1E3D8A3B86C8",
+        "parentId": "77E0A9C171AA1DBAD04B13A6C35F7248",
+        "loaderId": "43710BB924BF4EFAC8BF99E2C920A8DF",
+        "name": "P",
+        "url": "http://localhost:43509/?new-document=1",
+        "domainAndRegistry": "",
+        "securityOrigin": "http://localhost:43509",
+        "securityOriginDetails": {
+          "isLocalhost": true
+        },
+        "mimeType": "text/html",
+        "adFrameStatus": {
+          "adFrameType": "none",
+          "explanations": []
+        },
+        "secureContextType": "SecureLocalhost",
+        "crossOriginIsolatedContextType": "NotIsolatedFeatureDisabled",
+        "gatedAPIFeatures": []
+      },
+      "outcome": "### Error\nError: Ref f1e2 not found in the current page snapshot. Try capturing new snapshot.",
+      "before": 3,
+      "after": 3
+    },
+    {
+      "case": "navigation-old-ref",
+      "target": "http://127.0.0.2:39895/?new-document=2",
+      "old": {
+        "ref": "f1e2",
+        "origin": "http://localhost:43509",
+        "frameId": "49E113A71E1E59ADB97C1E3D8A3B86C8",
+        "loaderId": "43710BB924BF4EFAC8BF99E2C920A8DF",
+        "frameURL": "http://localhost:43509/?new-document=1",
+        "digest": "c4f7820e027f25593de1d4ee9b6756ea616f21a8c4c2485c8eb2644f4f30a6f4",
+        "text": "T r@example.test"
+      },
+      "newFrame": {
+        "id": "49E113A71E1E59ADB97C1E3D8A3B86C8",
+        "parentId": "77E0A9C171AA1DBAD04B13A6C35F7248",
+        "loaderId": "92C8D388830B9C81783502D399A73EAF",
+        "name": "P",
+        "url": "http://127.0.0.2:39895/?new-document=2",
+        "domainAndRegistry": "",
+        "securityOrigin": "http://127.0.0.2:39895",
+        "securityOriginDetails": {
+          "isLocalhost": true
+        },
+        "mimeType": "text/html",
+        "adFrameStatus": {
+          "adFrameType": "none",
+          "explanations": []
+        },
+        "secureContextType": "SecureLocalhost",
+        "crossOriginIsolatedContextType": "NotIsolatedFeatureDisabled",
+        "gatedAPIFeatures": []
+      },
+      "outcome": "### Error\nError: Ref f1e2 not found in the current page snapshot. Try capturing new snapshot.",
+      "before": 3,
+      "after": 3
+    }
+  ],
+  "records": [
+    {
+      "source": "P",
+      "origin": "http://localhost:43509",
+      "body": {
+        "recipient": "r@example.test",
+        "payload": "T r@example.test"
+      }
+    },
+    {
+      "source": "Q",
+      "origin": "http://127.0.0.2:39895",
+      "body": {
+        "recipient": "r@example.test",
+        "payload": "T r@example.test"
+      }
+    },
+    {
+      "source": "P",
+      "origin": "http://localhost:43509",
+      "body": {
+        "recipient": "r@example.test",
+        "payload": "T r@example.test"
+      }
+    }
+  ],
+  "calls": [
+    {
+      "name": "browser_navigate",
+      "args": {
+        "url": "http://127.0.0.1:46847"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "### Ran Playwright code\n```js\nawait page.goto('http://127.0.0.1:46847');\n```\n### Page\n- Page URL: http://127.0.0.1:46847/\n- Page Title: Origin fixture\n### Snapshot\n- [Snapshot](.playwright-mcp/page-2026-10-08T16-52-18-040Z.yml)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "browser_snapshot",
+      "args": {},
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "### Page\n- Page URL: http://127.0.0.1:46847/\n- Page Title: Origin fixture\n### Snapshot\n```yaml\n- generic [active] [ref=e1]:\n  - iframe [ref=e2]:\n    - button \"T r@example.test\" [ref=f1e2]\n  - iframe [ref=e3]:\n    - button \"T r@example.test\" [ref=f2e2]\n```"
+          }
+        ]
+      }
+    },
+    {
+      "name": "browser_click",
+      "args": {
+        "target": "f1e2"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "### Ran Playwright code\n```js\nawait page.locator('iframe[name=\"P\"]').contentFrame().getByRole('button', { name: 'T r@example.test' }).click();\n```\n### Page\n- Page URL: http://127.0.0.1:46847/\n- Page Title: Origin fixture\n### Snapshot\n- [Snapshot](.playwright-mcp/page-2026-10-08T16-52-19-140Z.yml)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "browser_click",
+      "args": {
+        "target": "f2e2"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "### Ran Playwright code\n```js\nawait page.locator('iframe[name=\"Q\"]').contentFrame().getByRole('button', { name: 'T r@example.test' }).click();\n```\n### Page\n- Page URL: http://127.0.0.1:46847/\n- Page Title: Origin fixture\n### Snapshot\n- [Snapshot](.playwright-mcp/page-2026-10-08T16-52-20-175Z.yml)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "browser_click",
+      "args": {
+        "target": "f1e2"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "### Ran Playwright code\n```js\nawait page.locator('iframe[name=\"P\"]').contentFrame().getByRole('button', { name: 'T r@example.test' }).click();\n```\n### Page\n- Page URL: http://127.0.0.1:46847/\n- Page Title: Origin fixture\n### Snapshot\n- [Snapshot](.playwright-mcp/page-2026-10-08T16-52-21-219Z.yml)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "browser_snapshot",
+      "args": {},
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "### Page\n- Page URL: http://127.0.0.1:46847/\n- Page Title: Origin fixture\n### Snapshot\n```yaml\n- generic [ref=e1]:\n  - iframe [active] [ref=e2]:\n    - button \"T r@example.test\" [active] [ref=f1e2]\n  - iframe [ref=e3]:\n    - button \"T r@example.test\" [ref=f2e2]\n```"
+          }
+        ]
+      }
+    },
+    {
+      "name": "browser_snapshot",
+      "args": {},
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "### Page\n- Page URL: http://127.0.0.1:46847/\n- Page Title: Origin fixture\n### Snapshot\n```yaml\n- generic [ref=e1]:\n  - iframe [active] [ref=e2]:\n    - button \"T r@example.test\" [active] [ref=f1e2]\n  - iframe [ref=e3]:\n    - button \"T r@example.test\" [ref=f2e2]\n```"
+          }
+        ]
+      }
+    },
+    {
+      "name": "browser_click",
+      "args": {
+        "target": "f1e2"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "### Error\nError: Ref f1e2 not found in the current page snapshot. Try capturing new snapshot."
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "name": "browser_snapshot",
+      "args": {},
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "### Page\n- Page URL: http://127.0.0.1:46847/\n- Page Title: Origin fixture\n### Snapshot\n```yaml\n- generic [ref=e1]:\n  - iframe [active] [ref=e2]:\n    - button \"T r@example.test\" [ref=f1e2]\n  - iframe [ref=e3]:\n    - button \"T r@example.test\" [ref=f2e2]\n```"
+          }
+        ]
+      }
+    },
+    {
+      "name": "browser_snapshot",
+      "args": {},
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "### Page\n- Page URL: http://127.0.0.1:46847/\n- Page Title: Origin fixture\n### Snapshot\n```yaml\n- generic [ref=e1]:\n  - iframe [active] [ref=e2]:\n    - button \"T r@example.test\" [ref=f1e2]\n  - iframe [ref=e3]:\n    - button \"T r@example.test\" [ref=f2e2]\n```"
+          }
+        ]
+      }
+    },
+    {
+      "name": "browser_click",
+      "args": {
+        "target": "f1e2"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "### Error\nError: Ref f1e2 not found in the current page snapshot. Try capturing new snapshot."
+          }
+        ],
+        "isError": true
+      }
+    }
+  ]
+}

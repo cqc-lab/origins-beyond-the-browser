@@ -1,0 +1,7 @@
+{"t": 1791645852.1300871, "server": 8900, "path": "/host.html", "Origin": "http://127.0.0.1:8900", "Referer": "http://127.0.0.1:8900/host.html", "body": "frame=TOP;self.origin=http://127.0.0.1:8900;location.origin=http://127.0.0.1:8900"}
+{"t": 1791645852.1375403, "server": 8900, "path": "/beacon", "Origin": "http://127.0.0.1:8900", "Referer": "http://127.0.0.1:8900/host.html", "body": "frame=D;self.origin=http://127.0.0.1:8900;location.origin=null"}
+{"t": 1791645852.1467547, "server": 8901, "path": "/p.html", "Origin": "http://127.0.0.1:8901", "Referer": "http://127.0.0.1:8901/p.html", "body": "frame=P;self.origin=http://127.0.0.1:8901;location.origin=http://127.0.0.1:8901"}
+{"t": 1791645852.1477027, "server": 8902, "path": "/q.html", "Origin": "http://127.0.0.1:8902", "Referer": "http://127.0.0.1:8902/q.html", "body": "frame=Q;self.origin=http://127.0.0.1:8902;location.origin=http://127.0.0.1:8902"}
+{"t": 1791645852.1488469, "server": 8901, "path": "/nest.html", "Origin": "http://127.0.0.1:8901", "Referer": "http://127.0.0.1:8901/nest.html", "body": "frame=N;self.origin=http://127.0.0.1:8901;location.origin=http://127.0.0.1:8901"}
+{"t": 1791645852.1492302, "server": 8901, "path": "/s.html", "Origin": "null", "Referer": null, "body": "frame=S;self.origin=null;location.origin=http://127.0.0.1:8901"}
+{"t": 1791645852.1566558, "server": 8902, "path": "/nq.html", "Origin": "http://127.0.0.1:8902", "Referer": "http://127.0.0.1:8902/nq.html", "body": "frame=NQ;self.origin=http://127.0.0.1:8902;location.origin=http://127.0.0.1:8902"}

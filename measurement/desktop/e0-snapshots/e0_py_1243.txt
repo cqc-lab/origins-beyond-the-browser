@@ -1,0 +1,27 @@
+playwright-python 1.63.0 chrome /home/USER/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome
+browser version: 153.0.8010.12
+frames: [('', 'http://127.0.0.1:8910/'), ('', 'http://127.0.0.1:8911/'), ('', 'http://127.0.0.1:8912/')]
+=== [PY-default] locator(body).aria_snapshot() ===
+- heading "HOST top" [level=1]
+- paragraph: HOSTMARK top-approved
+- iframe
+- iframe
+=== [PY-ai] locator(body).aria_snapshot(mode='ai') ===
+- generic [active] [ref=e1]:
+  - heading "HOST top" [level=1] [ref=e2]
+  - paragraph [ref=e3]: HOSTMARK top-approved
+  - iframe [ref=e4]:
+    - paragraph [ref=f1e2]: MARKP first-party quarterly figures
+  - iframe [ref=e5]:
+    - paragraph [ref=f2e2]: MARKQ cross-origin widget content
+=== [PY-ai-page] page.aria_snapshot / _snapshot_for_ai attempts ===
+aria_snapshot ->
+- heading "HOST top" [level=1]
+- paragraph: HOSTMARK top-approved
+- iframe
+- iframe
+_snapshot_for_ai ERROR AttributeError("'Page' object has no attribute '_snapshot_for_ai'")
+=== [PY-child-frames] aria_snapshot per child frame ===
+http://127.0.0.1:8911/ -> - paragraph: MARKP first-party quarterly figures
+http://127.0.0.1:8912/ -> - paragraph: MARKQ cross-origin widget content
+=== E0-PY DONE ===

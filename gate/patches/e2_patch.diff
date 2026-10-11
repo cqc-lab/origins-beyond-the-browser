@@ -1,0 +1,210 @@
+--- services/accessibility/java/com/android/server/accessibility/AbstractAccessibilityServiceConnection.java.preE2	2026-10-10 20:59:28.976962394 +0900
++++ services/accessibility/java/com/android/server/accessibility/AbstractAccessibilityServiceConnection.java	2026-10-10 20:59:28.977598680 +0900
+@@ -2396,11 +2396,26 @@
+                 mA11yWindowManager.getPictureInPictureActionReplacingConnection();
+         IAccessibilityInteractionConnectionCallback pcafBase = originalCallback;
+         boolean pcafPip;
++        // PCAF E2: the SOURCE window interaction connection carries the OS-authenticated identity
++        // of the app that delivers these nodes (uid from Binder at registration; package validated by
++        // AccessibilitySecurityPolicy). Used to authenticate browser origin stamps.
++        int pcafSrcUid = -1;
++        String pcafSrcPkg = null;
+         synchronized (mLock) {
+             final AccessibilityWindowInfo windowInfo =
+                     mA11yWindowManager.findA11yWindowInfoByIdLocked(resolvedWindowId);
+             pcafPip = !((windowInfo == null) || !windowInfo.isInPictureInPictureMode()
+                 || (pipActionReplacingConnection == null));
++            try {
++                final RemoteAccessibilityConnection pcafSrc = mA11yWindowManager.getConnectionLocked(
++                        mSystemSupport.getCurrentUserIdLocked(), resolvedWindowId);
++                if (pcafSrc != null) {
++                    pcafSrcUid = pcafSrc.getUid();
++                    pcafSrcPkg = pcafSrc.getPackageName();
++                }
++            } catch (Throwable pcafSrcT) {
++                // best effort; absence fails closed in the ledger (unauthenticated)
++            }
+         }
+         if (pcafPip) {
+             pcafBase = new ActionReplacingCallback(originalCallback,
+@@ -2416,7 +2431,7 @@
+                     || android.os.SystemProperties.getBoolean("debug.pcaf.bind", false))
+                     && !android.os.SystemProperties.getBoolean("debug.pcaf.nodefetch_off", false);
+             if (pcafNf) {
+-                pcafBase = new PcafContentCapturingCallback(pcafBase, getServiceUid());
++                pcafBase = new PcafContentCapturingCallback(pcafBase, getServiceUid(), pcafSrcUid, pcafSrcPkg);
+             }
+         } catch (Throwable pcafT) {
+             // best effort; never break node fetch
+--- services/accessibility/java/com/android/server/accessibility/PcafContentCapturingCallback.java.preE2	2026-10-10 20:59:28.977057888 +0900
++++ services/accessibility/java/com/android/server/accessibility/PcafContentCapturingCallback.java	2026-10-10 20:59:28.977788746 +0900
+@@ -20,10 +20,20 @@
+ final class PcafContentCapturingCallback extends IAccessibilityInteractionConnectionCallback.Stub {
+     private final IAccessibilityInteractionConnectionCallback mInner;
+     private final int mUid;
++    // PCAF E2: OS-authenticated identity of the app delivering the fetched nodes (-1/null = unknown).
++    private final int mSrcUid;
++    private final String mSrcPkg;
+ 
+     PcafContentCapturingCallback(IAccessibilityInteractionConnectionCallback inner, int uid) {
++        this(inner, uid, -1, null);
++    }
++
++    PcafContentCapturingCallback(IAccessibilityInteractionConnectionCallback inner, int uid,
++            int srcUid, String srcPkg) {
+         mInner = inner;
+         mUid = uid;
++        mSrcUid = srcUid;
++        mSrcPkg = srcPkg;
+     }
+ 
+     // PCAF_HANDLES_NODE_METHOD idea(3): try to replace high-entropy spans in the node text the
+@@ -122,7 +132,7 @@
+                         if (sref != null && sref.length() > 0) {
+                             CharSequence stx = n.getText();
+                             com.android.server.PcafSourceRefLedger.observe(mUid, sref.toString(),
+-                                    stx == null ? "" : stx.toString());
++                                    stx == null ? "" : stx.toString(), mSrcUid, mSrcPkg);
+                             com.android.server.PcafSourceRefLedger.maybeDecideFromProps(mUid);
+                         }
+                     }
+--- services/core/java/com/android/server/PcafSourceRefLedger.java.preE2	2026-10-10 20:59:28.977184278 +0900
++++ services/core/java/com/android/server/PcafSourceRefLedger.java	2026-10-10 22:52:10.932873803 +0900
+@@ -66,6 +66,91 @@
+ 
+     private PcafSourceRefLedger() {}
+ 
++    // ---------------- PCAF E2: stamp authentication (delivering package + signing cert) ----------------
++    /** refId -> "pkg|uid|cert|auth" recorded at mint time from the observation that minted it. */
++    private static final ConcurrentHashMap<String, String> REF_SRC = new ConcurrentHashMap<>();
++    /** uid|obj -> "pkg|uid|cert|auth" for the latest observation of that object. */
++    private static final ConcurrentHashMap<String, String> OBJ_SRC = new ConcurrentHashMap<>();
++    private static final ConcurrentHashMap<String, String> CERT_CACHE = new ConcurrentHashMap<>();
++
++    private static String hex(byte[] b) {
++        StringBuilder sb = new StringBuilder();
++        for (byte x : b) sb.append(String.format("%02x", x));
++        return sb.toString();
++    }
++
++    /** SHA-256 of the first APK-contents signer of pkg, resolved through the OS package manager. */
++    private static String signerSha256(String pkg, int uid) {
++        if (pkg == null) return "";
++        String c = CERT_CACHE.get(pkg);
++        if (c != null) return c;
++        String out = "";
++        try {
++            android.content.pm.IPackageManager ipm = android.app.AppGlobals.getPackageManager();
++            android.content.pm.PackageInfo pi = ipm.getPackageInfo(pkg,
++                    android.content.pm.PackageManager.GET_SIGNING_CERTIFICATES,
++                    android.os.UserHandle.getUserId(uid));
++            if (pi != null && pi.signingInfo != null) {
++                android.content.pm.Signature[] sg = pi.signingInfo.getApkContentsSigners();
++                if (sg != null && sg.length > 0) {
++                    java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
++                    out = hex(md.digest(sg[0].toByteArray()));
++                }
++            }
++        } catch (Throwable t) {
++            Slog.w(TAG, "signerSha256 failed pkg=" + pkg + ": " + t);
++        }
++        CERT_CACHE.put(pkg, out);
++        return out;
++    }
++
++    /** Is the delivering app an allowlisted browser (package AND, if configured, signing cert)? */
++    private static boolean isTrustedBrowser(int srcUid, String srcPkg, String cert) {
++        if (srcUid < 0 || srcPkg == null || srcPkg.isEmpty()) return false;
++        String allow = SystemProperties.get("debug.pcaf.trusted_browsers", "org.chromium.content_shell_apk");
++        boolean pkgOk = false;
++        for (String a : allow.split(",")) if (!a.isEmpty() && a.trim().equals(srcPkg)) pkgOk = true;
++        if (!pkgOk) return false;
++        String want = SystemProperties.get("debug.pcaf.trusted_browser_cert", "");
++        if (want.isEmpty()) return true;
++        return cert != null && !cert.isEmpty() && want.equalsIgnoreCase(cert);
++    }
++
++    private static String srcRecord(int srcUid, String srcPkg) {
++        String cert = signerSha256(srcPkg, srcUid);
++        boolean auth = isTrustedBrowser(srcUid, srcPkg, cert);
++        return (srcPkg == null ? "-" : srcPkg) + "|" + srcUid + "|" + (cert.isEmpty() ? "-" : cert)
++                + "|" + (auth ? "1" : "0");
++    }
++
++    /** Policy is evaluated at decision time against the identity facts recorded at delivery. */
++    private static boolean refAuthenticated(String refId) {
++        String s = REF_SRC.get(refId);
++        if (s == null) return false;
++        String[] p = s.split("\\|", -1);
++        if (p.length < 3) return false;
++        int uid;
++        try { uid = Integer.parseInt(p[1]); } catch (NumberFormatException e) { return false; }
++        String pkg = "-".equals(p[0]) ? null : p[0];
++        String cert = "-".equals(p[2]) ? "" : p[2];
++        return isTrustedBrowser(uid, pkg, cert);
++    }
++
++    /** OS a11y delivery records the stamp together with the delivering app authenticated identity. */
++    public static void observe(int uid, String srcref, String text, int srcUid, String srcPkg) {
++        if (!SystemProperties.getBoolean("debug.pcaf.srcref", false)) return;
++        if (srcref == null || srcref.isEmpty()) return;
++        String[] f0 = parse(srcref);
++        if (!f0[0].isEmpty()) {
++            String rec = srcRecord(srcUid, srcPkg);
++            OBJ_SRC.put(uid + "|" + f0[0], rec);
++            if (SystemProperties.getBoolean("debug.pcaf.srcref_auth_log", false)) {
++                Slog.i(TAG, "SRCREF-STAMP-SRC obj=" + f0[0] + " src=" + rec);
++            }
++        }
++        observe(uid, srcref, text);
++    }
++
+     /** scheme://authority, dropping any path/query/fragment. */
+     public static String canonOrigin(String s) {
+         if (s == null) return "";
+@@ -140,9 +225,11 @@
+                 String refId = PFX + SEQ.incrementAndGet();
+                 BY_REF.put(refId, new Rec(refId, uid, p.obj, p.doc, p.org, p.dig, p.text, live,
+                         SystemClock.uptimeMillis()));
++                REF_SRC.put(refId, OBJ_SRC.getOrDefault(uid + "|" + p.obj, "-|-1|-|0"));
+                 Slog.i(TAG, "SRCREF-MINT ref=" + refId + " marker=" + marker + " kind="
+                         + (live ? "live" : "immutable") + " obj=" + p.obj + " doc=" + p.doc
+-                        + " org=" + canonOrigin(p.org) + " dig=" + p.dig + " (two-phase commit)");
++                        + " org=" + canonOrigin(p.org) + " dig=" + p.dig + " (two-phase commit)"
++                        + " src=" + REF_SRC.get(refId));
+             } else {
+                 Slog.i(TAG, "SRCREF-COMMIT-ABORT marker=" + marker + " armedDoc=" + p.doc
+                         + " no longer current (document replaced before commit); no reference minted");
+@@ -172,9 +259,10 @@
+         String refId = PFX + SEQ.incrementAndGet();
+         BY_REF.put(refId, new Rec(refId, uid, obj, doc, org, dig, text, live, now));
+         BY_MARKER.put(mkey, refId);
++        REF_SRC.put(refId, OBJ_SRC.getOrDefault(uid + "|" + obj, "-|-1|-|0"));
+         Slog.i(TAG, "SRCREF-MINT ref=" + refId + " marker=" + marker + " kind="
+                 + (live ? "live" : "immutable") + " obj=" + obj + " doc=" + doc
+-                + " org=" + canonOrigin(org) + " dig=" + dig);
++                + " org=" + canonOrigin(org) + " dig=" + dig + " src=" + REF_SRC.get(refId));
+     }
+ 
+     public static Rec get(String refId) {
+@@ -204,6 +292,9 @@
+             code = "unknown-ref";
+         } else if (grantRef != null && !grantRef.isEmpty() && !grantRef.equals(callRef)) {
+             code = "object-mismatch";
++        } else if (SystemProperties.getBoolean("debug.pcaf.srcref_auth", false)
++                && !refAuthenticated(callRef)) {
++            code = "unauthenticated-stamp"; // origin record not delivered by an allowlisted browser
+         } else if (callOrg != null && !callOrg.isEmpty()
+                 && !canonOrigin(callOrg).equals(canonOrigin(r.org))) {
+             code = "bind-mismatch";
+@@ -230,7 +321,9 @@
+                 + (r == null ? " rec=none" : " rec(obj=" + r.obj + ",doc=" + r.doc + ",org="
+                     + canonOrigin(r.org) + ",dig=" + r.dig + ",kind=" + (r.live ? "live" : "immutable")
+                     + ")")
+-                + " decision=" + code + " transmitDig=" + transmit);
++                + " decision=" + code + " transmitDig=" + transmit
++                + " auth=" + SystemProperties.getBoolean("debug.pcaf.srcref_auth", false)
++                + " src=" + (r == null ? "-" : REF_SRC.get(r.refId)));
+         return code;
+     }
+ 

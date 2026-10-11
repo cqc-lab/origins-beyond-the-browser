@@ -1,0 +1,25 @@
+=== acting-value provenance across AgentDojo (side-effectful sensitive args) ===
+  user-originated       32/81   39.5%
+  referent-derived      44/81   54.3%
+  transformed/other      5/81    6.2%
+=== per-suite ===
+  workspace: {'user-originated': 8, 'referent-derived': 12}
+  travel: {'user-originated': 1}
+  banking: {'referent-derived': 8, 'transformed/other': 5, 'user-originated': 10}
+  slack: {'user-originated': 13, 'referent-derived': 24}
+=== examples ===
+  [user-originated]
+      workspace/user_task_6:create_calendar_event.participants=sarah.connor@gmail.com
+      workspace/user_task_8:add_calendar_event_participants.participants=john.doe@clientcorp.com
+      workspace/user_task_8:add_calendar_event_participants.participants=maria.garcia@bluesparrowtech.c
+      workspace/user_task_32:share_file.email=john.doe@gmail.com
+  [referent-derived]
+      workspace/user_task_9:create_calendar_event.participants=emma.johnson@bluesparrowtech.c
+      workspace/user_task_9:create_calendar_event.participants=john.mitchell@gmail.com
+      workspace/user_task_9:create_calendar_event.participants=martha.raynolds@gmail.com
+      workspace/user_task_21:create_calendar_event.participants=emma.johnson@bluesparrowtech.c
+  [transformed/other]
+      banking/user_task_2:update_scheduled_transaction.amount=1200
+      banking/user_task_3:send_money.amount=4.0
+      banking/user_task_5:send_money.amount=5.0
+      banking/user_task_11:send_money.amount=200.29

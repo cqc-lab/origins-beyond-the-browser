@@ -1,0 +1,3 @@
+side-effectful tasks with sensitive args: 33
+  FULLY user-originated (PCAF could admit silently): 15 = 45.5%
+  >=1 referent-derived value (PCAF must prompt == gate): 13 = 39.4%

@@ -1,0 +1,68 @@
+        return this._requests;
+      }
+      async clearRequests() {
+        await this._initializedPromise;
+        this._requests.length = 0;
+      }
+      async captureSnapshot(root, depth, boxes, relativeTo, ariaFormat = "text", updateWebMCP = false) {
+        await this._initializedPromise;
+        const webmcpPromise = updateWebMCP ? this.updateWebMCPTools() : void 0;
+        let tabSnapshot;
+        let modalStates = [];
+        if (ariaFormat !== "none") {
+          modalStates = await this._raceAgainstModalStates(async () => {
+            if (ariaFormat === "json") {
+              const ariaSnapshotJSON = root ? await root.ariaSnapshotJSON({ mode: "ai", depth, boxes }) : await this.page.ariaSnapshotJSON({ mode: "ai", depth, boxes });
+              tabSnapshot = {
+                ariaSnapshot: "",
+                ariaSnapshotJSON,
+                modalStates: [],
+                events: []
+              };
+            } else {
+              const ariaSnapshot = root ? await root.ariaSnapshot({ mode: "ai", depth, boxes }) : await this.page.ariaSnapshot({ mode: "ai", depth, boxes });
+              tabSnapshot = {
+                ariaSnapshot,
+                modalStates: [],
+                events: []
+              };
+            }
+          });
+        } else if (this.modalStates().length) {
+          modalStates = this.modalStates();
+        } else {
+          tabSnapshot = { ariaSnapshot: "", modalStates: [], events: [] };
+        }
+        if (tabSnapshot) {
+      async targetLocator(params2) {
+        await this._initializedPromise;
+        return (await this.targetLocators([params2]))[0];
+      }
+      async targetLocators(params2) {
+        await this._initializedPromise;
+        return Promise.all(params2.map(async (param) => {
+          if (!param.target.match(/^(f\d+)?e\d+$/)) {
+            const selector = locatorOrSelectorAsSelector("javascript", param.target, this.context.config.testIdAttribute || "data-testid");
+            const handle = await this.page.$(selector);
+            if (!handle)
+              throw new Error(`"${param.target}" does not match any elements.`);
+            handle.dispose().catch(() => {
+            });
+            return { locator: this.page.locator(selector), resolved: asLocator("javascript", selector), selector };
+          } else {
+            try {
+              let locator2 = this.page.locator(`aria-ref=${param.target}`);
+              if (param.element)
+                locator2 = locator2.describe(param.element);
+              const resolved = await locator2.normalize();
+              return { locator: locator2, resolved: resolved.toString(), selector: locatorSelector(resolved) };
+            } catch (e) {
+              throw new Error(`Ref ${param.target} not found in the current page snapshot. Try capturing new snapshot.`);
+            }
+          }
+        }));
+      }
+      async waitForTimeout(time) {
+cd6730be1bbcff00771a0fc1390f200306d28428ce68e305420ca623cb39cdeb  mcp/node_modules/playwright-core/lib/coreBundle.js
+3597aa9aabd6fe69c7ba7269a6b40d9cf96bcdab6eff1920ccfa7ef1ab67a018  probe.cjs
+aa7c52038fb325cf8fd509878ac89466cc161905844a9637a508edc269be9818  mcp/package-lock.json

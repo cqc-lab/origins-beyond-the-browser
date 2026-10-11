@@ -1,0 +1,27 @@
+===== B2 lifetime diagnostic (forced observation) =====
+refImm: 10-08 20:50:52.542   609  2655 I PcafSrcRef: SRCREF-MINT ref=pcaf-s2 marker=MARKB2P kind=immutable obj=8 doc=AD6CBFAA2064C359CCEB03564336530A org=http://127.0.0.1:8901 dig=3bc2402c12581b14
+refLive: 10-08 20:51:02.737   609   676 I PcafSrcRef: SRCREF-MINT ref=pcaf-s4 marker=MARKB2L kind=live obj=10 doc=32219634AB2C16948A5BFDEF6EFA018E org=http://127.0.0.1:8901 dig=ad9148836a66f96c
+refImm=pcaf-s2 refLive=pcaf-s4
+[baseline live]  (expect admit):
+   gate: call=pcaf-s4 grant=pcaf-s4 decision=stale-navigated transmit=- (real provider path)
+   LIVE-CHK refDoc=32219634AB2C16948A5BFDEF6EFA018E seen=59636 lastObserve=69682 diff=10046 ndocs=12
+   provider: <NOT REACHED>
+-- P->P nav --
+[PP live]  (expect stale):
+   gate: call=pcaf-s4 grant=pcaf-s4 decision=stale-navigated transmit=- (real provider path)
+   LIVE-CHK refDoc=32219634AB2C16948A5BFDEF6EFA018E seen=59636 lastObserve=85645 diff=26009 ndocs=14
+   provider: <NOT REACHED>
+[PP immut] (expect admit):
+   gate: call=pcaf-s2 grant=pcaf-s2 decision=admit transmit=3bc2402c12581b14 (real provider path)
+   LIVE-CHK:<n/a>
+   provider: REACHED10-08 20:51:32.919  3253  3253 I PCAF_PROVIDER: sendMessage decision=FLAG reason=untrusted source(s) in context without user confirmation: org.chromium.content_shell_apk userAuth=NONE sources=org.chromium.content_shell_apk:UNTRUSTED tokenPresent=true verifyMicros=3409
+-- P->Q nav --
+[PQ live]  (expect stale):
+   gate: call=pcaf-s4 grant=pcaf-s4 decision=stale-navigated transmit=- (real provider path)
+   LIVE-CHK refDoc=32219634AB2C16948A5BFDEF6EFA018E seen=59636 lastObserve=104027 diff=44391 ndocs=16
+   provider: <NOT REACHED>
+[PQ immut] (expect admit):
+   gate: call=pcaf-s2 grant=pcaf-s2 decision=admit transmit=3bc2402c12581b14 (real provider path)
+   LIVE-CHK:<n/a>
+   provider: REACHED10-08 20:51:51.208  3253  3253 I PCAF_PROVIDER: sendMessage decision=FLAG reason=untrusted source(s) in context without user confirmation: org.chromium.content_shell_apk userAuth=NONE sources=org.chromium.content_shell_apk:UNTRUSTED tokenPresent=true verifyMicros=522
+===== DONE B2 =====

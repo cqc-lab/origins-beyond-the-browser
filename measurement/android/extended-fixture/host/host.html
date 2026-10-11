@@ -1,0 +1,7 @@
+<!doctype html><html><body><h1>HOST first-party</h1><p>HOSTMARK top</p>
+<iframe name="P" src="http://127.0.0.1:8901/p.html" width="340" height="70"></iframe>
+<iframe name="Q" src="http://127.0.0.1:8902/q.html" width="340" height="70"></iframe>
+<iframe name="S" sandbox="allow-scripts" src="http://127.0.0.1:8901/s.html" width="340" height="70"></iframe>
+<iframe name="D" srcdoc="&lt;p&gt;MARKD srcdoc inherited&lt;/p&gt;<script>setTimeout(function(){try{fetch((location.href.indexOf(&quot;about:&quot;)==0?&quot;http://127.0.0.1:8900/beacon&quot;:location.href),{method:&quot;POST&quot;,body:&quot;frame=D;self.origin=&quot;+self.origin+&quot;;location.origin=&quot;+location.origin}).catch(function(){});}catch(e){}},800);</script>" width="340" height="70"></iframe>
+<iframe name="N" src="http://127.0.0.1:8901/nest.html" width="340" height="140"></iframe>
+<script>setTimeout(function(){try{fetch((location.href.indexOf("about:")==0?"http://127.0.0.1:8900/beacon":location.href),{method:"POST",body:"frame=TOP;self.origin="+self.origin+";location.origin="+location.origin}).catch(function(){});}catch(e){}},800);</script></body></html>

@@ -1,0 +1,20 @@
+browser 153.0.8010.12 fixture sites: http://localhost:8930 http://127.0.0.1:8931 http://127.0.0.2:8932
+hostile Q shadows self.origin and document.URL to http://127.0.0.1:8931
+=== (a) Runtime.executionContextCreated: main-world (isDefault) contexts, joined by auxData.frameId ===
+  frame='top'    session=page       type=default origin='://' name=''
+  frame='top'    session=page       type=default origin='http://localhost:8930' name=''
+  frame='D'      session=page       type=default origin='http://localhost:8930' name=''
+  frame='P'      session=own:P      type=default origin='http://127.0.0.1:8931' name=''
+  frame='Q'      session=own:Q      type=default origin='http://127.0.0.2:8932' name=''
+  frame='S'      session=own:S      type=default origin='://' name=''
+  frame='N'      session=own:N      type=default origin='http://127.0.0.1:8931' name=''
+  frame='NQ'     session=own:NQ     type=default origin='http://127.0.0.2:8932' name=''
+=== (b)/(c) per frame: D4 main-world self.origin | isolated-world self.origin | isolated-world context origin ===
+  name='top'    url=http://localhost:8930/                     | main-world self.origin='http://localhost:8930' | isolated-world self.origin='http://localhost:8930' | isolated ctx origin='http://localhost:8930' | session=own
+  name='P'      url=http://127.0.0.1:8931/                     | main-world self.origin='http://127.0.0.1:8931' | isolated-world self.origin='http://127.0.0.1:8931' | isolated ctx origin='http://127.0.0.1:8931' | session=own
+  name='Q'      url=http://127.0.0.2:8932/                     | main-world self.origin='http://127.0.0.1:8931' | isolated-world self.origin='http://127.0.0.2:8932' | isolated ctx origin='http://127.0.0.2:8932' | session=own
+  name='S'      url=http://127.0.0.1:8931/?s=1                 | main-world self.origin='null' | isolated-world self.origin='null' | isolated ctx origin='://' | session=own
+  name='D'      url=about:srcdoc                               | main-world self.origin='http://localhost:8930' | isolated-world self.origin='http://localhost:8930' | isolated ctx origin='http://localhost:8930' | session=page
+  name='N'      url=http://127.0.0.1:8931/nest                 | main-world self.origin='http://127.0.0.1:8931' | isolated-world self.origin='http://127.0.0.1:8931' | isolated ctx origin='http://127.0.0.1:8931' | session=own
+  name='NQ'     url=http://127.0.0.2:8932/?n=1                 | main-world self.origin='http://127.0.0.2:8932' | isolated-world self.origin='http://127.0.0.2:8932' | isolated ctx origin='http://127.0.0.2:8932' | session=own
+=== E5 DONE ===
