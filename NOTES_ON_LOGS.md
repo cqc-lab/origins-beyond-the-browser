@@ -31,7 +31,7 @@ These notes record known quirks in the raw logs so that a reader does not misrea
    repeat across documents: in the E3 run, `S` and `D` both carry `obj=27`, and `N` and `NQ` both
    carry `obj=39`. A record is identified by the pair (`doc`, `obj`), which is what the grant binds.
 
-6. Build lineage of the gate logs. `onoff_out.txt`, `binding_b1_out.txt`, `lifetime_b2.txt`,
+6. Build lineage of the gate logs. `onoff_out.txt`, `binding_lifetime_b1b2_out.txt`,
    `finalization_race_out.txt`, `inplace_f1_out.txt`, `recovery_cprime_out.txt`, and
    `authenticated_stamp_e2_*` were produced with the earlier `content_shell` patch whose stamp
    carried the URL of the accessibility tree's document (`GetTreeData().url`). For the tuple origins
@@ -45,3 +45,9 @@ These notes record known quirks in the raw logs so that a reader does not misrea
 
 8. Absolute home-directory paths in logs were replaced by `/home/USER` and `/c/Users/USER`; host
    names were replaced by role descriptions. No other content was altered.
+
+9. `gate/logs/inplace_f1_out.txt` contains exactly two cases: one in-place mutation (immutable and live
+   references both admitted; the live re-check did not detect the change) and one unmutated control
+   (both admitted). The paper reports it that way. An earlier 10-08 lifetime diagnostic in which a
+   live reference was wrongly reported stale without navigation is not included; the lifetime results
+   are from the 10-09 run in `binding_lifetime_b1b2_out.txt`, section B2.
