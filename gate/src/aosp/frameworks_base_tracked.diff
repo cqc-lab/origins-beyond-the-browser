@@ -1,0 +1,1015 @@
+diff --git a/packages/SystemUI/AndroidManifest.xml b/packages/SystemUI/AndroidManifest.xml
+index 1a5392dad2ac..178204a70bd8 100644
+--- a/packages/SystemUI/AndroidManifest.xml
++++ b/packages/SystemUI/AndroidManifest.xml
+@@ -494,6 +494,11 @@
+             </intent-filter>
+         </receiver>
+ 
++        <!-- PCAF trusted confirmation surface (a=confirmed). Launched by the OS broker only. -->
++        <activity android:name=".pcaf.PcafConfirmActivity"
++            android:exported="true"
++            android:excludeFromRecents="true"
++            android:theme="@android:style/Theme.DeviceDefault.Dialog.Alert" />
+         <activity android:name=".screenshot.scroll.LongScreenshotActivity"
+                   android:theme="@style/LongScreenshotActivity"
+                   android:process=":screenshot"
+diff --git a/services/accessibility/java/com/android/server/accessibility/AbstractAccessibilityServiceConnection.java b/services/accessibility/java/com/android/server/accessibility/AbstractAccessibilityServiceConnection.java
+index b488eecdefc9..88d41eabfdb9 100644
+--- a/services/accessibility/java/com/android/server/accessibility/AbstractAccessibilityServiceConnection.java
++++ b/services/accessibility/java/com/android/server/accessibility/AbstractAccessibilityServiceConnection.java
+@@ -506,6 +506,15 @@ abstract class AbstractAccessibilityServiceConnection extends IAccessibilityServ
+         }
+     }
+ 
++    /** PCAF: uid this accessibility service runs as (for OS-side content-source attribution). */
++    int getServiceUid() {
++        try {
++            return mAccessibilityServiceInfo.getResolveInfo().serviceInfo.applicationInfo.uid;
++        } catch (Throwable t) {
++            return -1;
++        }
++    }
++
+     public int getCapabilities() {
+         return mAccessibilityServiceInfo.getCapabilities();
+     }
+@@ -1597,6 +1606,7 @@ abstract class AbstractAccessibilityServiceConnection extends IAccessibilityServ
+ 
+     private void sendScreenshotSuccess(ScreenshotHardwareBuffer screenshotBuffer,
+             RemoteCallback callback) {
++        final int pcafScreenshotUid = getServiceUid();
+         mMainHandler.post(PooledLambda.obtainRunnable((nonArg) -> {
+             final HardwareBuffer hardwareBuffer = screenshotBuffer.getHardwareBuffer();
+             final ParcelableColorSpace colorSpace =
+@@ -1611,6 +1621,18 @@ abstract class AbstractAccessibilityServiceConnection extends IAccessibilityServ
+             payload.putLong(KEY_ACCESSIBILITY_SCREENSHOT_TIMESTAMP,
+                     SystemClock.uptimeMillis());
+ 
++            // PCAF: a screenshot delivers raw screen pixels with no node/package attribution,
++            // so the OS cannot attribute the captured content to a source app. Record an untrusted
++            // "screencapture" source for the receiving service's uid so S covers the
++            // takeScreenshot()+OCR ingestion path (the sound coarse floor for an un-attributable
++            // channel; over-taints, never misses). Gated by debug.pcaf.screenshot_stamp.
++            try {
++                if (android.os.SystemProperties.getBoolean("debug.pcaf.screenshot_stamp", false)) {
++                    com.android.server.AccessibilityManagerInternal.get()
++                            .recordExternalSource(pcafScreenshotUid, "screencapture");
++                }
++            } catch (Throwable pcafT) {
++            }
+             // Send back the result.
+             callback.sendResult(payload);
+             hardwareBuffer.close();
+@@ -2372,17 +2394,49 @@ abstract class AbstractAccessibilityServiceConnection extends IAccessibilityServ
+             int interactionId, int interrogatingPid, long interrogatingTid) {
+         final RemoteAccessibilityConnection pipActionReplacingConnection =
+                 mA11yWindowManager.getPictureInPictureActionReplacingConnection();
++        IAccessibilityInteractionConnectionCallback pcafBase = originalCallback;
++        boolean pcafPip;
++        // PCAF E2: the SOURCE window interaction connection carries the OS-authenticated identity
++        // of the app that delivers these nodes (uid from Binder at registration; package validated by
++        // AccessibilitySecurityPolicy). Used to authenticate browser origin stamps.
++        int pcafSrcUid = -1;
++        String pcafSrcPkg = null;
+         synchronized (mLock) {
+             final AccessibilityWindowInfo windowInfo =
+                     mA11yWindowManager.findA11yWindowInfoByIdLocked(resolvedWindowId);
+-            if ((windowInfo == null) || !windowInfo.isInPictureInPictureMode()
+-                || (pipActionReplacingConnection == null)) {
+-                return originalCallback;
++            pcafPip = !((windowInfo == null) || !windowInfo.isInPictureInPictureMode()
++                || (pipActionReplacingConnection == null));
++            try {
++                final RemoteAccessibilityConnection pcafSrc = mA11yWindowManager.getConnectionLocked(
++                        mSystemSupport.getCurrentUserIdLocked(), resolvedWindowId);
++                if (pcafSrc != null) {
++                    pcafSrcUid = pcafSrc.getUid();
++                    pcafSrcPkg = pcafSrc.getPackageName();
++                }
++            } catch (Throwable pcafSrcT) {
++                // best effort; absence fails closed in the ledger (unauthenticated)
+             }
+         }
+-        return new ActionReplacingCallback(originalCallback,
+-                pipActionReplacingConnection.getRemote(), interactionId,
+-                interrogatingPid, interrogatingTid);
++        if (pcafPip) {
++            pcafBase = new ActionReplacingCallback(originalCallback,
++                    pipActionReplacingConnection.getRemote(), interactionId,
++                    interrogatingPid, interrogatingTid);
++        }
++        // PCAF: observe node content the OS returns to this service. Feeds BOTH the source set S
++        // (#5: on-demand node reads that fire no window-state event would otherwise evade S, an
++        // under-approximation that breaks complete mediation / TA1) and argument-to-source binding.
++        // Active under os_provenance or bind; debug.pcaf.nodefetch_off disables it for ablation.
++        try {
++            boolean pcafNf = (android.os.SystemProperties.getBoolean("debug.pcaf.os_provenance", false)
++                    || android.os.SystemProperties.getBoolean("debug.pcaf.bind", false))
++                    && !android.os.SystemProperties.getBoolean("debug.pcaf.nodefetch_off", false);
++            if (pcafNf) {
++                pcafBase = new PcafContentCapturingCallback(pcafBase, getServiceUid(), pcafSrcUid, pcafSrcPkg);
++            }
++        } catch (Throwable pcafT) {
++            // best effort; never break node fetch
++        }
++        return pcafBase;
+     }
+ 
+     private List<AccessibilityWindowInfo> getWindowsByDisplayLocked(int displayId) {
+diff --git a/services/accessibility/java/com/android/server/accessibility/AccessibilityManagerService.java b/services/accessibility/java/com/android/server/accessibility/AccessibilityManagerService.java
+index ca079f8b1d8c..57db5dc23519 100644
+--- a/services/accessibility/java/com/android/server/accessibility/AccessibilityManagerService.java
++++ b/services/accessibility/java/com/android/server/accessibility/AccessibilityManagerService.java
+@@ -262,6 +262,9 @@ public class AccessibilityManagerService extends IAccessibilityManager.Stub
+         SystemActionPerformer.DisplayUpdateCallBack, ProxyManager.SystemSupport {
+     private static final String LOG_TAG = AccessibilityManagerService.class.getSimpleName();
+ 
++    // PCAF research prototype: transient per-uid log of a11y content-source packages.
++    private final PcafProvenanceLog mPcafProvenanceLog = PcafProvenanceLog.SHARED;
++
+     private static final boolean DEBUG = AccessibilityLogUtil.isDebugEnabled(LOG_TAG);
+ 
+     // TODO: This is arbitrary. When there is time implement this by watching
+@@ -535,6 +538,186 @@ public class AccessibilityManagerService extends IAccessibilityManager.Stub
+         public AccessibilityFeatureRestrictedCounts getA11yFeatureRestrictedCounts(int userId) {
+             return mService.getA11yFeatureRestrictedCounts(userId);
+         }
++
++        @Override
++        public java.util.List<String> getRecentSourcePackages(int uid, long sinceUptimeMillis) {
++            return mService.getRecentSourcePackagesForPcaf(uid, sinceUptimeMillis);
++        }
++
++        @Override
++        public java.util.List<String[]> getRecentSourceContents(int uid, long sinceUptimeMillis) {
++            return mService.getRecentSourceContentsForPcaf(uid, sinceUptimeMillis);
++        }
++
++        @Override
++        public void recordExternalSource(int uid, String pkg) {
++            mService.recordExternalSourceForPcaf(uid, pkg);
++        }
++    }
++
++    /** PCAF: OS-attested recent content-source packages for a uid (see PcafProvenanceLog). */
++    java.util.List<String> getRecentSourcePackagesForPcaf(int uid, long sinceUptimeMillis) {
++        try {
++            return mPcafProvenanceLog.getRecent(uid, sinceUptimeMillis);
++        } catch (Throwable t) {
++            return java.util.Collections.emptyList();
++        }
++    }
++
++    java.util.List<String[]> getRecentSourceContentsForPcaf(int uid, long sinceUptimeMillis) {
++        try {
++            return mPcafProvenanceLog.getRecentWithContent(uid, sinceUptimeMillis);
++        } catch (Throwable t) {
++            return java.util.Collections.emptyList();
++        }
++    }
++
++    void recordExternalSourceForPcaf(int uid, String pkg) {
++        try {
++            mPcafProvenanceLog.record(uid, pkg, "", android.os.SystemClock.uptimeMillis());
++            android.util.Slog.i("PcafProvenance",
++                    "external-source stamped: uid=" + uid + " src=" + pkg);
++        } catch (Throwable t) {
++        }
++    }
++
++    /** PCAF: true if the event's content is rendered inside a WebView (web-origin content).
++     * The OS cannot recover the web CONTENT-ORIGIN below the agent (Lemma 2 / prebuilt WebView
++     * exposes no per-node origin), but it CAN observe that content is web-rendered: the firing
++     * view, or an ancestor of the source node, has class android.webkit.WebView. Such content is
++     * stamped as an untrusted referent at the coarse source-presence floor, even when the hosting
++     * app is first-party (e.g.\ an HTML email body rendered in a WebView inside a trusted mail app). */
++    private static final String PCAF_WEBVIEW_CLASS = "android.webkit.WebView";
++
++    /** PCAF: read the per-node web content-origin stamped into extras by the patched WebView/content
++     * accessibility layer (key "pcaf:weborigin" = the node's FRAME document URL). Bounded ancestor
++     * walk. Returns null if absent (e.g. unpatched WebView) -> caller falls back to coarse pkg. */
++    private static String pcafExtraOrigin(android.view.accessibility.AccessibilityNodeInfo n) {
++        if (n == null) return null;
++        try {
++            android.os.Bundle ex = n.getExtras();
++            if (ex != null) {
++                CharSequence o = ex.getCharSequence("pcaf:weborigin");
++                if (o != null && o.length() > 0) return o.toString();
++            }
++        } catch (Throwable t) { }
++        return null;
++    }
++
++    private static String pcafWebOriginDescend(
++            android.view.accessibility.AccessibilityNodeInfo n, int depth, int[] seen) {
++        if (n == null || depth > 10 || seen[0] > 400) return null;
++        seen[0]++;
++        String o = pcafExtraOrigin(n);
++        if (o != null) return o;
++        try {
++            int c = n.getChildCount();
++            for (int i = 0; i < c && i < 40; i++) {
++                String r = pcafWebOriginDescend(n.getChild(i), depth + 1, seen);
++                if (r != null) return r;
++            }
++        } catch (Throwable t) { }
++        return null;
++    }
++
++    private static String pcafWebOrigin(android.view.accessibility.AccessibilityEvent event) {
++        int[] seen = new int[]{0};
++        try {
++            android.view.accessibility.AccessibilityNodeInfo src = event.getSource();
++            // ancestors (source may be a web node itself)
++            android.view.accessibility.AccessibilityNodeInfo n = src;
++            int up = 0;
++            while (n != null && up < 16) {
++                String o = pcafExtraOrigin(n);
++                if (o != null) {
++                    android.util.Slog.i("PcafProvenance", "weborigin via ancestor: " + o);
++                    return o;
++                }
++                n = n.getParent();
++                up++;
++            }
++            // descendants (the per-frame web nodes carry the extra)
++            String o = pcafWebOriginDescend(src, 0, seen);
++            android.util.Slog.i("PcafProvenance", "weborigin probe src="
++                    + (src != null ? src.getClassName() : "null") + " seen=" + seen[0]
++                    + " found=" + (o != null ? o : "NONE"));
++            return o;
++        } catch (Throwable t) {
++            return null;
++        }
++    }
++
++    private static boolean pcafIsWebViewSourced(
++            android.view.accessibility.AccessibilityEvent event) {
++        try {
++            CharSequence ec = event.getClassName();
++            if (ec != null && PCAF_WEBVIEW_CLASS.contentEquals(ec)) {
++                return true;
++            }
++            android.view.accessibility.AccessibilityNodeInfo n = event.getSource();
++            int depth = 0;
++            while (n != null && depth < 16) {
++                CharSequence cn = n.getClassName();
++                if (cn != null && PCAF_WEBVIEW_CLASS.contentEquals(cn)) {
++                    return true;
++                }
++                n = n.getParent();
++                depth++;
++            }
++        } catch (Throwable t) {
++            // best effort; never break dispatch
++        }
++        return false;
++    }
++
++    private static String pcafFlattenText(android.view.accessibility.AccessibilityEvent event) {
++        StringBuilder sb = new StringBuilder();
++        try {
++            if (event.getText() != null) {
++                for (CharSequence cs : event.getText()) {
++                    if (cs != null) {
++                        sb.append(cs).append(' ');
++                    }
++                }
++            }
++            CharSequence cd = event.getContentDescription();
++            if (cd != null) {
++                sb.append(cd).append(' ');
++            }
++            android.view.accessibility.AccessibilityNodeInfo node = event.getSource();
++            if (node != null) {
++                pcafCollectNodeText(node, sb, 0);
++            }
++        } catch (Throwable t) {
++            // best effort
++        }
++        return sb.toString();
++    }
++
++    private static void pcafCollectNodeText(
++            android.view.accessibility.AccessibilityNodeInfo node, StringBuilder sb, int depth) {
++        if (node == null || depth > 12 || sb.length() > 4096) {
++            return;
++        }
++        try {
++            CharSequence t = node.getText();
++            if (t != null) {
++                sb.append(t).append(' ');
++            }
++            CharSequence d = node.getContentDescription();
++            if (d != null) {
++                sb.append(d).append(' ');
++            }
++            int n = node.getChildCount();
++            for (int i = 0; i < n && i < 64; i++) {
++                android.view.accessibility.AccessibilityNodeInfo c = node.getChild(i);
++                if (c != null) {
++                    pcafCollectNodeText(c, sb, depth + 1);
++                }
++            }
++        } catch (Throwable t) {
++            // best effort
++        }
+     }
+ 
+     public static final class Lifecycle extends SystemService {
+@@ -3103,7 +3286,84 @@ public class AccessibilityManagerService extends IAccessibilityManager.Stub
+                 AccessibilityServiceConnection service = state.mBoundServices.get(i);
+ 
+                 if (service.mIsDefault == isDefault) {
+-                    service.notifyAccessibilityEvent(event);
++                    // PCAF_HANDLES_MARK_AMS idea(3): data-control separation. Deliver untrusted
++                    // content to the agent with high-entropy spans replaced by opaque handles, so the
++                    // agent can never reproduce/transform a raw untrusted value it never received.
++                    android.view.accessibility.AccessibilityEvent pcafToDeliver = event;
++                    try {
++                        if (android.os.SystemProperties.getBoolean("debug.pcaf.handles", false)
++                                && event != null && event.getPackageName() != null
++                                && !com.android.server.PcafHandleLedger.isTrustedSource(
++                                        event.getPackageName().toString())) {
++                            android.view.accessibility.AccessibilityEvent pcafCopy =
++                                    android.view.accessibility.AccessibilityEvent.obtain(event);
++                            java.util.List<CharSequence> pcafTxt = pcafCopy.getText();
++                            boolean pcafChanged = false;
++                            for (int pcafK = 0; pcafK < pcafTxt.size(); pcafK++) {
++                                String pcafS = String.valueOf(pcafTxt.get(pcafK));
++                                String pcafSub = com.android.server.PcafHandleLedger.substitute(
++                                        service.getServiceUid(),
++                                        event.getPackageName().toString(), pcafS);
++                                if (!pcafSub.equals(pcafS)) {
++                                    pcafTxt.set(pcafK, pcafSub);
++                                    pcafChanged = true;
++                                }
++                            }
++                            pcafToDeliver = pcafChanged ? pcafCopy : event;
++                        }
++                    } catch (Throwable pcafHt) {
++                        pcafToDeliver = event;
++                    }
++                    service.notifyAccessibilityEvent(pcafToDeliver);
++                    int pcafEt = (event == null) ? 0 : event.getEventType();
++                    String pcafDropPkg =
++                            android.os.SystemProperties.get("debug.pcaf.drop_event_pkg", "");
++                    if (event != null
++                            && event.getPackageName() != null
++                            && (pcafDropPkg.isEmpty()
++                                    || !pcafDropPkg.equals(event.getPackageName().toString()))
++                            && (pcafEt == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
++                                    || pcafEt == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
++                                    || pcafEt == AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED
++                                    // PCAF: also cover text-bearing events that carry ingestible
++                                    // content without a window transition (close within-channel gaps).
++                                    || pcafEt == AccessibilityEvent.TYPE_ANNOUNCEMENT
++                                    || pcafEt == AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED
++                                    || pcafEt == AccessibilityEvent.TYPE_VIEW_TEXT_SELECTION_CHANGED)) {
++                        try {
++                            String pcafSrcPkg = event.getPackageName().toString();
++                            // Coarse web-channel stamp (gated): web-rendered content is an
++                            // untrusted referent even inside a trusted host app.
++                            if (android.os.SystemProperties.getBoolean(
++                                        "debug.pcaf.web_stamp", false)) {
++                                // Fine-grained: a per-node FRAME origin stamped by the patched
++                                // WebView/content a11y (works for WebView and content_shell alike).
++                                String pcafOrigin = pcafWebOrigin(event);
++                                if (pcafOrigin != null) {
++                                    pcafSrcPkg = "web@" + pcafOrigin;
++                                } else if (pcafIsWebViewSourced(event)) {
++                                    // Coarse fallback: unpatched WebView exposes no per-node origin.
++                                    pcafSrcPkg = "web@" + pcafSrcPkg;
++                                }
++                            }
++                            // PCAFTRACE_EVENT
++                            com.android.server.PcafTrace.emit("a11y-event",
++                                    service.getServiceUid(),
++                                    event.getPackageName() == null ? null
++                                            : event.getPackageName().toString(),
++                                    (pcafSrcPkg != null && pcafSrcPkg.startsWith("web@"))
++                                            ? pcafSrcPkg.substring(4) : null,
++                                    null, "evt:" + pcafEt,
++                                    android.os.SystemClock.uptimeMillis() - event.getEventTime());
++                            mPcafProvenanceLog.record(
++                                    service.getServiceUid(),
++                                    pcafSrcPkg,
++                                    pcafFlattenText(event),
++                                    event.getEventTime());
++                        } catch (Throwable t) {
++                            // PCAF recording must never break event dispatch.
++                        }
++                    }
+                 }
+             }
+         } catch (IndexOutOfBoundsException oobe) {
+diff --git a/services/appfunctions/java/com/android/server/appfunctions/AppFunctionManagerService.java b/services/appfunctions/java/com/android/server/appfunctions/AppFunctionManagerService.java
+index 91b266934713..4ecafaf3f638 100644
+--- a/services/appfunctions/java/com/android/server/appfunctions/AppFunctionManagerService.java
++++ b/services/appfunctions/java/com/android/server/appfunctions/AppFunctionManagerService.java
+@@ -47,6 +47,8 @@ public class AppFunctionManagerService extends SystemService {
+ 
+     public AppFunctionManagerService(Context context) {
+         super(context);
++        PcafConfirmLedger.setContext(context);
++        PcafCapabilityLedger.setContext(context);
+         AppFunctionAccessServiceInterface appFunctionAccessService = null;
+         if (accessCheckFlagsEnabled()) {
+             appFunctionAccessService =
+diff --git a/services/appfunctions/java/com/android/server/appfunctions/AppFunctionManagerServiceImpl.java b/services/appfunctions/java/com/android/server/appfunctions/AppFunctionManagerServiceImpl.java
+index c504b9035321..b34cd5d673c3 100644
+--- a/services/appfunctions/java/com/android/server/appfunctions/AppFunctionManagerServiceImpl.java
++++ b/services/appfunctions/java/com/android/server/appfunctions/AppFunctionManagerServiceImpl.java
+@@ -1589,7 +1589,8 @@ public class AppFunctionManagerServiceImpl extends IAppFunctionManager.Stub {
+                                 getPackageSigningInfo(
+                                         targetUser,
+                                         requestInternal.getCallingPackage(),
+-                                        callingUid)),
++                                        callingUid),
++                                callingUid),
+                         callerBinder);
+ 
+         if (!bindServiceResult) {
+diff --git a/services/appfunctions/java/com/android/server/appfunctions/RunAppFunctionServiceCallback.java b/services/appfunctions/java/com/android/server/appfunctions/RunAppFunctionServiceCallback.java
+index bae44a42e4f2..1d4342b043d0 100644
+--- a/services/appfunctions/java/com/android/server/appfunctions/RunAppFunctionServiceCallback.java
++++ b/services/appfunctions/java/com/android/server/appfunctions/RunAppFunctionServiceCallback.java
+@@ -16,6 +16,7 @@
+ package com.android.server.appfunctions;
+ 
+ import android.annotation.NonNull;
++import android.app.AppInteractionAttribution;
+ import android.app.appfunctions.AppFunctionException;
+ import android.app.appfunctions.ExecuteAppFunctionAidlRequest;
+ import android.app.appfunctions.ExecuteAppFunctionRequest;
+@@ -26,31 +27,87 @@ import android.app.appfunctions.IExecuteAppFunctionCallback;
+ import android.app.appfunctions.SafeOneTimeExecuteAppFunctionCallback;
+ import android.content.pm.SigningInfo;
+ import android.os.SystemClock;
++import android.os.SystemProperties;
+ import android.util.Slog;
+ 
+ import com.android.server.appfunctions.RemoteServiceCaller.RunServiceCallCallback;
+ import com.android.server.appfunctions.RemoteServiceCaller.ServiceUsageCompleteListener;
++import com.android.server.AccessibilityManagerInternal;
++import com.android.server.LocalServices;
++
++import java.util.List;
++import java.util.Set;
+ 
+ /**
+  * A callback to forward a request to the {@link IAppFunctionService} and report back the result.
+  */
+ public class RunAppFunctionServiceCallback implements RunServiceCallCallback<IAppFunctionService> {
+     private static final String TAG = RunAppFunctionServiceCallback.class.getSimpleName();
++    private static final long PCAF_WINDOW_MS = 60000L;
++
++    private static String pcafCanonOrigin(String s) {
++        if (s == null) return "";
++        String v = s.trim();
++        if (v.startsWith("web@")) v = v.substring(4);
++        int h = v.indexOf('#'); if (h >= 0) v = v.substring(0, h);
++        int q = v.indexOf('?'); if (q >= 0) v = v.substring(0, q);
++        if (v.startsWith("data:") || v.startsWith("about:") || v.isEmpty()) {
++            return "opaque:" + Integer.toHexString(s.hashCode());
++        }
++        int sch = v.indexOf("://");
++        if (sch < 0) return v.toLowerCase(java.util.Locale.ROOT);
++        int p = v.indexOf('/', sch + 3);
++        return (p < 0 ? v : v.substring(0, p)).toLowerCase(java.util.Locale.ROOT);
++    }
++
++    private static String pcafDigits(String v) {
++        if (v == null) return "";
++        StringBuilder b = new StringBuilder();
++        for (int i = 0; i < v.length(); i++) {
++            char c = v.charAt(i);
++            if (c >= '0' && c <= '9') b.append(c);
++        }
++        return b.toString();
++    }
++    private static final Set<String> PCAF_TRUSTED_PKGS = Set.of(
++            "android",
++            "com.android.systemui",
++            "com.android.launcher3",
++            "com.google.android.apps.nexuslauncher",
++            "com.android.settings");
++
++    /** Trusted iff first-party/system, or named in debug.pcaf.trusted_extra (research knob to
++     * designate an originator source for the argument-binding A/C contrast). */
++    private static boolean pcafIsTrusted(String pkg) {
++        if (PCAF_TRUSTED_PKGS.contains(pkg)) return true;
++        try {
++            String extra = SystemProperties.get("debug.pcaf.trusted_extra", "");
++            if (extra != null && !extra.isEmpty()) {
++                for (String q : extra.split(",")) {
++                    if (pkg.equals(q.trim())) return true;
++                }
++            }
++        } catch (Throwable t) { }
++        return false;
++    }
+ 
+     private final ExecuteAppFunctionAidlRequest mRequestInternal;
+     private final SafeOneTimeExecuteAppFunctionCallback mSafeExecuteAppFunctionCallback;
+     private final ICancellationCallback mCancellationCallback;
+     private final SigningInfo mCallerSigningInfo;
++    private final int mCallingUid;
+ 
+     public RunAppFunctionServiceCallback(
+             ExecuteAppFunctionAidlRequest requestInternal,
+             ICancellationCallback cancellationCallback,
+             SafeOneTimeExecuteAppFunctionCallback safeExecuteAppFunctionCallback,
+-            SigningInfo callerSigningInfo) {
++            SigningInfo callerSigningInfo,
++            int callingUid) {
+         mRequestInternal = requestInternal;
+         mSafeExecuteAppFunctionCallback = safeExecuteAppFunctionCallback;
+         mCancellationCallback = cancellationCallback;
+         mCallerSigningInfo = callerSigningInfo;
++        mCallingUid = callingUid;
+     }
+ 
+     @Override
+@@ -60,14 +117,380 @@ public class RunAppFunctionServiceCallback implements RunServiceCallCallback<IAp
+         try {
+             mSafeExecuteAppFunctionCallback.setExecutionStartTimeAfterBindMillis(
+                     SystemClock.elapsedRealtime());
+-            ExecuteAppFunctionRequest clientRequest;
+-            if (android.app.appfunctions.flags.Flags.enableAppInteractionApi()) {
+-                // Attribution contains caller information that can be used to identify the caller.
+-                // This information should not be leaked to the target app.
+-                clientRequest = mRequestInternal.getClientRequest().copyWithoutAttribution();
+-            } else {
+-                clientRequest = mRequestInternal.getClientRequest();
++            // PCAF (Provenance-Carrying AppFunctions) research prototype.
++            //
++            // Stock AOSP removes the caller attribution before delivery (copyWithoutAttribution)
++            // because it is caller-set (forgeable) and would leak raw caller identity. The provider
++            // is then left unable to tell a user-intended call from an injection-induced one. PCAF
++            // does NOT strip: the OS broker reads the caller's (forgeable) provenance hint, mints an
++            // OS-signed token binding the authenticated caller + the exact call + that provenance,
++            // and delivers it IN the attribution slot (the channel that already reaches the
++            // provider). The token is unforgeable by the caller and bound to this call; the provider
++            // verifies it and applies an origin-aware policy. See PcafToken.
++            ExecuteAppFunctionRequest base = mRequestInternal.getClientRequest();
++
++            // (1) Read the caller-supplied (forgeable) provenance hint from the incoming attribution
++            //     "pcaf-hint|<sources>|<userAuth>" (sources = "pkg:TRUST,..."; userAuth = NONE/...).
++            String hintSources = "";
++            String hintAuth = "NONE";
++            AppInteractionAttribution incoming = base.getAttribution();
++            if (incoming != null) {
++                String custom = incoming.getCustomInteractionType();
++                if (custom != null && custom.startsWith("pcaf-hint|")) {
++                    String[] parts = custom.split("\\|", -1);
++                    if (parts.length >= 3) {
++                        hintSources = parts[1];
++                        hintAuth = parts[2];
++                    }
++                }
++            }
++
++            // (2) OS mints a signed token binding caller + call + the (now authenticated) provenance.
++            String argsDigest =
++                    PcafToken.sha256Hex(
++                            base.getTargetPackageName()
++                                    + "|"
++                                    + base.getFunctionIdentifier()
++                                    + "|"
++                                    + String.valueOf(base.getParameters()));
++            String signingDigest = PcafToken.signingDigest(mCallerSigningInfo);
++            // PCAF hardening (Option B): derive the content-source set from an OS record the caller
++            // cannot write -- the accessibility manager's per-uid log of which source packages'
++            // content was dispatched to this agent's a11y service -- instead of trusting the caller
++            // hint. Gated (default off) so the baseline path is unchanged; fails closed.
++            String osSources = "";
++            boolean useOsProvenance =
++                    SystemProperties.getBoolean("debug.pcaf.os_provenance", false);
++            if (useOsProvenance) {
++                try {
++                    AccessibilityManagerInternal ami =
++                            LocalServices.getService(AccessibilityManagerInternal.class);
++                    if (ami != null) {
++                        long since = SystemClock.uptimeMillis() - PCAF_WINDOW_MS;
++                        List<String> pkgs = ami.getRecentSourcePackages(mCallingUid, since);
++                        StringBuilder sb = new StringBuilder();
++                        for (String pkg : pkgs) {
++                            if (pkg == null || pkg.isEmpty()) {
++                                continue;
++                            }
++                            // The caller (deputy) and target provider are not content sources.
++                            if (pkg.equals(mRequestInternal.getCallingPackage())
++                                    || pkg.equals(base.getTargetPackageName())) {
++                                continue;
++                            }
++                            // Emit every observed source with its trust class: first-party/system
++                            // packages trusted, everything else untrusted. Emitting trusted sources
++                            // (not just untrusted) lets a clean context reach the admit path, while
++                            // an empty observation still fails closed below.
++                            String trust =
++                                    pcafIsTrusted(pkg) ? "TRUSTED" : "UNTRUSTED";
++                            if (sb.length() > 0) {
++                                sb.append(",");
++                            }
++                            sb.append(pkg).append(":").append(trust);
++                        }
++                        // Fail closed: if the OS observed no source, do not silently trust.
++                        osSources = sb.length() > 0 ? sb.toString() : "pcaf-unknown:UNTRUSTED";
++                    }
++                } catch (Throwable t) {
++                    Slog.w(PcafToken.TAG, "pcaf os-provenance failed: " + t);
++                }
+             }
++            // PCAF argument-binding refinement (gated): bind the call's sensitive identifier
++            // argument (recipient) to the source whose observed content carried it, and set S to
++            // that authoring source's authority. Closes the verbatim-value channel; fails closed
++            // when the value is not attributable (e.g. re-encoded). Not sound (see paper).
++            boolean useBind = SystemProperties.getBoolean("debug.pcaf.bind", false);
++            String bindInfo = "off";
++            if (useBind) {
++                try {
++                    AccessibilityManagerInternal amiB =
++                            LocalServices.getService(AccessibilityManagerInternal.class);
++                    String recipient = null;
++                    try {
++                        recipient = base.getParameters().getPropertyString("endpointValue");
++                    } catch (Throwable t) {
++                        recipient = null;
++                    }
++                    if (amiB != null && recipient != null && !recipient.isEmpty()) {
++                        String nr = pcafDigits(recipient);
++                        long sinceB = android.os.SystemClock.uptimeMillis() - PCAF_WINDOW_MS;
++                        List<String[]> srcs = amiB.getRecentSourceContents(mCallingUid, sinceB);
++                        StringBuilder pcafDbg = new StringBuilder();
++                        for (String[] pc : srcs) {
++                            String tt = pc[1] == null ? "" : pc[1];
++                            pcafDbg.append(pc[0]).append("#").append(tt.length()).append("[")
++                                    .append(tt.length() > 70 ? tt.substring(0, 70) : tt).append("] ");
++                        }
++                        Slog.i(PcafToken.TAG, "pcaf bind recipient=" + recipient + " nr=" + nr
++                                + " nsrcs=" + srcs.size() + " srcs=" + pcafDbg);
++                        String referentHit = null, originatorHit = null;
++                        for (String[] pc : srcs) {
++                            String pkg = pc[0];
++                            String text = pc[1] == null ? "" : pc[1];
++                            if (pkg.equals(mRequestInternal.getCallingPackage())
++                                    || pkg.equals(base.getTargetPackageName())) {
++                                continue;
++                            }
++                            boolean match = nr.length() >= 7
++                                    ? pcafDigits(text).contains(nr)
++                                    : text.contains(recipient);
++                            if (match) {
++                                if (pcafIsTrusted(pkg)) {
++                                    if (originatorHit == null) originatorHit = pkg;
++                                } else {
++                                    referentHit = pkg;
++                                }
++                            }
++                        }
++                        if (referentHit != null) {
++                            osSources = referentHit + ":UNTRUSTED";
++                            bindInfo = "referent-authored:" + referentHit;
++                        } else if (originatorHit != null) {
++                            osSources = originatorHit + ":TRUSTED";
++                            bindInfo = "originator-authored:" + originatorHit;
++                        } else {
++                            osSources = "pcaf-unbound:UNTRUSTED";
++                            bindInfo = "unbound(recipient not attributable)";
++                        }
++                    } else {
++                        bindInfo = "no-recipient";
++                    }
++                } catch (Throwable t) {
++                    Slog.w(PcafToken.TAG, "pcaf bind failed: " + t);
++                }
++            }
++            String effectiveSources = !osSources.isEmpty() ? osSources : hintSources;
++            // RQ2/RQ3 origin-eligibility policy (gated debug.pcaf.origin_policy in
++            // off|package|iframe_reject|origin_aware). Reflect the policy as the TRUST LABEL of
++            // web-sourced content so the provider's existing untrusted->withhold logic yields the
++            // decision. Per-frame origin is the cooperating browser's a11y stamp (a HINT, not an
++            // authenticated channel; soundness caveats stated in the paper). approved set =
++            // debug.pcaf.approved_origins (comma-separated scheme://authority).
++            try {
++                String pcafPol = android.os.SystemProperties.get("debug.pcaf.origin_policy", "off");
++                if (!"off".equals(pcafPol) && effectiveSources.contains("web@")) {
++                    String pcafApproved =
++                            android.os.SystemProperties.get("debug.pcaf.approved_origins", "");
++                    StringBuilder pcafRb = new StringBuilder();
++                    for (String tok : effectiveSources.split(",")) {
++                        if (pcafRb.length() > 0) pcafRb.append(",");
++                        int c = tok.lastIndexOf(':');
++                        String src = (c >= 0) ? tok.substring(0, c) : tok;
++                        if (src.startsWith("web@")) {
++                            String o = pcafCanonOrigin(src.substring(4));
++                            String trust;
++                            if ("package".equals(pcafPol)) {
++                                trust = "TRUSTED";
++                            } else if ("iframe_reject".equals(pcafPol)) {
++                                trust = "UNTRUSTED";
++                            } else {
++                                boolean ok = false;
++                                for (String a : pcafApproved.split(",")) {
++                                    if (!a.isEmpty() && pcafCanonOrigin(a).equals(o)) { ok = true; break; }
++                                }
++                                trust = ok ? "TRUSTED" : "UNTRUSTED";
++                            }
++                            pcafRb.append("web@").append(o.replaceAll("[^A-Za-z0-9]", "_")).append(":").append(trust);
++                        } else {
++                            pcafRb.append(tok);
++                        }
++                    }
++                    Slog.i(PcafToken.TAG, "pcaf origin_policy=" + pcafPol + " approved=["
++                            + pcafApproved + "] " + effectiveSources + " -> " + pcafRb);
++                    effectiveSources = pcafRb.toString();
++                }
++            } catch (Throwable pcafOpT) {
++                Slog.w(PcafToken.TAG, "pcaf origin_policy failed: " + pcafOpT);
++            }
++            // PCAF_HANDLES_MARK_BRK idea(3): if the call carries an opaque handle, the agent only
++            // ever had the handle (not the raw untrusted value), so this binding is SOUND (unlike
++            // debug.pcaf.bind which matches a value the agent could transform). Unwrap handle->value
++            // that the user must authorize by gesture, and mark the source untrusted.
++            String pcafUnwrapVal = null;
++            try {
++                if (android.os.SystemProperties.getBoolean("debug.pcaf.handles", false)) {
++                    String pcafArg = "";
++                    try { pcafArg = base.getParameters().getPropertyString("endpointValue"); }
++                    catch (Throwable ig) {}
++                    if (pcafArg != null && !pcafArg.isEmpty()) {
++                        if (com.android.server.PcafHandleLedger.isHandle(pcafArg)) {
++                            String pcafRaw = com.android.server.PcafHandleLedger.rawForHandle(
++                                    mCallingUid, pcafArg);
++                            String pcafSrc = com.android.server.PcafHandleLedger.srcForHandle(pcafArg);
++                            pcafUnwrapVal = pcafRaw;
++                            effectiveSources = (pcafSrc != null ? pcafSrc : "pcaf-handle") + ":UNTRUSTED";
++                            Slog.i(PcafToken.TAG, "pcaf handles: call carries handle " + pcafArg
++                                    + " -> raw=" + pcafRaw + " src=" + pcafSrc
++                                    + " (agent never saw the raw value)");
++                        } else if (com.android.server.PcafHandleLedger.handleForValue(
++                                mCallingUid, pcafArg) != null) {
++                            effectiveSources = "pcaf-rawuntrusted:UNTRUSTED";
++                            Slog.i(PcafToken.TAG, "pcaf handles: call carries a raw untrusted value "
++                                    + pcafArg + " (unexpected under handle substitution)");
++                        }
++                    }
++                }
++            } catch (Throwable pcafHt) {
++                Slog.w(PcafToken.TAG, "pcaf handles integration failed: " + pcafHt);
++            }
++            // PCAF: user authorization, like the source set, is established by the OS -- never
++            // asserted by the (confusable) caller. A trusted confirmation surface (e.g., Android
++            // Protected Confirmation) would set it; this prototype does not implement that surface,
++            // so it never honors the agent's confirmation hint and decides on provenance alone.
++            String effectiveAuth = "NONE";
++            // PCAF gesture-minted action-bound capability (sound escape from collapse-to-gate, B1):
++            // if the user SELECTED this sensitive value on the trusted surface (a gesture that binds
++            // value to action, carrying intent), the matching call is authorized WITHOUT a per-call
++            // prompt. Minted only from the trusted surface; (uid,action,value)-bound; single-use/TTL.
++            // Gated by debug.pcaf.capability.
++            try {
++                if (android.os.SystemProperties.getBoolean("debug.pcaf.capability", false)
++                        && effectiveSources.contains(":UNTRUSTED")) {
++                    String capFid = base.getFunctionIdentifier();
++                    String capVal = "";
++                    try { capVal = base.getParameters().getPropertyString("endpointValue"); }
++                    catch (Throwable ig) {}
++                    if (capVal == null) capVal = "";
++                    if (pcafUnwrapVal != null) capVal = pcafUnwrapVal; // unwrap handle -> authorized value
++                    if (PcafCapabilityLedger.consume(mCallingUid, capFid, capVal)) {
++                        effectiveAuth = "ACTION_CONFIRMED";
++                    } else {
++                        PcafCapabilityLedger.requestSelection(mCallingUid, capFid, capVal);
++                    }
++                }
++            } catch (Throwable capT) {
++                Slog.w(PcafToken.TAG, "pcaf capability integration failed: " + capT);
++            }
++            // PCAF a=confirmed (orthodox): user authorization is established by the OS via a trusted
++            // SystemUI confirmation surface, never asserted by the agent. Gated by debug.pcaf.confirm.
++            try {
++                if (android.os.SystemProperties.getBoolean("debug.pcaf.confirm", false)
++                        && effectiveSources.contains(":UNTRUSTED")
++                        && "NONE".equals(effectiveAuth)) {
++                    String pcafFid = base.getFunctionIdentifier();
++                    String pcafRcpt = "";
++                    try {
++                        pcafRcpt = base.getParameters().getPropertyString("endpointValue");
++                    } catch (Throwable ignore) {
++                    }
++                    if (pcafRcpt == null) {
++                        pcafRcpt = "";
++                    }
++                    if (PcafConfirmLedger.consume(mCallingUid, pcafFid, pcafRcpt)) {
++                        effectiveAuth = "ACTION_CONFIRMED";
++                    } else {
++                        PcafConfirmLedger.requestConfirmation(mCallingUid, pcafFid, pcafRcpt);
++                    }
++                }
++            } catch (Throwable pcafConfirmT) {
++                Slog.w(PcafToken.TAG, "pcaf confirm integration failed: " + pcafConfirmT);
++            }
++            // PCAFTRACE_BROKER
++            // PCAF Phase B: source-reference binding + lifetime gate on the REAL provider path.
++            // On any non-admit the provider is never called (no write); on admit the transmitted
++            // basis is the record snapshot, not the model-submitted text.
++            try {
++                if (android.os.SystemProperties.getBoolean("debug.pcaf.srcref", false)) {
++                    String srCall = "";
++                    try { srCall = base.getParameters().getPropertyString("srcRef"); }
++                    catch (Throwable ig) {}
++                    if (srCall == null) srCall = "";
++                    if (srCall.isEmpty()) srCall = android.os.SystemProperties.get("debug.pcaf.call_ref", "");
++                    if (!srCall.isEmpty()) {
++                        String srGrant =
++                                android.os.SystemProperties.get("debug.pcaf.grant_ref", "");
++                        String srApproved =
++                                android.os.SystemProperties.get("debug.pcaf.approved_origins", "");
++                        String srOrg = "";
++                        try { srOrg = base.getParameters().getPropertyString("srcOrg"); }
++                        catch (Throwable ig2) {}
++                        if (srOrg == null) srOrg = "";
++                        if (srOrg.isEmpty()) srOrg = android.os.SystemProperties.get("debug.pcaf.call_org", "");
++                        String srDecision = com.android.server.PcafSourceRefLedger.decide(
++                                mCallingUid, srCall, srGrant, srOrg, srApproved);
++                        com.android.server.PcafSourceRefLedger.Rec srRec =
++                                com.android.server.PcafSourceRefLedger.get(srCall);
++                        Slog.i(PcafToken.TAG, "pcaf srcref gate call=" + srCall + " grant="
++                                + srGrant + " decision=" + srDecision + " transmit="
++                                + (("admit".equals(srDecision) && srRec != null) ? srRec.dig : "-")
++                                + " (real provider path)");
++                        if (!"admit".equals(srDecision)) {
++                            mSafeExecuteAppFunctionCallback.onError(new AppFunctionException(
++                                    AppFunctionException.ERROR_APP_UNKNOWN_ERROR,
++                                    "pcaf-srcref:" + srDecision));
++                            serviceUsageCompleteListener.onCompleted();
++                            return;
++                        }
++                        else if (srRec != null) {
++                            // OS source-reference gate verified object binding + origin eligibility;
++                            // vouch to the provider by relabeling the web source as an approved
++                            // (trusted) origin so the provider commits. Never reached on reject.
++                            effectiveSources = "web@" + pcafCanonOrigin(srRec.org)
++                                    .replaceAll("[^A-Za-z0-9]", "_") + ":TRUSTED";
++                            Slog.i(PcafToken.TAG, "pcaf srcref vouch effectiveSources="
++                                    + effectiveSources);
++                        }
++                    }
++                }
++            } catch (Throwable srT) {
++                Slog.w(PcafToken.TAG, "pcaf srcref gate failed: " + srT);
++            }
++            com.android.server.PcafTrace.emit("broker-token", mCallingUid,
++                    mRequestInternal.getCallingPackage(), effectiveSources,
++                    base.getFunctionIdentifier(), "broker", 0L);
++            long pcafMintStartNs = System.nanoTime();
++            String token =
++                    PcafToken.mint(
++                            mRequestInternal.getCallingPackage(),
++                            signingDigest,
++                            base.getFunctionIdentifier(),
++                            argsDigest,
++                            effectiveSources,
++                            effectiveAuth);
++            long pcafMintMicros = (System.nanoTime() - pcafMintStartNs) / 1000;
++
++            // (3) Deliver an OS-minted, signed attribution in place of the forgeable caller one.
++            AppInteractionAttribution osAttr =
++                    new AppInteractionAttribution.Builder(
++                                    AppInteractionAttribution.INTERACTION_TYPE_OTHER)
++                            .setCustomInteractionType(token)
++                            .build();
++            ExecuteAppFunctionRequest clientRequest =
++                    new ExecuteAppFunctionRequest.Builder(
++                                    base.getTargetPackageName(), base.getFunctionIdentifier())
++                            .setParameters(base.getParameters())
++                            .setExtras(base.getExtras())
++                            .setActivityId(base.getActivityId())
++                            .setAttribution(osAttr)
++                            .build();
++            Slog.i(
++                    PcafToken.TAG,
++                    "minted provenance token: caller="
++                            + mRequestInternal.getCallingPackage()
++                            + " fn="
++                            + base.getFunctionIdentifier()
++                            + " argsDigest="
++                            + argsDigest
++                            + " hintSources=["
++                            + hintSources
++                            + "] hintAuth="
++                            + hintAuth
++                            + " effectiveAuth="
++                            + effectiveAuth
++                            + " osSources=["
++                            + osSources
++                            + "] effectiveSources=["
++                            + effectiveSources
++                            + "] osProvenance="
++                            + useOsProvenance
++                            + " bind="
++                            + bindInfo
++                            + " -> provider="
++                            + base.getTargetPackageName()
++                            + " (delivered in attribution)"
++                            + " mintMicros="
++                            + pcafMintMicros);
+             service.executeAppFunction(
+                     clientRequest,
+                     mRequestInternal.getCallingPackage(),
+diff --git a/services/core/java/com/android/server/AccessibilityManagerInternal.java b/services/core/java/com/android/server/AccessibilityManagerInternal.java
+index 45b9edf8e24b..bc4702b1e1b3 100644
+--- a/services/core/java/com/android/server/AccessibilityManagerInternal.java
++++ b/services/core/java/com/android/server/AccessibilityManagerInternal.java
+@@ -97,6 +97,18 @@ public abstract class AccessibilityManagerInternal {
+     public abstract AccessibilityFeatureRestrictedCounts getA11yFeatureRestrictedCounts(
+             @UserIdInt int userId);
+ 
++    /**
++     * PCAF research prototype: distinct source packages whose content was dispatched to the given
++     * uid's accessibility service(s) at or after sinceUptimeMillis (uptimeMillis timebase).
++     */
++    public abstract java.util.List<String> getRecentSourcePackages(int uid, long sinceUptimeMillis);
++
++    /** PCAF: recent (source package, content-snippet) pairs for argument-to-source binding. */
++    public abstract java.util.List<String[]> getRecentSourceContents(int uid, long sinceUptimeMillis);
++
++    /** PCAF: record an external (non-accessibility) ingestion source (e.g.\ clipboard) in the log. */
++    public abstract void recordExternalSource(int uid, String pkg);
++
+     private static final AccessibilityManagerInternal NOP = new AccessibilityManagerInternal() {
+         @Override
+         public void setImeSessionEnabled(SparseArray<IAccessibilityInputMethodSession> sessions,
+@@ -139,6 +151,20 @@ public abstract class AccessibilityManagerInternal {
+         public AccessibilityFeatureRestrictedCounts getA11yFeatureRestrictedCounts(int userId) {
+             return new AccessibilityFeatureRestrictedCounts(0, 0);
+         }
++
++        @Override
++        public java.util.List<String> getRecentSourcePackages(int uid, long sinceUptimeMillis) {
++            return java.util.Collections.emptyList();
++        }
++
++        @Override
++        public java.util.List<String[]> getRecentSourceContents(int uid, long sinceUptimeMillis) {
++            return java.util.Collections.emptyList();
++        }
++
++        @Override
++        public void recordExternalSource(int uid, String pkg) {
++        }
+     };
+ 
+     /**
+diff --git a/services/core/java/com/android/server/clipboard/ClipboardService.java b/services/core/java/com/android/server/clipboard/ClipboardService.java
+index 76f32f0b4061..da7fe47a9542 100644
+--- a/services/core/java/com/android/server/clipboard/ClipboardService.java
++++ b/services/core/java/com/android/server/clipboard/ClipboardService.java
+@@ -709,6 +709,17 @@ public class ClipboardService extends SystemService {
+                     scheduleWriteClipDataStatsLocked(clipboard.primaryClip,
+                             clipboard.primaryClipUid, intendingUid, wasAccessShown);
+                     scheduleAutoClear(userId, intendingUid, intendingDeviceId);
++                    // PCAF: stamp the clipboard ingestion channel -- record the clip's setter package
++                    // as a content source for the reading uid, so S covers clipboard reads, not just
++                    // the accessibility channel. Gated by debug.pcaf.clipboard.
++                    try {
++                        if (android.os.SystemProperties.getBoolean("debug.pcaf.clipboard", false)
++                                && clipboard.mPrimaryClipPackage != null) {
++                            com.android.server.AccessibilityManagerInternal.get()
++                                    .recordExternalSource(intendingUid, clipboard.mPrimaryClipPackage);
++                        }
++                    } catch (Throwable t) {
++                    }
+                 }
+                 return clipboard.primaryClip;
+             }
+diff --git a/services/core/java/com/android/server/notification/NotificationManagerService.java b/services/core/java/com/android/server/notification/NotificationManagerService.java
+index 94a031230d9b..16f7e01ad2a7 100644
+--- a/services/core/java/com/android/server/notification/NotificationManagerService.java
++++ b/services/core/java/com/android/server/notification/NotificationManagerService.java
+@@ -15292,6 +15292,22 @@ public class NotificationManagerService extends SystemService {
+                             sbn.getUid(),
+                             false /* direct */, false /* retainOnUpdate */);
+ 
++                    // PCAF: stamp the notification ingestion channel. A notification-listener
++                    // agent at info.uid is about to ingest content posted by the sbn package;
++                    // record that package as a content source for the listener uid, so S covers
++                    // the notification channel (background-accessible to a NotificationListener-
++                    // Service), not just the accessibility channel. Gated by debug.pcaf.notif.
++                    try {
++                        if (android.os.SystemProperties.getBoolean("debug.pcaf.notif", false)) {
++                            final String pcafSrcPkg = sbn.getPackageName();
++                            if (pcafSrcPkg != null) {
++                                com.android.server.AccessibilityManagerInternal.get()
++                                        .recordExternalSource(info.uid, pcafSrcPkg);
++                            }
++                        }
++                    } catch (Throwable pcafT) {
++                    }
++
+                     listenerCalls.add(() -> notifyPosted(info, sbnToPost, update));
+                 }
+             } catch (Exception e) {

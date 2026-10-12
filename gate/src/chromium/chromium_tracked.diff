@@ -1,0 +1,125 @@
+diff --git a/content/browser/accessibility/web_contents_accessibility_android.cc b/content/browser/accessibility/web_contents_accessibility_android.cc
+index a2038e545b..2b7985a489 100644
+--- a/content/browser/accessibility/web_contents_accessibility_android.cc
++++ b/content/browser/accessibility/web_contents_accessibility_android.cc
+@@ -34,6 +34,8 @@
+ #include "content/browser/android/render_widget_host_connector.h"
+ #include "content/browser/renderer_host/render_widget_host_view_android.h"
+ #include "content/browser/web_contents/web_contents_impl.h"
++#include "content/browser/renderer_host/render_frame_host_impl.h"
++#include "url/origin.h"
+ #include "content/public/browser/scoped_accessibility_mode.h"
+ #include "content/public/common/content_features.h"
+ #include "net/base/data_url.h"
+@@ -64,6 +66,31 @@ using base::android::ScopedJavaLocalRef;
+ using base::android::ToJavaIntArray;
+ 
+ namespace content {
++namespace {
++// PCAF E3: the renderer-computed SECURITY origin of the frame that owns an accessibility tree, taken
++// from the frame's last committed origin (not derived from the document URL). Opaque origins (e.g.
++// sandboxed frames) serialize as "null"; their nonce is appended so distinct opaque documents remain
++// distinguishable. srcdoc/about:blank documents report the origin they inherited.
++std::string PcafSecurityOriginForTree(const ui::AXTreeID& tree_id) {
++  RenderFrameHostImpl* rfh = RenderFrameHostImpl::FromAXTreeID(tree_id);
++  if (!rfh) {
++    return std::string();
++  }
++  const url::Origin& o = rfh->GetLastCommittedOrigin();
++  std::string out = o.Serialize();
++  if (o.opaque()) {
++    std::string dbg = o.GetDebugString(true);
++    size_t p = dbg.find("(nonce ");
++    if (p != std::string::npos) {
++      size_t e = dbg.find(')', p);
++      if (e != std::string::npos) {
++        out += "#" + dbg.substr(p + 7, e - p - 7);
++      }
++    }
++  }
++  return out;
++}
++}  // namespace
+ 
+ namespace {
+ 
+@@ -1678,6 +1705,50 @@ void WebContentsAccessibilityAndroid::
+       GetCanonicalJNIString(env, node->GetBrailleRoleDescription()),
+       node->ExpandedState(), node->GetChecked(),
+       base::android::ToJavaIntArray(env, node->GetLabelledByAndroidIds()));
++
++  // PCAF: emit this node's frame document origin/URL into extras so the OS a11y ingestion can
++  // recover web content-origin below the untrusted agent (fine-grained web channel).
++  {
++    std::string pcaf_origin;
++    if (node->manager()) {
++      pcaf_origin = PcafSecurityOriginForTree(node->manager()->GetTreeData().tree_id);
++    }
++    Java_AccessibilityNodeInfoBuilder_setPcafWebOrigin(
++        env, obj, info,
++        base::android::ConvertUTF8ToJavaString(env, pcaf_origin));
++  }
++
++  // PCAF source-reference tuple (Phase B): object id (as seen by the a11y consumer), the document-
++  // instance id (AX tree id; changes on cross-document navigation), the frame origin/URL, and a
++  // digest of the node text. The OS broker binds a selected object to this record and checks the
++  // binding and lifetime at execution (gated downstream by debug.pcaf.srcref).
++  {
++    std::string pcaf_sr_origin;
++    std::string pcaf_sr_url;
++    std::string pcaf_sr_doc;
++    if (node->manager()) {
++      pcaf_sr_origin = PcafSecurityOriginForTree(node->manager()->GetTreeData().tree_id);
++      pcaf_sr_url = node->manager()->GetTreeData().url;
++      pcaf_sr_doc = node->manager()->GetTreeData().tree_id.ToString();
++    }
++    const std::u16string& pcaf_sr_text = node->GetTextContentUTF16();
++    uint64_t pcaf_sr_h = 1469598103934665603ULL;  // FNV-1a 64
++    for (char16_t pcaf_sr_c : pcaf_sr_text) {
++      pcaf_sr_h ^= static_cast<uint64_t>(pcaf_sr_c);
++      pcaf_sr_h *= 1099511628211ULL;
++    }
++    static const char pcaf_sr_hex[] = "0123456789abcdef";
++    std::string pcaf_sr_dig;
++    for (int pcaf_sr_i = 60; pcaf_sr_i >= 0; pcaf_sr_i -= 4) {
++      pcaf_sr_dig += pcaf_sr_hex[(pcaf_sr_h >> pcaf_sr_i) & 0xF];
++    }
++    std::string pcaf_sr_ref = "obj=" + std::to_string(node->GetUniqueId()) +
++                              ";doc=" + pcaf_sr_doc + ";org=" + pcaf_sr_origin +
++                              ";dig=" + pcaf_sr_dig + ";url=" + pcaf_sr_url;
++    Java_AccessibilityNodeInfoBuilder_setPcafSrcRef(
++        env, obj, info,
++        base::android::ConvertUTF8ToJavaString(env, pcaf_sr_ref));
++  }
+ }
+ 
+ void WebContentsAccessibilityAndroid::
+diff --git a/content/public/android/java/src/org/chromium/content/browser/accessibility/AccessibilityNodeInfoBuilder.java b/content/public/android/java/src/org/chromium/content/browser/accessibility/AccessibilityNodeInfoBuilder.java
+index c7b45e0926..3eb9638005 100644
+--- a/content/public/android/java/src/org/chromium/content/browser/accessibility/AccessibilityNodeInfoBuilder.java
++++ b/content/public/android/java/src/org/chromium/content/browser/accessibility/AccessibilityNodeInfoBuilder.java
+@@ -391,6 +391,24 @@ public class AccessibilityNodeInfoBuilder {
+         }
+     }
+ 
++    // PCAF: stamp each web node with its FRAME's document origin/URL so the OS can observe
++    // web content-origin below the agent (the fine-grained web channel). Lives in node extras under
++    // "pcaf:weborigin"; empty for same-as-host nodes with no document URL.
++    @CalledByNative
++    private void setPcafWebOrigin(AccessibilityNodeInfoCompat node, String origin) {
++        if (origin != null && !origin.isEmpty()) {
++            node.getExtras().putCharSequence("pcaf:weborigin", origin);
++        }
++    }
++
++    // PCAF source-reference tuple (Phase B): object id, document-instance id, origin, text digest.
++    @CalledByNative
++    private void setPcafSrcRef(AccessibilityNodeInfoCompat node, String ref) {
++        if (ref != null && !ref.isEmpty()) {
++            node.getExtras().putCharSequence("pcaf:srcref", ref);
++        }
++    }
++
+     @CalledByNative
+     private void setAccessibilityNodeInfoBaseAttributes(
+             AccessibilityNodeInfoCompat node,

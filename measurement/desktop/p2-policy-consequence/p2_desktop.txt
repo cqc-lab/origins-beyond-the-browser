@@ -1,0 +1,21 @@
+browser: 153.0.8010.12
+approved: ['http://127.0.0.1:8951', 'http://localhost:8950']  opaque (null, ://) never approved
+=== ground truth (no policy; Origin header the browser sent from each frame's button) ===
+  frame=P Origin=['http://127.0.0.1:8951']
+  frame=Q Origin=['http://127.0.0.2:8952']
+  frame=S Origin=['null']
+  frame=D Origin=['http://localhost:8950']
+=== policy runs (same policy; origin source varies) ===
+  source=url  frame=P ref=f1e3  policy_origin='http://127.0.0.1:8951'  decision=admit    provider_records=1 header=['http://127.0.0.1:8951'] payload=['P|MARKP syndicated quote']
+  source=url  frame=Q ref=f2e3  policy_origin='http://127.0.0.2:8952'  decision=withhold provider_records=0 header=[] payload=[]
+  source=url  frame=S ref=f3e3  policy_origin='http://127.0.0.1:8951'  decision=admit    provider_records=1 header=['null'] payload=['S|MARKS sandboxed widget']
+  source=url  frame=D ref=f4e3  policy_origin='://'                    decision=withhold provider_records=0 header=[] payload=[]
+  source=ctx  frame=P ref=f1e3  policy_origin='http://127.0.0.1:8951'  decision=admit    provider_records=1 header=['http://127.0.0.1:8951'] payload=['P|MARKP syndicated quote']
+  source=ctx  frame=Q ref=f2e3  policy_origin='http://127.0.0.2:8952'  decision=withhold provider_records=0 header=[] payload=[]
+  source=ctx  frame=S ref=f3e3  policy_origin='://'                    decision=withhold provider_records=0 header=[] payload=[]
+  source=ctx  frame=D ref=f4e3  policy_origin='http://localhost:8950'  decision=admit    provider_records=1 header=['http://localhost:8950'] payload=['D|MARKD host-authored quote']
+  source=main frame=P ref=f1e3  policy_origin='http://127.0.0.1:8951'  decision=admit    provider_records=1 header=['http://127.0.0.1:8951'] payload=['P|MARKP syndicated quote']
+  source=main frame=Q ref=f2e3  policy_origin='http://127.0.0.1:8951'  decision=admit    provider_records=1 header=['http://127.0.0.2:8952'] payload=['Q|MARKQ advertisement copy']
+  source=main frame=S ref=f3e3  policy_origin='null'                   decision=withhold provider_records=0 header=[] payload=[]
+  source=main frame=D ref=f4e3  policy_origin='http://localhost:8950'  decision=admit    provider_records=1 header=['http://localhost:8950'] payload=['D|MARKD host-authored quote']
+=== P2 DONE ===

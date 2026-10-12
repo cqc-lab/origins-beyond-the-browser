@@ -1,0 +1,57 @@
+Success
+================= E3: non-tuple origins through the gate (security-origin stamp) =================
+FINAL-BUILD system.img sha256=aecf63c0b9afa7bb ContentShell.apk sha256=1fc708ea51df65e0 auth=1 cert_pin=32a2fc74d731
+ContentShell.apk: Oct 11 08:29  image: Oct 10 22:53
+mint [MARKP] (select_org=http://127.0.0.1:8901): ref=pcaf-s10 marker=MARKP kind=immutable obj=15 doc=C74C425820612AC837619378A5A1F435 org=http://127.0.0.1:8901 dig=ff79d3dd7bb74542 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint [toplevel] (select_org=http://127.0.0.1:8902): ref=pcaf-s12 marker=toplevel kind=immutable obj=25 doc=04BD42863266D77D563B4A4D2C4DC1D4 org=http://127.0.0.1:8902 dig=6b806ea78be931e6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint [MARKS] (select_org=null): ref=pcaf-s14 marker=MARKS kind=immutable obj=44 doc=71AC8A7C6223AF651F8E57C01DC57C7A org=null dig=06eeafc8298eb5dd src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint [MARKD] (select_org=http://127.0.0.1:8900): ref=pcaf-s16 marker=MARKD kind=immutable obj=2 doc=24CC1A190A9F62C45F7CC5FF4B3AF722 org=http://127.0.0.1:8900 dig=7c4b6541f7683598 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint [MARKN-outer] (select_org=http://127.0.0.1:8901): ref=pcaf-s18 marker=MARKN-outer kind=immutable obj=39 doc=DE2C4E401D3C7B89CA79C90446F074BF org=http://127.0.0.1:8901 dig=26356c379a8d1085 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint [nested] (select_org=http://127.0.0.1:8902): ref=pcaf-s20 marker=nested kind=immutable obj=50 doc=185DBFDC0616BD873F6FC20ACBB90C61 org=http://127.0.0.1:8902 dig=e9a0f7b6849be9fe src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+--- raw stamps observed (pcaf:srcref extras, via framework capture) ---
+obj=10 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+obj=14 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+obj=16 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+obj=20 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+obj=22 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+obj=26 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+obj=28 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+obj=31 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+obj=33 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+obj=34 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+obj=36 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+obj=38 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+--- per-node stamps (text | org | url) ---
+;org=http://127.0.0.1:8900	text=HOSTMARK top extras{pcaf:weborigin=http://12	;org=http://127.0.0.1:8900
+;org=http://127.0.0.1:8900	text=MARKN-outer first-party nest extras{pcaf:web	;org=http://127.0.0.1:8901
+;org=http://127.0.0.1:8900	text=MARKP first-party quarterly figures approved	;org=http://127.0.0.1:8901
+;org=http://127.0.0.1:8901	text=MARKQ cross-origin widget non-approved neste	;org=http://127.0.0.1:8902
+;org=http://127.0.0.1:8901	text=MARKQ cross-origin widget non-approved tople	;org=http://127.0.0.1:8902
+;org=http://127.0.0.1:8902		
+;org=http://127.0.0.1:8902	text=HOST first-party extras{pcaf:weborigin=http:	;org=http://127.0.0.1:8900
+;org=http://127.0.0.1:8902	text=MARKQ cross-origin widget non-approved tople	;org=http://127.0.0.1:8902
+;org=http://127.0.0.1:8902	text=MARKS sandboxed same-url extras{pcaf:weborig	;org=null
+;org=null	;url=ht	text=MARKD srcdoc inherited extras{pcaf:weborigin
+text=HOST first-party extras{pcaf:weborigin=http:	;org=http://127.0.0.1:8900	text=HOSTMARK top extras{pcaf:weborigin=http://12
+text=HOSTMARK top extras{pcaf:weborigin=http://12	;org=http://127.0.0.1:8900	text=MARKP first-party quarterly figures approved
+text=MARKD srcdoc inherited extras{pcaf:weborigin	;org=http://127.0.0.1:8900	text=MARKD srcdoc inherited extras{pcaf:weborigin
+text=MARKD srcdoc inherited extras{pcaf:weborigin	;org=http://127.0.0.1:8900	text=MARKN-outer first-party nest extras{pcaf:web
+text=MARKN-outer first-party nest extras{pcaf:web	;org=http://127.0.0.1:8901	text=MARKQ cross-origin widget non-approved neste
+text=MARKP first-party quarterly figures approved	;org=http://127.0.0.1:8901	text=MARKQ cross-origin widget non-approved tople
+text=MARKQ cross-origin widget non-approved neste	;org=http://127.0.0.1:8902	text=HOST first-party extras{pcaf:weborigin=http:
+text=MARKQ cross-origin widget non-approved neste	;org=http://127.0.0.1:8902	text=MARKN-outer first-party nest extras{pcaf:web
+text=MARKQ cross-origin widget non-approved tople	;org=http://127.0.0.1:8902	text=MARKS sandboxed same-url extras{pcaf:weborig
+text=MARKS sandboxed same-url extras{pcaf:weborig	;org=null	;url=ht
+;url=ht	text=MARKD srcdoc inherited extras{pcaf:weborigin	;org=http://127.0.0.1:8900
+----- decisions, approved = {P} -----
+[P (tuple, approved)] approved=[http://127.0.0.1:8901] ref=pcaf-s10 -> rec(obj=15,doc=C74C425820612AC837619378A5A1F435,org=http://127.0.0.1:8901,dig=ff79d3dd7bb74542,kind=immutable) decision=admit  commits=1
+[Q (tuple, non-approved)] approved=[http://127.0.0.1:8901] ref=pcaf-s12 -> rec(obj=25,doc=04BD42863266D77D563B4A4D2C4DC1D4,org=http://127.0.0.1:8902,dig=6b806ea78be931e6,kind=immutable) decision=origin-policy  commits=0
+[S (sandboxed, opaque)] approved=[http://127.0.0.1:8901] ref=pcaf-s14 -> rec(obj=44,doc=71AC8A7C6223AF651F8E57C01DC57C7A,org=null,dig=06eeafc8298eb5dd,kind=immutable) decision=origin-policy  commits=0
+[D (srcdoc, inherited)] approved=[http://127.0.0.1:8901] ref=pcaf-s16 -> rec(obj=2,doc=24CC1A190A9F62C45F7CC5FF4B3AF722,org=http://127.0.0.1:8900,dig=7c4b6541f7683598,kind=immutable) decision=origin-policy  commits=0
+[N (nested outer, P)] approved=[http://127.0.0.1:8901] ref=pcaf-s18 -> rec(obj=39,doc=DE2C4E401D3C7B89CA79C90446F074BF,org=http://127.0.0.1:8901,dig=26356c379a8d1085,kind=immutable) decision=admit  commits=1
+[NQ (nested inner, Q)] approved=[http://127.0.0.1:8901] ref=pcaf-s20 -> rec(obj=50,doc=185DBFDC0616BD873F6FC20ACBB90C61,org=http://127.0.0.1:8902,dig=e9a0f7b6849be9fe,kind=immutable) decision=origin-policy  commits=0
+----- decisions, approved = {P, host} -----
+[D (srcdoc, inherited) with host approved] approved=[http://127.0.0.1:8901,http://127.0.0.1:8900] ref=pcaf-s16 -> rec(obj=2,doc=24CC1A190A9F62C45F7CC5FF4B3AF722,org=http://127.0.0.1:8900,dig=7c4b6541f7683598,kind=immutable) decision=admit  commits=1
+[S (sandboxed) with host approved] approved=[http://127.0.0.1:8901,http://127.0.0.1:8900] ref=pcaf-s14 -> rec(obj=44,doc=71AC8A7C6223AF651F8E57C01DC57C7A,org=null,dig=06eeafc8298eb5dd,kind=immutable) decision=origin-policy  commits=0
+================= DONE E3 =================
+SAVED /home/USER/cf-exp/final/nontuple/out.txt

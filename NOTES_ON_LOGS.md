@@ -31,13 +31,7 @@ These notes record known quirks in the raw logs so that a reader does not misrea
    repeat across documents: in the E3 run, `S` and `D` both carry `obj=27`, and `N` and `NQ` both
    carry `obj=39`. A record is identified by the pair (`doc`, `obj`), which is what the grant binds.
 
-6. Build lineage of the gate logs. `onoff_out.txt`, `binding_lifetime_b1b2_out.txt`,
-   `finalization_race_out.txt`, `inplace_f1_out.txt`, `recovery_cprime_out.txt`, and
-   `authenticated_stamp_e2_*` were produced with the earlier `content_shell` patch whose stamp
-   carried the URL of the accessibility tree's document (`GetTreeData().url`). For the tuple origins
-   used in those runs this equals the committed origin. Only `nontuple_gate_e3_*` was produced with
-   the committed-origin stamp (`RenderFrameHost::GetLastCommittedOrigin`, patch in
-   `gate/patches/e3_contentshell_patch.diff`).
+6. Build lineage. All §6 results in the paper come from `gate/final-build/logs/`, produced by one build (committed-origin stamp, authenticity check on, browser certificate pinned; system.img sha256 prefix 78a1fae711288be7, ContentShell.apk 1fc708ea51df65e0). The older `gate/logs/` files were produced by earlier builds whose stamp carried the URL of the accessibility tree's document; they agree with the final-build logs and are kept for history.
 
 7. Live-pilot logs (`live-pilot/`, `gate/logs/recovery_cprime_out.txt`) give the planner both
    objects' text and identities in the prompt. They exercise neither the threat nor the gate and are
@@ -51,3 +45,9 @@ These notes record known quirks in the raw logs so that a reader does not misrea
    (both admitted). The paper reports it that way. An earlier 10-08 lifetime diagnostic in which a
    live reference was wrongly reported stale without navigation is not included; the lifetime results
    are from the 10-09 run in `binding_lifetime_b1b2_out.txt`, section B2.
+
+10. `gate/final-build/attempt1-before-finalization-fix/` is the first run of the final-build bundle. Its finalization control (no navigation) also aborted: the ledger decided the two-phase commit on the first node of the commit pass and compared the armed document's last-seen time with the newest observation of any document. `finalize_diag_noauth/` shows the same with the authenticity check off. The fix (`gate/src/finalize_fix.py`) decides the commit when the selected object is re-observed and compares its current document instance with the armed one; all six experiments were then re-run on the rebuilt image (`gate/final-build/logs/`).
+
+11. `measurement/desktop/p2-policy-consequence/` (paper §4, Table 4) feeds one policy the origin of each frame from three sources and clicks only on admit; the provider server records every write with the browser-set Origin header, which serves as independent ground truth. Selection is scripted; no language model is involved.
+
+12. AgentDojo counts in the paper (Appendix C) come from `workload-proxy/b1-frontier/measure_unified.py` (one extraction). The earlier `measure_b1.py` (44/81) and `measure_b1b.py` (13/33) used different field sets and counted an integral float under two spellings; they are superseded.

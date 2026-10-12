@@ -1,0 +1,2 @@
+frameworks/base HEAD 94b4c163b7dfe5ce3607f7bb8456f9573f7de57d
+chromium/src HEAD a1cdd79d10f66d7c07eec1ebf696c2bcb184fd89 (MAJOR=157 MINOR=0 BUILD=8086 PATCH=0 )

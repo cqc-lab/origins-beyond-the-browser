@@ -1,0 +1,15 @@
+================= E4: document change during selection commit (real two-phase) =================
+FINAL-BUILD system.img sha256=aecf63c0b9afa7bb ContentShell.apk sha256=1fc708ea51df65e0 auth=1 cert_pin=32a2fc74d731
+NOTE: all arm/commit phases run FIRST (no instrument), then executions last, so an am instrument
+      run cannot disrupt the agent observation that arming relies on.
+-- control: arm on v1, commit with NO navigation --
+   arm: 10-12 23:25:21.935   600   990 I PcafSrcRef: SRCREF-ARM marker=E4MARK obj=9 doc=81148EF515FF396A67103CFCC05F0423 org=http://127.0.0.1:8901
+   commit: 10-12 23:25:24.014   600  1580 I PcafSrcRef: SRCREF-COMMIT-ABORT marker=E4MARK armedDoc=81148EF515FF396A67103CFCC05F0423 no longer current (document replaced before commit); no reference minted
+-- race: arm on v1, REAL navigation to v2, then commit --
+   arm: 10-12 23:25:36.418   600  2841 I PcafSrcRef: SRCREF-ARM marker=E4MARK obj=13 doc=03B3776914A8ACB79306179F82DF4655 org=http://127.0.0.1:8901
+   commit: 10-12 23:25:47.673   600  1000 I PcafSrcRef: SRCREF-COMMIT-ABORT marker=E4MARK armedDoc=03B3776914A8ACB79306179F82DF4655 no longer current (document replaced before commit); no reference minted
+   references minted in race window: 0 (expect 0)
+-- executions (last) --
+   control minted ref () execute: gate=decision=unknown-ref provider= commits=0
+   race armed selection has no reference -> present nonexistent ref: gate=decision=unknown-ref provider= commits=0
+================= DONE E4 =================

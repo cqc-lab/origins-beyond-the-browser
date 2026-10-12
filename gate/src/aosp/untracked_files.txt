@@ -1,0 +1,9 @@
+packages/SystemUI/src/com/android/systemui/pcaf/PcafConfirmActivity.java
+services/accessibility/java/com/android/server/accessibility/PcafContentCapturingCallback.java
+services/accessibility/java/com/android/server/accessibility/PcafProvenanceLog.java
+services/appfunctions/java/com/android/server/appfunctions/PcafCapabilityLedger.java
+services/appfunctions/java/com/android/server/appfunctions/PcafConfirmLedger.java
+services/appfunctions/java/com/android/server/appfunctions/PcafToken.java
+services/core/java/com/android/server/PcafHandleLedger.java
+services/core/java/com/android/server/PcafSourceRefLedger.java
+services/core/java/com/android/server/PcafTrace.java

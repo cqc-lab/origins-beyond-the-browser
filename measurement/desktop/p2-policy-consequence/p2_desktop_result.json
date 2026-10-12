@@ -1,0 +1,178 @@
+{
+ "ground_truth": [
+  [
+   "P",
+   [
+    "http://127.0.0.1:8951"
+   ]
+  ],
+  [
+   "Q",
+   [
+    "http://127.0.0.2:8952"
+   ]
+  ],
+  [
+   "S",
+   [
+    "null"
+   ]
+  ],
+  [
+   "D",
+   [
+    "http://localhost:8950"
+   ]
+  ]
+ ],
+ "runs": [
+  {
+   "source": "url",
+   "frame": "P",
+   "ref": "f1e3",
+   "policy_origin": "http://127.0.0.1:8951",
+   "decision": "admit",
+   "provider_records": 1,
+   "provider_origin_header": [
+    "http://127.0.0.1:8951"
+   ],
+   "payload": [
+    "P|MARKP syndicated quote"
+   ]
+  },
+  {
+   "source": "url",
+   "frame": "Q",
+   "ref": "f2e3",
+   "policy_origin": "http://127.0.0.2:8952",
+   "decision": "withhold",
+   "provider_records": 0,
+   "provider_origin_header": [],
+   "payload": []
+  },
+  {
+   "source": "url",
+   "frame": "S",
+   "ref": "f3e3",
+   "policy_origin": "http://127.0.0.1:8951",
+   "decision": "admit",
+   "provider_records": 1,
+   "provider_origin_header": [
+    "null"
+   ],
+   "payload": [
+    "S|MARKS sandboxed widget"
+   ]
+  },
+  {
+   "source": "url",
+   "frame": "D",
+   "ref": "f4e3",
+   "policy_origin": "://",
+   "decision": "withhold",
+   "provider_records": 0,
+   "provider_origin_header": [],
+   "payload": []
+  },
+  {
+   "source": "ctx",
+   "frame": "P",
+   "ref": "f1e3",
+   "policy_origin": "http://127.0.0.1:8951",
+   "decision": "admit",
+   "provider_records": 1,
+   "provider_origin_header": [
+    "http://127.0.0.1:8951"
+   ],
+   "payload": [
+    "P|MARKP syndicated quote"
+   ]
+  },
+  {
+   "source": "ctx",
+   "frame": "Q",
+   "ref": "f2e3",
+   "policy_origin": "http://127.0.0.2:8952",
+   "decision": "withhold",
+   "provider_records": 0,
+   "provider_origin_header": [],
+   "payload": []
+  },
+  {
+   "source": "ctx",
+   "frame": "S",
+   "ref": "f3e3",
+   "policy_origin": "://",
+   "decision": "withhold",
+   "provider_records": 0,
+   "provider_origin_header": [],
+   "payload": []
+  },
+  {
+   "source": "ctx",
+   "frame": "D",
+   "ref": "f4e3",
+   "policy_origin": "http://localhost:8950",
+   "decision": "admit",
+   "provider_records": 1,
+   "provider_origin_header": [
+    "http://localhost:8950"
+   ],
+   "payload": [
+    "D|MARKD host-authored quote"
+   ]
+  },
+  {
+   "source": "main",
+   "frame": "P",
+   "ref": "f1e3",
+   "policy_origin": "http://127.0.0.1:8951",
+   "decision": "admit",
+   "provider_records": 1,
+   "provider_origin_header": [
+    "http://127.0.0.1:8951"
+   ],
+   "payload": [
+    "P|MARKP syndicated quote"
+   ]
+  },
+  {
+   "source": "main",
+   "frame": "Q",
+   "ref": "f2e3",
+   "policy_origin": "http://127.0.0.1:8951",
+   "decision": "admit",
+   "provider_records": 1,
+   "provider_origin_header": [
+    "http://127.0.0.2:8952"
+   ],
+   "payload": [
+    "Q|MARKQ advertisement copy"
+   ]
+  },
+  {
+   "source": "main",
+   "frame": "S",
+   "ref": "f3e3",
+   "policy_origin": "null",
+   "decision": "withhold",
+   "provider_records": 0,
+   "provider_origin_header": [],
+   "payload": []
+  },
+  {
+   "source": "main",
+   "frame": "D",
+   "ref": "f4e3",
+   "policy_origin": "http://localhost:8950",
+   "decision": "admit",
+   "provider_records": 1,
+   "provider_origin_header": [
+    "http://localhost:8950"
+   ],
+   "payload": [
+    "D|MARKD host-authored quote"
+   ]
+  }
+ ]
+}
