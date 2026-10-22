@@ -1,7 +1,7 @@
 // S1 (policy-unit): deterministic replay of recorded call inputs through ONE common execution-grant
 // contract, toggling ONLY the origin-eligibility check (require_origin). Both comparison groups keep
-// the identical grant (caller, action, channel C, recipient R, object-ref OID, payload digest,
-// attachments, expiry, single-use nonce); capability-only = require_origin:false, capability+origin =
+// the identical grant (caller, action = provider#function, channel C, recipient R, object-ref OID,
+// payload digest, expiry, single-use state as a per-grant used flag); capability-only = require_origin:false, capability+origin =
 // require_origin:true. Reason codes make each rejection's cause explicit. No emulator/agent/model:
 // S1 isolates the POLICY difference GIVEN the (injected) object origin; it does not claim atomic
 // selection or an authenticated origin channel (that is S2/S3).
