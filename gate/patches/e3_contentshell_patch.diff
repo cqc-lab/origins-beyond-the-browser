@@ -1,5 +1,5 @@
---- /home/USER/chromium/src/content/browser/accessibility/web_contents_accessibility_android.cc.preE3	2026-10-11 08:29:17.818161348 +0900
-+++ /home/USER/chromium/src/content/browser/accessibility/web_contents_accessibility_android.cc	2026-10-11 08:29:17.818526109 +0900
+--- /home/USER/chromium/src/content/browser/accessibility/web_contents_accessibility_android.cc.preE3	2026-10-10 23:29:17.818161348 +0000
++++ /home/USER/chromium/src/content/browser/accessibility/web_contents_accessibility_android.cc	2026-10-10 23:29:17.818526109 +0000
 @@ -34,6 +34,8 @@
  #include "content/browser/android/render_widget_host_connector.h"
  #include "content/browser/renderer_host/render_widget_host_view_android.h"

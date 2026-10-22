@@ -67,7 +67,7 @@ index a2038e545b..b43cf578e1 100644
 +        base::android::ConvertUTF8ToJavaString(env, pcaf_origin));
 +  }
 +
-+  // PCAF source-reference tuple (Phase B): object id (as seen by the a11y consumer), the document-
++  // PCAF source-reference tuple: object id (as seen by the a11y consumer), the document-
 +  // instance id (AX tree id; changes on cross-document navigation), the frame origin/URL, and a
 +  // digest of the node text. The OS broker binds a selected object to this record and checks the
 +  // binding and lifetime at execution (gated downstream by debug.pcaf.srcref).
@@ -124,7 +124,7 @@ index c7b45e0926..3eb9638005 100644
 +        }
 +    }
 +
-+    // PCAF source-reference tuple (Phase B): object id, document-instance id, origin, text digest.
++    // PCAF source-reference tuple: object id, document-instance id, origin, text digest.
 +    @CalledByNative
 +    private void setPcafSrcRef(AccessibilityNodeInfoCompat node, String ref) {
 +        if (ref != null && !ref.isEmpty()) {

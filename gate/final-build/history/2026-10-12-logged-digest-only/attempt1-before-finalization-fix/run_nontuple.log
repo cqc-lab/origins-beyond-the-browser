@@ -1,7 +1,7 @@
 Success
 ================= E3: non-tuple origins through the gate (security-origin stamp) =================
 FINAL-BUILD system.img sha256=aecf63c0b9afa7bb ContentShell.apk sha256=1fc708ea51df65e0 auth=1 cert_pin=32a2fc74d731
-ContentShell.apk: Oct 11 08:29  image: Oct 10 22:53
+ContentShell.apk: Oct 10 23:29  image: Oct 10 13:53
 mint [MARKP] (select_org=http://127.0.0.1:8901): ref=pcaf-s10 marker=MARKP kind=immutable obj=15 doc=C74C425820612AC837619378A5A1F435 org=http://127.0.0.1:8901 dig=ff79d3dd7bb74542 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
 mint [toplevel] (select_org=http://127.0.0.1:8902): ref=pcaf-s12 marker=toplevel kind=immutable obj=25 doc=04BD42863266D77D563B4A4D2C4DC1D4 org=http://127.0.0.1:8902 dig=6b806ea78be931e6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
 mint [MARKS] (select_org=null): ref=pcaf-s14 marker=MARKS kind=immutable obj=44 doc=71AC8A7C6223AF651F8E57C01DC57C7A org=null dig=06eeafc8298eb5dd src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1

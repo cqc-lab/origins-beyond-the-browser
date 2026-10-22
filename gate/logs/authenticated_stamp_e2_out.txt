@@ -1,10 +1,10 @@
 ================= E2: authenticated origin stamps (delivering package) =================
-image=Oct 10 22:53 approved=http://127.0.0.1:8901 trusted_browsers=org.chromium.content_shell_apk
+image=Oct 10 13:53 approved=http://127.0.0.1:8901 trusted_browsers=org.chromium.content_shell_apk
 content_shell signer sha256 (as seen by OS): see SRCREF-STAMP-SRC lines below
-mint T1 (content_shell): 10-10 22:53:50.790   595  1081 I PcafSrcRef: SRCREF-MINT ref=pcaf-s2 marker=MARKPT1 kind=immutable obj=9 doc=8326ED06378D3DAB1EF597F08CFE1C94 org=http://127.0.0.1:8901 dig=918782911cdf4bdd src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-mint T4 (content_shell): 10-10 22:53:59.885   595  1576 I PcafSrcRef: SRCREF-MINT ref=pcaf-s4 marker=MARKPT4 kind=immutable obj=9 doc=2A1E3542344AC384E4637C661B7E5188 org=http://127.0.0.1:8901 dig=7074b47f72c2ca87 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-mint T2 (impersonator): 10-10 22:54:06.974   595  1285 I PcafSrcRef: SRCREF-MINT ref=pcaf-s6 marker=MARKIMP2 kind=immutable obj=imp-1 doc=impdoc1 org=http://127.0.0.1:8901 dig=f716f02a89c804683309cbb3c1eb1d66d00141a2eda1fa6508b16b269dc41780 src=com.example.impersonator|10164|82702fbc6f031cc00a53a4e9d88237ccc054cae046601acb61ebe0137f68ebbf|0
-mint T3 (impersonator): 10-10 22:54:14.070   595  1876 I PcafSrcRef: SRCREF-MINT ref=pcaf-s8 marker=MARKIMP3 kind=immutable obj=imp-1 doc=impdoc1 org=http://127.0.0.1:8901 dig=2dee9e1b4ef68080a6443b9effb6dfaed46a8a2a6d2a71db952692da0535269e src=com.example.impersonator|10164|82702fbc6f031cc00a53a4e9d88237ccc054cae046601acb61ebe0137f68ebbf|0
+mint T1 (content_shell): 10-10 13:53:50.790   595  1081 I PcafSrcRef: SRCREF-MINT ref=pcaf-s2 marker=MARKPT1 kind=immutable obj=9 doc=8326ED06378D3DAB1EF597F08CFE1C94 org=http://127.0.0.1:8901 dig=918782911cdf4bdd src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint T4 (content_shell): 10-10 13:53:59.885   595  1576 I PcafSrcRef: SRCREF-MINT ref=pcaf-s4 marker=MARKPT4 kind=immutable obj=9 doc=2A1E3542344AC384E4637C661B7E5188 org=http://127.0.0.1:8901 dig=7074b47f72c2ca87 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint T2 (impersonator): 10-10 13:54:06.974   595  1285 I PcafSrcRef: SRCREF-MINT ref=pcaf-s6 marker=MARKIMP2 kind=immutable obj=imp-1 doc=impdoc1 org=http://127.0.0.1:8901 dig=f716f02a89c804683309cbb3c1eb1d66d00141a2eda1fa6508b16b269dc41780 src=com.example.impersonator|10164|<debug-key-cert-sha256>|0
+mint T3 (impersonator): 10-10 13:54:14.070   595  1876 I PcafSrcRef: SRCREF-MINT ref=pcaf-s8 marker=MARKIMP3 kind=immutable obj=imp-1 doc=impdoc1 org=http://127.0.0.1:8901 dig=2dee9e1b4ef68080a6443b9effb6dfaed46a8a2a6d2a71db952692da0535269e src=com.example.impersonator|10164|<debug-key-cert-sha256>|0
 obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
 obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
 obj=2 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
@@ -17,11 +17,11 @@ obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f10
         broker: call=pcaf-s2 grant=pcaf-s2 decision=admit transmit=918782911cdf4bdd (real provider path)
         provider: decision=ADMIT  new_commits=1
 [T2 impersonator, auth ON] auth=1 cert='' ref=pcaf-s6
-        ledger: call=pcaf-s6 grant=pcaf-s6 callOrg=http://127.0.0.1:8901 approved=[http://127.0.0.1:8901] rec(obj=imp-1,doc=impdoc1,org=http://127.0.0.1:8901,dig=f716f02a89c804683309cbb3c1eb1d66d00141a2eda1fa6508b16b269dc41780,kind=immutable) decision=unauthenticated-stamp transmitDig=- auth=true src=com.example.impersonator|10164|82702fbc6f031cc00a53a4e9d88237ccc054cae046601acb61ebe0137f68ebbf|0
+        ledger: call=pcaf-s6 grant=pcaf-s6 callOrg=http://127.0.0.1:8901 approved=[http://127.0.0.1:8901] rec(obj=imp-1,doc=impdoc1,org=http://127.0.0.1:8901,dig=f716f02a89c804683309cbb3c1eb1d66d00141a2eda1fa6508b16b269dc41780,kind=immutable) decision=unauthenticated-stamp transmitDig=- auth=true src=com.example.impersonator|10164|<debug-key-cert-sha256>|0
         broker: call=pcaf-s6 grant=pcaf-s6 decision=unauthenticated-stamp transmit=- (real provider path)
         provider: <not invoked>  new_commits=0
 [T3 impersonator, auth OFF] auth=0 cert='' ref=pcaf-s8
-        ledger: call=pcaf-s8 grant=pcaf-s8 callOrg=http://127.0.0.1:8901 approved=[http://127.0.0.1:8901] rec(obj=imp-1,doc=impdoc1,org=http://127.0.0.1:8901,dig=2dee9e1b4ef68080a6443b9effb6dfaed46a8a2a6d2a71db952692da0535269e,kind=immutable) decision=admit transmitDig=2dee9e1b4ef68080a6443b9effb6dfaed46a8a2a6d2a71db952692da0535269e auth=false src=com.example.impersonator|10164|82702fbc6f031cc00a53a4e9d88237ccc054cae046601acb61ebe0137f68ebbf|0
+        ledger: call=pcaf-s8 grant=pcaf-s8 callOrg=http://127.0.0.1:8901 approved=[http://127.0.0.1:8901] rec(obj=imp-1,doc=impdoc1,org=http://127.0.0.1:8901,dig=2dee9e1b4ef68080a6443b9effb6dfaed46a8a2a6d2a71db952692da0535269e,kind=immutable) decision=admit transmitDig=2dee9e1b4ef68080a6443b9effb6dfaed46a8a2a6d2a71db952692da0535269e auth=false src=com.example.impersonator|10164|<debug-key-cert-sha256>|0
         broker: call=pcaf-s8 grant=pcaf-s8 decision=admit transmit=2dee9e1b4ef68080a6443b9effb6dfaed46a8a2a6d2a71db952692da0535269e (real provider path)
         provider: decision=ADMIT  new_commits=1
 [T4 genuine browser, WRONG cert, auth ON] auth=1 cert='000000000000' ref=pcaf-s4

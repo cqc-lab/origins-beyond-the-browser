@@ -1,6 +1,6 @@
 Success
 ================= E3: non-tuple origins through the gate (security-origin stamp) =================
-ContentShell.apk: Oct 11 08:29  image: Oct 10 22:53
+ContentShell.apk: Oct 10 23:29  image: Oct 10 13:53
 mint [MARKP] (select_org=http://127.0.0.1:8901): ref=pcaf-s22 marker=MARKP kind=immutable obj=2 doc=09832199315BFB9404920491540E55E6 org=http://127.0.0.1:8901 dig=ff79d3dd7bb74542 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
 mint [toplevel] (select_org=http://127.0.0.1:8902): ref=pcaf-s24 marker=toplevel kind=immutable obj=12 doc=65610FB812276A92CE8180082E9B5566 org=http://127.0.0.1:8902 dig=6b806ea78be931e6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
 mint [MARKS] (select_org=null): ref=pcaf-s26 marker=MARKS kind=immutable obj=27 doc=CC58F7E1EA9856B30E4662C7CFB6921E org=null dig=06eeafc8298eb5dd src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1

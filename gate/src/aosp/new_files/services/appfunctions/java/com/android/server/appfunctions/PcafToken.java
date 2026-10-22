@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 The Android Open Source Project
+ * Copyright (C) 2026 The authors (anonymized for review)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -33,8 +33,7 @@ import java.security.spec.PKCS8EncodedKeySpec;
  * delivering a call to the target provider: in {@link RunAppFunctionServiceCallback} the API-37
  * {@code AppInteractionAttribution} is removed via {@code copyWithoutAttribution()}, and on the
  * provider side {@code callingPackage}/{@code SigningInfo} are blanked from API 37. The provider
- * therefore cannot tell a user-intended call from one induced by untrusted context (the confused
- * deputy): the two calls are byte-identical at the boundary.
+ * therefore cannot tell a user-intended call from one induced by untrusted context.
  *
  * <p>PCAF restores an <em>authenticated</em> provenance statement without leaking raw caller
  * identity to the provider: the OS broker mints a signed token that binds the real caller and the

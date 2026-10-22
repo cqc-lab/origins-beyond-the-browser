@@ -1,5 +1,5 @@
-================= LIVE-REFERENCE LIFETIME (decision-time r### END ablation rc=0 2026-10-16T13:48:51+09:00
-### ALL DONE 2026-10-16T13:48:52+09:00
+================= LIVE-REFERENCE LIFETIME (decision-time r### END ablation rc=0 2026-10-16T04:48:51Z
+### ALL DONE 2026-10-16T04:48:52Z
 RESTORED 248c42aa15bf738d
  auth=1 cert_pin=32a2fc74d731
 approved=http://127.0.0.1:8901 ; navigation is in-page (frame src / location.href), never a process restart

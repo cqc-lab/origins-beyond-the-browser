@@ -1,0 +1,14 @@
+Environment evidence not contained in other logs (collected 2026-10-22).
+
+## Research / gate emulator image (same AOSP tree and build id CP2A.260605.016 as the A1/A2 research image)
+ro.build.fingerprint=Android/sdk_phone64_x86_64/emu64x:Baklava/CP2A.260605.016/eng.USER:userdebug/test-keys
+ro.build.id=CP2A.260605.016
+ro.build.version.sdk=37
+ro.build.version.release=17
+ro.build.version.codename=Baklava
+
+## Node used for e0_mcp.cjs and mcp-join-click/probe.cjs
+runtime node-v22.16.0-linux-x64: v22.16.0
+
+## AgentDojo used by workload-proxy/b1-frontier/measure_unified.py
+agentdojo 0.1.35 (pip metadata of the environment the 2026-10-15 output was produced in)

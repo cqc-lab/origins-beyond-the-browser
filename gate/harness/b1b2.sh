@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase B: real browser -> OS a11y ingestion -> broker/provider source-reference binding (B1) and
+# Source-reference binding: real browser -> OS a11y ingestion -> broker/provider source-reference binding (B1) and
 # document-change/lifetime (B2). Browser (patched content_shell) stamps per-node tuple
 # (obj;doc;org;dig); system_server collector feeds the OS ledger; a TRUSTED marker+origin selection
 # commits a reference (agent cannot); the provider applies the ordered check and acts on the record

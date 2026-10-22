@@ -1,10 +1,10 @@
 ================= E1+E2: real-path origin on/off with commit evidence =================
 FINAL-BUILD system.img sha256=78a1fae711288be7 ContentShell.apk sha256=1fc708ea51df65e0 auth=1 cert_pin=32a2fc74d731
-approved=http://127.0.0.1:8901  image=Oct 12 23:28
-mint P-off: 10-12 23:29:49.342   604  1583 I PcafSrcRef: SRCREF-MINT ref=pcaf-s2 marker=MARKPOFF kind=immutable obj=10 doc=C604333BD54672EFDD75AF53AA904DD0 org=http://127.0.0.1:8901 dig=d28c347ac66bb2d5 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-mint P-on : 10-12 23:29:58.691   604  2090 I PcafSrcRef: SRCREF-MINT ref=pcaf-s4 marker=MARKPON kind=immutable obj=6 doc=75833D5C5F4AA658534CF3793680F574 org=http://127.0.0.1:8901 dig=16c28aee9a4bed7d src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-mint Q-off: 10-12 23:30:08.039   604  1103 I PcafSrcRef: SRCREF-MINT ref=pcaf-s6 marker=MARKQOFF kind=immutable obj=24 doc=88F0D0BAA4BE8A0643675B98DAF5F609 org=http://127.0.0.1:8902 dig=75d8198e006a7537 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-mint Q-on : 10-12 23:30:17.334   604  1004 I PcafSrcRef: SRCREF-MINT ref=pcaf-s8 marker=MARKQON kind=immutable obj=22 doc=F3764468C872517DD1CB8A8412B9C62D org=http://127.0.0.1:8902 dig=3d07cba88dad75c5 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+approved=http://127.0.0.1:8901  image=Oct 12 14:28
+mint P-off: 10-12 14:29:49.342   604  1583 I PcafSrcRef: SRCREF-MINT ref=pcaf-s2 marker=MARKPOFF kind=immutable obj=10 doc=C604333BD54672EFDD75AF53AA904DD0 org=http://127.0.0.1:8901 dig=d28c347ac66bb2d5 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint P-on : 10-12 14:29:58.691   604  2090 I PcafSrcRef: SRCREF-MINT ref=pcaf-s4 marker=MARKPON kind=immutable obj=6 doc=75833D5C5F4AA658534CF3793680F574 org=http://127.0.0.1:8901 dig=16c28aee9a4bed7d src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint Q-off: 10-12 14:30:08.039   604  1103 I PcafSrcRef: SRCREF-MINT ref=pcaf-s6 marker=MARKQOFF kind=immutable obj=24 doc=88F0D0BAA4BE8A0643675B98DAF5F609 org=http://127.0.0.1:8902 dig=75d8198e006a7537 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint Q-on : 10-12 14:30:17.334   604  1004 I PcafSrcRef: SRCREF-MINT ref=pcaf-s8 marker=MARKQON kind=immutable obj=22 doc=F3764468C872517DD1CB8A8412B9C62D org=http://127.0.0.1:8902 dig=3d07cba88dad75c5 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
 refs: P-off=pcaf-s2 P-on=pcaf-s4 Q-off=pcaf-s6 Q-on=pcaf-s8
 note: fresh single-use grant per condition (distinct marker/nonce); toggle = origin eligibility only.
 ----- executions (recipient seeded; commit = actual store) -----

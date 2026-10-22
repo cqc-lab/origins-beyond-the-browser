@@ -1,5 +1,5 @@
 /*
- * PCAF research prototype — Direction A provenance tracer (D2 "automatic checker" seed).
+ * PCAF research prototype — provenance tracer.
  * Gated by debug.pcaf.trace; emits one structured line per content-boundary crossing so a harness can
  * build the provenance-attribute survival matrix (which of {delivering pkg, origin, object, derivation,
  * age} survives to each boundary / the decision point). No behavior change when the prop is off.

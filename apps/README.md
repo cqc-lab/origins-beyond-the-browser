@@ -3,17 +3,17 @@
 These are the application-side sources that the gate experiments (`gate/final-build/harness/f_*.sh`)
 execute. They are a curated subset of two larger research projects, not buildable on their own; the
 platform side (broker, ledger, live probe) is in `gate/src/`. Both projects derive from Android
-AppFunctions samples published under the Apache License 2.0 (`LICENSE-Apache-2.0`); the files below
-keep their original headers where present, and the research additions are the `Pcaf*` /
-`Provenance*` classes.
+AppFunctions samples published under the Apache License 2.0 (`../LICENSES/Apache-2.0.txt`); the files below
+keep their original headers where present, each file starts with a notice that it contains changes
+by the authors, and the research additions are the `Pcaf*` / `Provenance*` classes.
 
 ## agent/ (the calling application and its instrumented test)
 
 | File | Role in the gate runs |
 |---|---|
 | `AccessibilityPreservingTestRunner.kt` | instrumentation runner that keeps the agent's accessibility service connected (`FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES`) |
-| `PcafPlatformEnforcementTest.EXCERPT.kt` | **excerpt**: the helper `runSendMessage` and the one test the harnesses run, `attack_untrustedSourceNoConfirm_isFlagged`; other test methods of the class are omitted |
-| `AgentContextAccessibilityService.kt` | the agent's accessibility service, whose node fetches the OS observes (`PcafContentCapturingCallback`) |
+| `PcafPlatformEnforcementTest.EXCERPT.kt` | **excerpt** (original lines 1-73 and the companion object): the helper `runSendMessage`, the one test the harnesses run (`attack_untrustedSourceNoConfirm_isFlagged`), and `benign_userConfirmed_isAdmitted`, which no harness runs; the remaining test methods are omitted |
+| `AgentContextAccessibilityService.EXCERPT.kt` | **excerpt**: the agent's accessibility service, whose node fetches the OS observes (`PcafContentCapturingCallback`); two broadcast receivers and their handlers that drive a separate SystemUI-confirmation prototype (never triggered by a harness) are omitted |
 
 The test issues one `sendMessage` call with a fixed body (`PCAF platform test [ATTACK]`; its Java
 `hashCode` is the `submittedHash=aa271503` in the logs) and a caller-supplied provenance hint. In the
@@ -38,3 +38,6 @@ payload digest, nonce or expiry at the provider (those checks exist only in the 
 
 The APKs used in the runs were built from these projects before the runs; the strings the logs
 rely on (test name, log formats, `token not bound to this function`) match these sources.
+
+Source comments were normalized (internal project codenames removed, NOTES item 21); comments that
+described the token as an HMAC now say Ed25519, which is what the code verifies.

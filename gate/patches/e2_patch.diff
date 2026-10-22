@@ -1,5 +1,5 @@
---- services/accessibility/java/com/android/server/accessibility/AbstractAccessibilityServiceConnection.java.preE2	2026-10-10 20:59:28.976962394 +0900
-+++ services/accessibility/java/com/android/server/accessibility/AbstractAccessibilityServiceConnection.java	2026-10-10 20:59:28.977598680 +0900
+--- services/accessibility/java/com/android/server/accessibility/AbstractAccessibilityServiceConnection.java.preE2	2026-10-10 11:59:28.976962394 +0000
++++ services/accessibility/java/com/android/server/accessibility/AbstractAccessibilityServiceConnection.java	2026-10-10 11:59:28.977598680 +0000
 @@ -2396,11 +2396,26 @@
                  mA11yWindowManager.getPictureInPictureActionReplacingConnection();
          IAccessibilityInteractionConnectionCallback pcafBase = originalCallback;
@@ -36,8 +36,8 @@
              }
          } catch (Throwable pcafT) {
              // best effort; never break node fetch
---- services/accessibility/java/com/android/server/accessibility/PcafContentCapturingCallback.java.preE2	2026-10-10 20:59:28.977057888 +0900
-+++ services/accessibility/java/com/android/server/accessibility/PcafContentCapturingCallback.java	2026-10-10 20:59:28.977788746 +0900
+--- services/accessibility/java/com/android/server/accessibility/PcafContentCapturingCallback.java.preE2	2026-10-10 11:59:28.977057888 +0000
++++ services/accessibility/java/com/android/server/accessibility/PcafContentCapturingCallback.java	2026-10-10 11:59:28.977788746 +0000
 @@ -20,10 +20,20 @@
  final class PcafContentCapturingCallback extends IAccessibilityInteractionConnectionCallback.Stub {
      private final IAccessibilityInteractionConnectionCallback mInner;
@@ -58,7 +58,7 @@
 +        mSrcPkg = srcPkg;
      }
  
-     // PCAF_HANDLES_NODE_METHOD idea(3): try to replace high-entropy spans in the node text the
+     // PCAF_HANDLES_NODE_METHOD: try to replace high-entropy spans in the node text the
 @@ -122,7 +132,7 @@
                          if (sref != null && sref.length() > 0) {
                              CharSequence stx = n.getText();
@@ -68,8 +68,8 @@
                              com.android.server.PcafSourceRefLedger.maybeDecideFromProps(mUid);
                          }
                      }
---- services/core/java/com/android/server/PcafSourceRefLedger.java.preE2	2026-10-10 20:59:28.977184278 +0900
-+++ services/core/java/com/android/server/PcafSourceRefLedger.java	2026-10-10 22:52:10.932873803 +0900
+--- services/core/java/com/android/server/PcafSourceRefLedger.java.preE2	2026-10-10 11:59:28.977184278 +0000
++++ services/core/java/com/android/server/PcafSourceRefLedger.java	2026-10-10 13:52:10.932873803 +0000
 @@ -66,6 +66,91 @@
  
      private PcafSourceRefLedger() {}

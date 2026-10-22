@@ -1,5 +1,5 @@
 /*
- * PCAF (Provenance-Carrying AppFunctions) research prototype -- idea (3):
+ * PCAF (Provenance-Carrying AppFunctions) research prototype --
  * capability-typed context / OS-enforced data-control separation.
  *
  * Problem this closes: the argument-binding refinement (debug.pcaf.bind) matches the call's

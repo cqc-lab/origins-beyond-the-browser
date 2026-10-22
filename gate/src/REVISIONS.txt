@@ -4,3 +4,5 @@ chromium/src HEAD a1cdd79d10f66d7c07eec1ebf696c2bcb184fd89 (MAJOR=157 MINOR=0 BU
 Broker snapshot substitution (2026-10-15): gate/src/snapshot_fix.py applied to frameworks/base at the revision above; frameworks_base_tracked.diff includes it.
 Impersonator: gate/impersonator/ built in-tree (vendor/pcaf/Impersonator) with m PcafImpersonator; AOSP test key.
 Live re-validation (2026-10-16): gate/src/live_fix.py then live_fix2.py on frameworks/base; gate/src/act_fix.py on chromium/src (content/browser/accessibility/web_contents_accessibility_android.cc). The tracked diffs and new_files include both.
+Finalization fix (2026-10-12): gate/src/finalize_fix.py applied to PcafSourceRefLedger.java; included in new_files/.
+snapshot_fix.py: as first applied it inserted the standard FNV offset (0xcbf29ce484222325); the offset was then corrected by hand to the Chromium patch's constant 1469598103934665603 before the build; the script here carries the corrected constant.

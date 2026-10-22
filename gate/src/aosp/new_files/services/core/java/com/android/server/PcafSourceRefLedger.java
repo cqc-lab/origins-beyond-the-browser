@@ -1,5 +1,5 @@
 /*
- * PCAF (Provenance-Carrying AppFunctions) research prototype -- Phase B: source-reference binding.
+ * PCAF (Provenance-Carrying AppFunctions) research prototype -- source-reference binding.
  *
  * A source reference is the trusted, OS-held record for a SELECTED web object. It is minted only
  * from a trusted selection event (never asserted by the agent) and carries one consistent tuple:

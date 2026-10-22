@@ -1,10 +1,12 @@
+// Part of a research project derived from Android AppFunctions samples (Apache-2.0, LICENSES/Apache-2.0.txt);
+// this file contains changes by the authors. See apps/README.md.
 /*
  * PCAF (Provenance-Carrying AppFunctions) prototype — the OS-minted provenance token.
  *
  * In the real design the token is minted by the platform broker from OS-observed facts (input
  * events + the content-source set the agent consumed) and delivered to the provider/monitor with
  * the request. In this prototype a privileged minter (standing in for the OS; see pcaf_mint.py)
- * writes the token into the provider's own storage, which the untrusted content and the (confused)
+ * writes the token into the provider's own storage, which the untrusted content and the calling
  * agent cannot write to, and signs it with a key the agent never holds. This file defines the token,
  * its verification, and the origin-aware policy decision the provider enforces before the effect.
  *
@@ -116,7 +118,7 @@ data class PcafToken(
 // The patched platform broker (RunAppFunctionServiceCallback) mints an OS-signed token and
 // delivers it in AppInteractionAttribution.customInteractionType as "PCAFv1.<payloadB64>.<macB64>".
 // payload (UTF-8, '\n'-separated) = PCAFv1, functionId, argsDigest, callingPackage, signingDigest,
-// sources ("pkg:TRUST,..."), userAuth, nonce, ts. mac = base64url(HMAC-SHA256(OS_KEY, payloadB64)).
+// sources ("pkg:TRUST,..."), userAuth, nonce, ts. sig = base64url(Ed25519 signature over payloadB64).
 // The OS signs with an Ed25519 PRIVATE key held only in system_server; this provider is shipped
 // only the PUBLIC key below and can VERIFY but not MINT (verify-not-mint). A provider that leaks
 // its key leaks only the public half, so it still cannot forge a token. This parser verifies the

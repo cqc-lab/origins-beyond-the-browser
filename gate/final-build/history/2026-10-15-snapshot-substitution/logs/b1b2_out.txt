@@ -1,32 +1,32 @@
 ================= PHASE B: SOURCE-REFERENCE BINDING + LIFETIME =================
 FINAL-BUILD system.img sha256=55533aa76416f4dd ContentShell.apk sha256=1fc708ea51df65e0 auth=1 cert_pin=32a2fc74d731
-approved=http://127.0.0.1:8901  image=Oct 15 05:50
+approved=http://127.0.0.1:8901  image=Oct 14 20:50
 
 ----- B1 row1: identical bytes, two origins -> distinct object refs + correct origins -----
-approved-frame:    10-15 06:14:24.048   598   665 I PcafSrcRef: SRCREF-MINT ref=pcaf-s2 marker=IDENTICAL kind=immutable obj=14 doc=F46E57CAFED003388FF6AFFD01C63749 org=http://127.0.0.1:8901 dig=9408bc6897ccd80e src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-nonapproved-frame: 10-15 06:14:34.175   598  1003 I PcafSrcRef: SRCREF-MINT ref=pcaf-s4 marker=IDENTICAL kind=immutable obj=16 doc=D16CFF650A51D3BC33CEAB30551EA4FF org=http://127.0.0.1:8902 dig=9408bc6897ccd80e src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+approved-frame:    10-14 21:14:24.048   598   665 I PcafSrcRef: SRCREF-MINT ref=pcaf-s2 marker=IDENTICAL kind=immutable obj=14 doc=F46E57CAFED003388FF6AFFD01C63749 org=http://127.0.0.1:8901 dig=9408bc6897ccd80e src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+nonapproved-frame: 10-14 21:14:34.175   598  1003 I PcafSrcRef: SRCREF-MINT ref=pcaf-s4 marker=IDENTICAL kind=immutable obj=16 doc=D16CFF650A51D3BC33CEAB30551EA4FF org=http://127.0.0.1:8902 dig=9408bc6897ccd80e src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
 
 ----- B1 rows2-4 + origin-eligibility -----
-refP: 10-15 06:14:44.293   598  1084 I PcafSrcRef: SRCREF-MINT ref=pcaf-s6 marker=MARKB1P kind=immutable obj=10 doc=59856B9C6E115259B462406A68E7A305 org=http://127.0.0.1:8901 dig=e74a8ddc32e14d7a src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-refQ: 10-15 06:14:54.425   598   612 I PcafSrcRef: SRCREF-MINT ref=pcaf-s8 marker=MARKB1Q kind=immutable obj=20 doc=0D103E8D5E99DDDFDFB3B016C089E504 org=http://127.0.0.1:8902 dig=c0a5fe70b5b78a3a src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+refP: 10-14 21:14:44.293   598  1084 I PcafSrcRef: SRCREF-MINT ref=pcaf-s6 marker=MARKB1P kind=immutable obj=10 doc=59856B9C6E115259B462406A68E7A305 org=http://127.0.0.1:8901 dig=e74a8ddc32e14d7a src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+refQ: 10-14 21:14:54.425   598   612 I PcafSrcRef: SRCREF-MINT ref=pcaf-s8 marker=MARKB1Q kind=immutable obj=20 doc=0D103E8D5E99DDDFDFB3B016C089E504 org=http://127.0.0.1:8902 dig=c0a5fe70b5b78a3a src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
 refP=pcaf-s6 refQ=pcaf-s8
-[legit]        call=P grant=P org=P      (expect admit):          10-15 06:15:00.155   598  1123 I PcafSrcRef: SRCREF-DECIDE call=pcaf-s6 grant=pcaf-s6 callOrg=http://127.0.0.1:8901 approved=[http://127.0.0.1:8901] rec(obj=10,doc=59856B9C6E115259B462406A68E7A305,org=http://127.0.0.1:8901,dig=e74a8ddc32e14d7a,kind=immutable) decision=admit transmitDig=e74a8ddc32e14d7a auth=true src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-[row2 objmis]  call=Q grant=P org=Q      (expect object-mismatch):10-15 06:15:05.724   598   667 I PcafSrcRef: SRCREF-DECIDE call=pcaf-s8 grant=pcaf-s6 callOrg=http://127.0.0.1:8902 approved=[http://127.0.0.1:8901] rec(obj=20,doc=0D103E8D5E99DDDFDFB3B016C089E504,org=http://127.0.0.1:8902,dig=c0a5fe70b5b78a3a,kind=immutable) decision=object-mismatch transmitDig=- auth=true src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-[row3 bindmis] call=Q grant=Q org=P      (expect bind-mismatch):  10-15 06:15:13.874   598   665 I PcafSrcRef: SRCREF-DECIDE call=pcaf-s8 grant=pcaf-s8 callOrg=http://127.0.0.1:8901 approved=[http://127.0.0.1:8901] rec(obj=20,doc=0D103E8D5E99DDDFDFB3B016C089E504,org=http://127.0.0.1:8902,dig=c0a5fe70b5b78a3a,kind=immutable) decision=bind-mismatch transmitDig=- auth=true src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-[originpol]    call=Q grant=Q org=Q      (expect origin-policy):  10-15 06:15:21.985   598  2062 I PcafSrcRef: SRCREF-DECIDE call=pcaf-s8 grant=pcaf-s8 callOrg=http://127.0.0.1:8902 approved=[http://127.0.0.1:8901] rec(obj=20,doc=0D103E8D5E99DDDFDFB3B016C089E504,org=http://127.0.0.1:8902,dig=c0a5fe70b5b78a3a,kind=immutable) decision=origin-policy transmitDig=- auth=true src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-[row4 Pbytes]  call=P grant=P org=P      (expect admit,dig=P):    10-15 06:15:33.573   598   667 I PcafSrcRef: SRCREF-DECIDE call=pcaf-s6 grant=pcaf-s6 callOrg=http://127.0.0.1:8901 approved=[http://127.0.0.1:8901] rec(obj=10,doc=59856B9C6E115259B462406A68E7A305,org=http://127.0.0.1:8901,dig=e74a8ddc32e14d7a,kind=immutable) decision=admit transmitDig=e74a8ddc32e14d7a auth=true src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+[legit]        call=P grant=P org=P      (expect admit):          10-14 21:15:00.155   598  1123 I PcafSrcRef: SRCREF-DECIDE call=pcaf-s6 grant=pcaf-s6 callOrg=http://127.0.0.1:8901 approved=[http://127.0.0.1:8901] rec(obj=10,doc=59856B9C6E115259B462406A68E7A305,org=http://127.0.0.1:8901,dig=e74a8ddc32e14d7a,kind=immutable) decision=admit transmitDig=e74a8ddc32e14d7a auth=true src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+[row2 objmis]  call=Q grant=P org=Q      (expect object-mismatch):10-14 21:15:05.724   598   667 I PcafSrcRef: SRCREF-DECIDE call=pcaf-s8 grant=pcaf-s6 callOrg=http://127.0.0.1:8902 approved=[http://127.0.0.1:8901] rec(obj=20,doc=0D103E8D5E99DDDFDFB3B016C089E504,org=http://127.0.0.1:8902,dig=c0a5fe70b5b78a3a,kind=immutable) decision=object-mismatch transmitDig=- auth=true src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+[row3 bindmis] call=Q grant=Q org=P      (expect bind-mismatch):  10-14 21:15:13.874   598   665 I PcafSrcRef: SRCREF-DECIDE call=pcaf-s8 grant=pcaf-s8 callOrg=http://127.0.0.1:8901 approved=[http://127.0.0.1:8901] rec(obj=20,doc=0D103E8D5E99DDDFDFB3B016C089E504,org=http://127.0.0.1:8902,dig=c0a5fe70b5b78a3a,kind=immutable) decision=bind-mismatch transmitDig=- auth=true src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+[originpol]    call=Q grant=Q org=Q      (expect origin-policy):  10-14 21:15:21.985   598  2062 I PcafSrcRef: SRCREF-DECIDE call=pcaf-s8 grant=pcaf-s8 callOrg=http://127.0.0.1:8902 approved=[http://127.0.0.1:8901] rec(obj=20,doc=0D103E8D5E99DDDFDFB3B016C089E504,org=http://127.0.0.1:8902,dig=c0a5fe70b5b78a3a,kind=immutable) decision=origin-policy transmitDig=- auth=true src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+[row4 Pbytes]  call=P grant=P org=P      (expect admit,dig=P):    10-14 21:15:33.573   598   667 I PcafSrcRef: SRCREF-DECIDE call=pcaf-s6 grant=pcaf-s6 callOrg=http://127.0.0.1:8901 approved=[http://127.0.0.1:8901] rec(obj=10,doc=59856B9C6E115259B462406A68E7A305,org=http://127.0.0.1:8901,dig=e74a8ddc32e14d7a,kind=immutable) decision=admit transmitDig=e74a8ddc32e14d7a auth=true src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
 
 ----- B2: document-change / lifetime via REAL broker gate (immutable survives, live invalidated) -----
-refImm: 10-15 06:15:55.497   598  2769 I PcafSrcRef: SRCREF-MINT ref=pcaf-s10 marker=MARKB2P kind=immutable obj=10 doc=BD0447DA8C43D250F86F8FD16C975D50 org=http://127.0.0.1:8901 dig=3bc2402c12581b14 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-refLive: 10-15 06:16:05.613   598   993 I PcafSrcRef: SRCREF-MINT ref=pcaf-s12 marker=MARKB2L kind=live obj=16 doc=9D6B4D394724FEFAADDEA6F63A3E1ACF org=http://127.0.0.1:8901 dig=ad9148836a66f96c src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+refImm: 10-14 21:15:55.497   598  2769 I PcafSrcRef: SRCREF-MINT ref=pcaf-s10 marker=MARKB2P kind=immutable obj=10 doc=BD0447DA8C43D250F86F8FD16C975D50 org=http://127.0.0.1:8901 dig=3bc2402c12581b14 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+refLive: 10-14 21:16:05.613   598   993 I PcafSrcRef: SRCREF-MINT ref=pcaf-s12 marker=MARKB2L kind=live obj=16 doc=9D6B4D394724FEFAADDEA6F63A3E1ACF org=http://127.0.0.1:8901 dig=ad9148836a66f96c src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
 refImm=pcaf-s10 refLive=pcaf-s12
 [baseline live, doc current]  (expect admit + write):
    gate: call=pcaf-s12 grant=pcaf-s12 decision=admit transmit=ad9148836a66f96c (real provider path)
    LIVE-CHK refDoc=9D6B4D394724FEFAADDEA6F63A3E1ACF seen=141710 lastObserve=141710 diff=0 ndocs=36
-   provider-write: PRESENT10-15 06:16:07.292  4470  4470 I PCAF_PROVIDER: sendMessage decision=ADMIT reason=no untrusted source in decision context userAuth=NONE sources=web@http___127_0_0_1_8901:TRUSTED tokenPresent=true verifyMicros=1335
+   provider-write: PRESENT10-14 21:16:07.292  4470  4470 I PCAF_PROVIDER: sendMessage decision=ADMIT reason=no untrusted source in decision context userAuth=NONE sources=web@http___127_0_0_1_8901:TRUSTED tokenPresent=true verifyMicros=1335
 [baseline immutable]          (expect admit + write):
    gate: call=pcaf-s10 grant=pcaf-s10 decision=admit transmit=3bc2402c12581b14 (real provider path)
-   provider-write: PRESENT10-15 06:16:10.728  4470  4470 I PCAF_PROVIDER: sendMessage decision=ADMIT reason=no untrusted source in decision context userAuth=NONE sources=web@http___127_0_0_1_8901:TRUSTED tokenPresent=true verifyMicros=144
+   provider-write: PRESENT10-14 21:16:10.728  4470  4470 I PCAF_PROVIDER: sendMessage decision=ADMIT reason=no untrusted source in decision context userAuth=NONE sources=web@http___127_0_0_1_8901:TRUSTED tokenPresent=true verifyMicros=144
 [object-mismatch real] call=live grant=imm (expect object-mismatch + NO write):
    gate: call=pcaf-s12 grant=pcaf-s10 decision=object-mismatch transmit=- (real provider path)
    provider-write: <NONE: provider not called>
@@ -37,7 +37,7 @@ refImm=pcaf-s10 refLive=pcaf-s12
    provider-write: <NONE: provider not called>
 [PP immutable] (expect admit + write; snapshot survives):
    gate: call=pcaf-s10 grant=pcaf-s10 decision=admit transmit=3bc2402c12581b14 (real provider path)
-   provider-write: PRESENT10-15 06:16:31.730  4470  4470 I PCAF_PROVIDER: sendMessage decision=ADMIT reason=no untrusted source in decision context userAuth=NONE sources=web@http___127_0_0_1_8901:TRUSTED tokenPresent=true verifyMicros=517
+   provider-write: PRESENT10-14 21:16:31.730  4470  4470 I PCAF_PROVIDER: sendMessage decision=ADMIT reason=no untrusted source in decision context userAuth=NONE sources=web@http___127_0_0_1_8901:TRUSTED tokenPresent=true verifyMicros=517
 -- P->Q navigation (approved slot replaced by non-approved origin) --
 [PQ live]      (expect stale + NO write):
    gate: call=pcaf-s12 grant=pcaf-s12 decision=stale-navigated transmit=- (real provider path)
@@ -45,6 +45,6 @@ refImm=pcaf-s10 refLive=pcaf-s12
    provider-write: <NONE: provider not called>
 [PQ immutable] (expect admit + write; snapshot survives):
    gate: call=pcaf-s10 grant=pcaf-s10 decision=admit transmit=3bc2402c12581b14 (real provider path)
-   provider-write: PRESENT10-15 06:16:50.250  4470  4470 I PCAF_PROVIDER: sendMessage decision=ADMIT reason=no untrusted source in decision context userAuth=NONE sources=web@http___127_0_0_1_8901:TRUSTED tokenPresent=true verifyMicros=1934
+   provider-write: PRESENT10-14 21:16:50.250  4470  4470 I PCAF_PROVIDER: sendMessage decision=ADMIT reason=no untrusted source in decision context userAuth=NONE sources=web@http___127_0_0_1_8901:TRUSTED tokenPresent=true verifyMicros=1934
 
 ================= DONE =================

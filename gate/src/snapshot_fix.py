@@ -17,11 +17,11 @@ assert s.count(old) == 1, 'argsDigest anchor'
 
 # 2. declare the delivered parameters before the source-reference gate
 old2 = '''            // PCAFTRACE_BROKER
-            // PCAF Phase B: source-reference binding + lifetime gate on the REAL provider path.'''
+            // PCAF: source-reference binding + lifetime gate on the REAL provider path.'''
 new2 = '''            // Parameters actually delivered to the provider (replaced by the record snapshot on admit).
             android.app.appsearch.GenericDocument pcafParams = base.getParameters();
             // PCAFTRACE_BROKER
-            // PCAF Phase B: source-reference binding + lifetime gate on the REAL provider path.'''
+            // PCAF: source-reference binding + lifetime gate on the REAL provider path.'''
 assert s.count(old2) == 1, 'gate anchor'
 s = s.replace(old2, new2)
 
@@ -86,7 +86,7 @@ s = s.replace(old4, '''                            .setParameters(pcafParams)
 old5 = '''    public void onServiceConnected('''
 new5 = '''    /** FNV-1a 64 over UTF-16 code units; matches the browser stamp's text digest. */
     private static String pcafFnv64Hex(String t) {
-        long h = 0xcbf29ce484222325L;
+        long h = 1469598103934665603L; // same offset constant as the Chromium stamp patch
         for (int i = 0; i < t.length(); i++) {
             h ^= (long) t.charAt(i);
             h *= 0x100000001b3L;

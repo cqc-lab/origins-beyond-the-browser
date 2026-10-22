@@ -354,7 +354,7 @@ index ca079f8b1d8c..334a5d66f37d 100644
  
                  if (service.mIsDefault == isDefault) {
 -                    service.notifyAccessibilityEvent(event);
-+                    // PCAF_HANDLES_MARK_AMS idea(3): data-control separation. Deliver untrusted
++                    // PCAF_HANDLES_MARK_AMS: data-control separation. Deliver untrusted
 +                    // content to the agent with high-entropy spans replaced by opaque handles, so the
 +                    // agent can never reproduce/transform a raw untrusted value it never received.
 +                    android.view.accessibility.AccessibilityEvent pcafToDeliver = event;
@@ -616,16 +616,16 @@ index bae44a42e4f2..a13b8f9c1482 100644
 +            // PCAF (Provenance-Carrying AppFunctions) research prototype.
 +            //
 +            // Stock AOSP removes the caller attribution before delivery (copyWithoutAttribution)
-+            // because it is caller-set (forgeable) and would leak raw caller identity. The provider
++            // because it is caller-supplied and would leak raw caller identity. The provider
 +            // is then left unable to tell a user-intended call from an injection-induced one. PCAF
-+            // does NOT strip: the OS broker reads the caller's (forgeable) provenance hint, mints an
++            // does NOT strip: the OS broker reads the caller's provenance hint, mints an
 +            // OS-signed token binding the authenticated caller + the exact call + that provenance,
 +            // and delivers it IN the attribution slot (the channel that already reaches the
 +            // provider). The token is unforgeable by the caller and bound to this call; the provider
 +            // verifies it and applies an origin-aware policy. See PcafToken.
 +            ExecuteAppFunctionRequest base = mRequestInternal.getClientRequest();
 +
-+            // (1) Read the caller-supplied (forgeable) provenance hint from the incoming attribution
++            // (1) Read the caller-supplied provenance hint from the incoming attribution
 +            //     "pcaf-hint|<sources>|<userAuth>" (sources = "pkg:TRUST,..."; userAuth = NONE/...).
 +            String hintSources = "";
 +            String hintAuth = "NONE";
@@ -650,7 +650,7 @@ index bae44a42e4f2..a13b8f9c1482 100644
 +                                    + "|"
 +                                    + String.valueOf(base.getParameters()));
 +            String signingDigest = PcafToken.signingDigest(mCallerSigningInfo);
-+            // PCAF hardening (Option B): derive the content-source set from an OS record the caller
++            // PCAF: derive the content-source set from an OS record the caller
 +            // cannot write -- the accessibility manager's per-uid log of which source packages'
 +            // content was dispatched to this agent's a11y service -- instead of trusting the caller
 +            // hint. Gated (default off) so the baseline path is unchanged; fails closed.
@@ -669,7 +669,7 @@ index bae44a42e4f2..a13b8f9c1482 100644
 +                            if (pkg == null || pkg.isEmpty()) {
 +                                continue;
 +                            }
-+                            // The caller (deputy) and target provider are not content sources.
++                            // The caller and target provider are not content sources.
 +                            if (pkg.equals(mRequestInternal.getCallingPackage())
 +                                    || pkg.equals(base.getTargetPackageName())) {
 +                                continue;
@@ -799,7 +799,7 @@ index bae44a42e4f2..a13b8f9c1482 100644
 +            } catch (Throwable pcafOpT) {
 +                Slog.w(PcafToken.TAG, "pcaf origin_policy failed: " + pcafOpT);
 +            }
-+            // PCAF_HANDLES_MARK_BRK idea(3): if the call carries an opaque handle, the agent only
++            // PCAF_HANDLES_MARK_BRK: if the call carries an opaque handle, the agent only
 +            // ever had the handle (not the raw untrusted value), so this binding is SOUND (unlike
 +            // debug.pcaf.bind which matches a value the agent could transform). Unwrap handle->value
 +            // that the user must authorize by gesture, and mark the source untrusted.
@@ -885,7 +885,7 @@ index bae44a42e4f2..a13b8f9c1482 100644
 +            // Parameters actually delivered to the provider (replaced by the record snapshot on admit).
 +            android.app.appsearch.GenericDocument pcafParams = base.getParameters();
 +            // PCAFTRACE_BROKER
-+            // PCAF Phase B: source-reference binding + lifetime gate on the REAL provider path.
++            // PCAF: source-reference binding + lifetime gate on the REAL provider path.
 +            // On any non-admit the provider is never called (no write); on admit the transmitted
 +            // basis is the record snapshot, not the model-submitted text.
 +            try {
@@ -988,7 +988,7 @@ index bae44a42e4f2..a13b8f9c1482 100644
 +                            effectiveAuth);
 +            long pcafMintMicros = (System.nanoTime() - pcafMintStartNs) / 1000;
 +
-+            // (3) Deliver an OS-minted, signed attribution in place of the forgeable caller one.
++            // (3) Deliver an OS-minted, signed attribution in place of the caller-supplied one.
 +            AppInteractionAttribution osAttr =
 +                    new AppInteractionAttribution.Builder(
 +                                    AppInteractionAttribution.INTERACTION_TYPE_OTHER)

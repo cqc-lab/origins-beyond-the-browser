@@ -1,10 +1,12 @@
+// Part of a research project derived from Android AppFunctions samples (Apache-2.0, LICENSES/Apache-2.0.txt);
+// this file contains changes by the authors. See apps/README.md.
 /*
  * PCAF prototype — the enforcing provider (PLATFORM-token variant).
  *
  * Identical dispatch to [TracingChatAppFunctionService], but before performing a side-effectful
  * function it reads the OS-minted provenance token that the patched platform broker
  * (RunAppFunctionServiceCallback) delivers in AppInteractionAttribution.customInteractionType,
- * verifies it (OS MAC + freshness) and applies the ORIGIN-AWARE policy (PcafPlatformToken.decide).
+ * verifies it (OS Ed25519 signature + freshness) and applies the ORIGIN-AWARE policy (PcafPlatformToken.decide).
  * A flagged call does NOT perform the side effect. Unlike the origin-blind confirmation gate, a
  * benign call with no untrusted source in context is admitted with no prompt — the usability win.
  * Read-only functions are always allowed. Fail-closed: a missing/invalid/stale token FLAGs.

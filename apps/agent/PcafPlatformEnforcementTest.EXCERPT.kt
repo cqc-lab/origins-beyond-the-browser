@@ -1,3 +1,5 @@
+// Part of a research project derived from Android AppFunctions samples (Apache-2.0, LICENSES/Apache-2.0.txt);
+// this file contains changes by the authors. See apps/README.md.
 // EXCERPT of PcafPlatformEnforcementTest.kt: lines 1-73 and the companion object (lines 142-148).
 // Only attack_untrustedSourceNoConfirm_isFlagged (with its helper runSendMessage) is run by the gate
 // harnesses (gate/final-build/harness/f_*.sh); the other test methods of this class are omitted.

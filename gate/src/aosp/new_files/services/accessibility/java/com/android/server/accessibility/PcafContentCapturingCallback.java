@@ -36,7 +36,7 @@ final class PcafContentCapturingCallback extends IAccessibilityInteractionConnec
         mSrcPkg = srcPkg;
     }
 
-    // PCAF_HANDLES_NODE_METHOD idea(3): try to replace high-entropy spans in the node text the
+    // PCAF_HANDLES_NODE_METHOD: try to replace high-entropy spans in the node text the
     // OS is about to hand the agent with opaque handles, so a node-reading agent never receives the
     // raw untrusted value. Gated by debug.pcaf.handles. Logs whether the returned node is mutable
     // (setText succeeds) or sealed/immutable (setText throws) -- the structural obstacle to OS-level
@@ -122,7 +122,7 @@ final class PcafContentCapturingCallback extends IAccessibilityInteractionConnec
             } catch (Throwable t2) {
                 // best effort
             }
-            // PCAF Phase B: capture the browser-stamped source-reference tuple (pcaf:srcref) and
+            // PCAF: capture the browser-stamped source-reference tuple (pcaf:srcref) and
             // feed the OS source-ref ledger; a pending trusted selection commits a reference here.
             try {
                 if (android.os.SystemProperties.getBoolean("debug.pcaf.srcref", false)) {
