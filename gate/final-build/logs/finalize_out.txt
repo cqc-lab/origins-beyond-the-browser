@@ -1,13 +1,13 @@
 ================= PREPARATION / FINALIZATION with script-initiated navigation =================
-BUILD system.img sha256=248c42aa15bf738d system-qemu.img sha256=05393892d93e3b02 ContentShell.apk sha256=41d5af533196cc67
+BUILD system.img sha256=b4fc6471c3165338 system-qemu.img sha256=c33aa7c07a63e9ea ContentShell.apk sha256=41d5af533196cc67
 all preparation/finalization steps run first; executions last (an instrumented call disrupts observation)
 -- control: prepare on v1, finalize with no navigation --
-   prepare:  SRCREF-ARM marker=E4MARK obj=13 doc=85A195AA160274A334CDCAE6514B4327 org=http://127.0.0.1:8901
-   finalize: SRCREF-MINT ref=pcaf-s1 marker=E4MARK kind=immutable obj=13 doc=85A195AA160274A334CDCAE6514B4327 org=http://127.0.0.1:8901 dig=a5386daee295f515 (two-phase commit) src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+   prepare:  SRCREF-ARM marker=E4MARK obj=13 doc=7F96C7A4F40EEC1A1AEB91ACE713C43C org=http://127.0.0.1:8901
+   finalize: SRCREF-MINT ref=pcaf-s1 marker=E4MARK kind=immutable obj=13 doc=7F96C7A4F40EEC1A1AEB91ACE713C43C org=http://127.0.0.1:8901 dig=a5386daee295f515 (two-phase commit) src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
 -- race: prepare on v1, frame navigates to v2 (same paragraph, new document), then finalize --
-   prepare:  SRCREF-ARM marker=E5MARK obj=13 doc=3056EBC41F1A2EF44EF3F6AACE4DE8CA org=http://127.0.0.1:8901
+   prepare:  SRCREF-ARM marker=E5MARK obj=9 doc=33A2262DF23A80442055CAB7F04B7057 org=http://127.0.0.1:8901
    navigation: frame loaded v2 (beacon seen), browser not restarted
-   finalize: SRCREF-COMMIT-ABORT marker=E5MARK armedDoc=3056EBC41F1A2EF44EF3F6AACE4DE8CA currentDoc=ED58A563F30342C7B9CBAF91DD8D22A7 no longer current (document replaced before commit); no reference minted
+   finalize: SRCREF-COMMIT-ABORT marker=E5MARK armedDoc=33A2262DF23A80442055CAB7F04B7057 currentDoc=381B155A09E875A0F11032DCAF818F79 no longer current (document replaced before commit); no reference minted
    references minted for E5MARK: 0 (expect 0)
    commit-abort lines: 2
 -- executions (last) --

@@ -13,7 +13,7 @@ CS=org.chromium.content_shell_apk
 CSACT=$CS/org.chromium.content_shell_apk.ContentShellActivity
 CSAPK=~/chromium/src/out/webview/apks/ContentShell.apk
 H_ORG="http://127.0.0.1:8900"; P_ORG="http://127.0.0.1:8901"; Q_ORG="http://127.0.0.1:8902"; NOSEL="ZZZNOSEL"
-D=~/cf-exp/final3/nontuple; mkdir -p $D; F=~/cf-exp/e1a
+D=~/cf-exp/final4/nontuple; mkdir -p $D; F=~/cf-exp/e1a
 OUT=$D/out.txt; : > $OUT
 log(){ echo "$@" | tee -a $OUT; }
 sp(){ $ADB shell setprop "$1" "$2" >/dev/null 2>&1; }

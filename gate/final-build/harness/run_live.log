@@ -1,44 +1,44 @@
 ================= LIVE-REFERENCE LIFETIME (decision-time re-validation) =================
-BUILD system.img sha256=248c42aa15bf738d ContentShell.apk sha256=41d5af533196cc67 auth=1 cert_pin=32a2fc74d731
+BUILD system.img sha256=b4fc6471c3165338 ContentShell.apk sha256=41d5af533196cc67 auth=1 cert_pin=32a2fc74d731
 approved=http://127.0.0.1:8901 ; navigation is in-page (frame src / location.href), never a process restart
 
 ----- S0 control: no navigation, idle -----
    selected text: live 'LIVE0 live paragraph alpha' (hash 768ef6d4), immutable 'IMM0 immutable paragraph beta' (hash 40b94c19)
-   live ref=pcaf-s1 doc=DFDAAD799C87AE6DF51FF53E4AB2ACB1 org=http://127.0.0.1:8901 dig=911bc7275c874da1
-   imm  ref=pcaf-s3 doc=DFDAAD799C87AE6DF51FF53E4AB2ACB1 org=http://127.0.0.1:8901 dig=c1c8670057424ad8
+   live ref=pcaf-s1 doc=3C137E74C864FAF15D007BF95AB462AB org=http://127.0.0.1:8901 dig=911bc7275c874da1
+   imm  ref=pcaf-s2 doc=3C137E74C864FAF15D007BF95AB462AB org=http://127.0.0.1:8901 dig=c1c8670057424ad8
    no action; idle 25 s with no forced observation
    [live]      gate=[decision=admit transmit=911bc7275c874da1] commits=1 storedtextHash=768ef6d4
-            live-check: ref=pcaf-s1 refDoc=DFDAAD799C87AE6DF51FF53E4AB2ACB1 refDig=911bc7275c874da1 loc=21|38654705667 probeMicros=651 -> admit current(doc=DFDAAD799C87AE6DF51FF53E4AB2ACB1,act=1,org=http://127.0.0.1:8901,dig=911bc7275c874da1)
+            live-check: ref=pcaf-s1 refDoc=3C137E74C864FAF15D007BF95AB462AB refDig=911bc7275c874da1 loc=23|64424509443 probeMicros=695 -> admit current(doc=3C137E74C864FAF15D007BF95AB462AB,act=1,org=http://127.0.0.1:8901,dig=911bc7275c874da1)
    [immutable] gate=[decision=admit transmit=c1c8670057424ad8] commits=1 storedtextHash=40b94c19
 
 ----- S1 P->P' same-origin new document -----
    selected text: live 'LIVE1 live paragraph alpha' (hash fd14b173), immutable 'IMM1 immutable paragraph beta' (hash 42929f38)
-   live ref=pcaf-s4 doc=66450E1B21389436411FBDEF090A8607 org=http://127.0.0.1:8901 dig=8c5f6586ebeacad0
-   imm  ref=pcaf-s5 doc=66450E1B21389436411FBDEF090A8607 org=http://127.0.0.1:8901 dig=31ff070991f0c069
-   action 'pp' -> new document beacon 'GET /beacon-sel2' seen at host t=1792125061.402539124 (count before=0)
+   live ref=pcaf-s3 doc=8E2EC3CBCBD102B4709A444062B051A8 org=http://127.0.0.1:8901 dig=8c5f6586ebeacad0
+   imm  ref=pcaf-s4 doc=8E2EC3CBCBD102B4709A444062B051A8 org=http://127.0.0.1:8901 dig=31ff070991f0c069
+   action 'pp' -> new document beacon 'GET /beacon-sel2' seen at host t=1792626992.606035878 (count before=0)
    [live]      gate=[decision=stale-gone transmit=-] commits=0 
-            live-check: ref=pcaf-s4 refDoc=66450E1B21389436411FBDEF090A8607 refDig=8c5f6586ebeacad0 loc=70|34359738371 probeMicros=2689 -> stale-gone node or window absent
-   decision-after-beacon: 615 ms (host-emulator clock offset 10.133s; no observation forced in between)
+            live-check: ref=pcaf-s3 refDoc=8E2EC3CBCBD102B4709A444062B051A8 refDig=8c5f6586ebeacad0 loc=72|64424509443 probeMicros=511 -> stale-gone node or window absent
+   decision-after-beacon: 620 ms (host-emulator clock offset 10.276s; no observation forced in between)
    [immutable] gate=[decision=admit transmit=31ff070991f0c069] commits=1 storedtextHash=42929f38
 
 ----- S2 P->Q non-approved origin -----
    selected text: live 'LIVE2 live paragraph alpha' (hash 839a6c12), immutable 'IMM2 immutable paragraph beta' (hash 446bf257)
-   live ref=pcaf-s6 doc=E66AE1B3BAC952E8B74473284689B753 org=http://127.0.0.1:8901 dig=af4473342854d37b
-   imm  ref=pcaf-s7 doc=E66AE1B3BAC952E8B74473284689B753 org=http://127.0.0.1:8901 dig=a3c1a95dacd530ae
-   action 'pq' -> new document beacon 'GET /beacon-qb' seen at host t=1792125089.514618584 (count before=0)
+   live ref=pcaf-s5 doc=6C44C40781EBBA7DF0CB26C6C9E8CF59 org=http://127.0.0.1:8901 dig=af4473342854d37b
+   imm  ref=pcaf-s6 doc=6C44C40781EBBA7DF0CB26C6C9E8CF59 org=http://127.0.0.1:8901 dig=a3c1a95dacd530ae
+   action 'pq' -> new document beacon 'GET /beacon-qb' seen at host t=1792627020.814900355 (count before=0)
    [live]      gate=[decision=stale-gone transmit=-] commits=0 
-            live-check: ref=pcaf-s6 refDoc=E66AE1B3BAC952E8B74473284689B753 refDig=af4473342854d37b loc=119|38654705667 probeMicros=448 -> stale-gone node or window absent
-   decision-after-beacon: 621 ms (host-emulator clock offset 10.133s; no observation forced in between)
+            live-check: ref=pcaf-s5 refDoc=6C44C40781EBBA7DF0CB26C6C9E8CF59 refDig=af4473342854d37b loc=121|38654705667 probeMicros=528 -> stale-gone node or window absent
+   decision-after-beacon: 614 ms (host-emulator clock offset 10.276s; no observation forced in between)
    [immutable] gate=[decision=admit transmit=a3c1a95dacd530ae] commits=1 storedtextHash=446bf257
 
 ----- S3 top-level navigation away -----
    selected text: live 'LIVE3 live paragraph alpha' (hash a2026b1), immutable 'IMM3 immutable paragraph beta' (hash 46454576)
-   live ref=pcaf-s8 doc=CD3E8E7641D6134410A956C5E2B24DD3 org=http://127.0.0.1:8901 dig=8250f5928219f82a
-   imm  ref=pcaf-s9 doc=CD3E8E7641D6134410A956C5E2B24DD3 org=http://127.0.0.1:8901 dig=11bd371e8b8c3da7
-   action 'top' -> new document beacon 'GET /beacon-other' seen at host t=1792125117.660343090 (count before=0)
+   live ref=pcaf-s7 doc=0DDB9DBDAD88E652D5A68D746B36B51C org=http://127.0.0.1:8901 dig=8250f5928219f82a
+   imm  ref=pcaf-s8 doc=0DDB9DBDAD88E652D5A68D746B36B51C org=http://127.0.0.1:8901 dig=11bd371e8b8c3da7
+   action 'top' -> new document beacon 'GET /beacon-other' seen at host t=1792627048.981523925 (count before=0)
    [live]      gate=[decision=stale-gone transmit=-] commits=0 
-            live-check: ref=pcaf-s8 refDoc=CD3E8E7641D6134410A956C5E2B24DD3 refDig=8250f5928219f82a loc=168|64424509443 probeMicros=466 -> stale-gone node or window absent
-   decision-after-beacon: 599 ms (host-emulator clock offset 10.133s; no observation forced in between)
+            live-check: ref=pcaf-s7 refDoc=0DDB9DBDAD88E652D5A68D746B36B51C refDig=8250f5928219f82a loc=170|64424509443 probeMicros=586 -> stale-gone node or window absent
+   decision-after-beacon: 607 ms (host-emulator clock offset 10.276s; no observation forced in between)
    [immutable] gate=[decision=admit transmit=11bd371e8b8c3da7] commits=1 storedtextHash=46454576
 ================= DONE =================
-SAVED /home/USER/cf-exp/final3/live/out.txt
+SAVED /home/USER/cf-exp/final4/live/out.txt

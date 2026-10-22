@@ -21,7 +21,7 @@ CS=org.chromium.content_shell_apk
 CSACT=$CS/org.chromium.content_shell_apk.ContentShellActivity
 CSAPK=~/chromium/src/out/webview/apks/ContentShell.apk
 P_ORG="http://127.0.0.1:8901"; Q_ORG="http://127.0.0.1:8902"; NOSEL="ZZZNOSEL"
-D=~/cf-exp/final3/live; mkdir -p $D/a $D/b $D/host
+D=~/cf-exp/final4/live; mkdir -p $D/a $D/b $D/host
 OUT=$D/out.txt; : > $OUT
 log(){ echo "$@" | tee -a $OUT; }
 sp(){ $ADB shell setprop "$1" "$2" >/dev/null 2>&1; }

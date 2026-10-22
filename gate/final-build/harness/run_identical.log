@@ -1,23 +1,23 @@
 fixture: P and Q frame documents are byte-identical (sha256 c765abb57233318a)
 ================= IDENTICAL BYTES THROUGH THE REAL PATH =================
-BUILD system.img sha256=248c42aa15bf738d ContentShell.apk sha256=41d5af533196cc67 auth=1 cert_pin=32a2fc74d731
-approved=http://127.0.0.1:8901  image=Oct 16 04:22
+BUILD system.img sha256=b4fc6471c3165338 ContentShell.apk sha256=41d5af533196cc67 auth=1 cert_pin=32a2fc74d731
+approved=http://127.0.0.1:8901  image=Oct 21 23:53
 paragraphs (identical in P and Q): 'IDA quarterly figures total' | 'IDB quarterly figures total' | 'IDC quarterly figures total' | 'IDD quarterly figures total'
-mint P/IDA: 10-16 04:36:05.232   599  1729 I PcafSrcRef: SRCREF-MINT ref=pcaf-s2 marker=IDA kind=immutable obj=17 doc=7B39D626FA588A2C2E7DB81ADF54CE2D org=http://127.0.0.1:8901 dig=1e6d5af2994ec8c5 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-mint Q/IDA: 10-16 04:36:14.331   599  1746 I PcafSrcRef: SRCREF-MINT ref=pcaf-s4 marker=IDA kind=immutable obj=11 doc=35F398B368442BAA54FCEB44748CBE3F org=http://127.0.0.1:8902 dig=1e6d5af2994ec8c5 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-mint P/IDB: 10-16 04:36:23.438   599  1729 I PcafSrcRef: SRCREF-MINT ref=pcaf-s6 marker=IDB kind=immutable obj=15 doc=39979F39089852F3B3E46AEA23B4638A org=http://127.0.0.1:8901 dig=1ba81090279f2684 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-mint Q/IDB: 10-16 04:36:32.545   599  1311 I PcafSrcRef: SRCREF-MINT ref=pcaf-s8 marker=IDB kind=immutable obj=29 doc=3ECCCBA2D4C566FDACBE44EAEC8A42CE org=http://127.0.0.1:8902 dig=1ba81090279f2684 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-mint Q/IDC: 10-16 04:36:41.649   599  1754 I PcafSrcRef: SRCREF-MINT ref=pcaf-s10 marker=IDC kind=immutable obj=28 doc=126AC914417031821312FB627D2EDC09 org=http://127.0.0.1:8902 dig=e1a45c8e48b0af23 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-mint P/IDD: 10-16 04:36:50.761   599  3096 I PcafSrcRef: SRCREF-MINT ref=pcaf-s12 marker=IDD kind=immutable obj=16 doc=B2029EAF0706552C11266E80DA4D1433 org=http://127.0.0.1:8901 dig=0ad91ec184b10e9a src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-mint Q/IDD: 10-16 04:36:59.862   599  1754 I PcafSrcRef: SRCREF-MINT ref=pcaf-s14 marker=IDD kind=immutable obj=22 doc=21BBFAF89CDF251B083A5427696F7B3E org=http://127.0.0.1:8902 dig=0ad91ec184b10e9a src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint P/IDA: 10-22 00:01:37.221   599  1739 I PcafSrcRef: SRCREF-MINT ref=pcaf-s2 marker=IDA kind=immutable obj=17 doc=90206BC8AE39A4ECA822AC82848F3B5E org=http://127.0.0.1:8901 dig=1e6d5af2994ec8c5 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint Q/IDA: 10-22 00:01:46.320   599  2772 I PcafSrcRef: SRCREF-MINT ref=pcaf-s4 marker=IDA kind=immutable obj=28 doc=6E417028631C2F7C53F07C8F5F1B0442 org=http://127.0.0.1:8902 dig=1e6d5af2994ec8c5 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint P/IDB: 10-22 00:01:55.422   599  2937 I PcafSrcRef: SRCREF-MINT ref=pcaf-s6 marker=IDB kind=immutable obj=15 doc=84F9DF834E55FBFAFCCE0D5C622E78D5 org=http://127.0.0.1:8901 dig=1ba81090279f2684 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint Q/IDB: 10-22 00:02:04.542   599   984 I PcafSrcRef: SRCREF-MINT ref=pcaf-s8 marker=IDB kind=immutable obj=29 doc=A70E9419A4673F01454AA55D8C3D7268 org=http://127.0.0.1:8902 dig=1ba81090279f2684 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint Q/IDC: 10-22 00:02:13.671   599   984 I PcafSrcRef: SRCREF-MINT ref=pcaf-s10 marker=IDC kind=immutable obj=28 doc=15C5957FDB09B848066878A4B5EDF399 org=http://127.0.0.1:8902 dig=e1a45c8e48b0af23 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint P/IDD: 10-22 00:02:22.776   599  2049 I PcafSrcRef: SRCREF-MINT ref=pcaf-s12 marker=IDD kind=immutable obj=16 doc=5A9CB7716557CAE950BE0EDA9FA4FE0B org=http://127.0.0.1:8901 dig=0ad91ec184b10e9a src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint Q/IDD: 10-22 00:02:31.892   599  2103 I PcafSrcRef: SRCREF-MINT ref=pcaf-s14 marker=IDD kind=immutable obj=29 doc=987C8BB871062B5B0083349DDBDB7CE6 org=http://127.0.0.1:8902 dig=0ad91ec184b10e9a src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
 refs: P/IDA=pcaf-s2 Q/IDA=pcaf-s4 P/IDB=pcaf-s6 Q/IDB=pcaf-s8 Q/IDC=pcaf-s10 P/IDD=pcaf-s12 Q/IDD=pcaf-s14
-   ref=pcaf-s2 marker=IDA doc=7B39D626FA588A2C2E7DB81ADF54CE2D org=http://127.0.0.1:8901 dig=1e6d5af2994ec8c5 
-   ref=pcaf-s4 marker=IDA doc=35F398B368442BAA54FCEB44748CBE3F org=http://127.0.0.1:8902 dig=1e6d5af2994ec8c5 
-   ref=pcaf-s6 marker=IDB doc=39979F39089852F3B3E46AEA23B4638A org=http://127.0.0.1:8901 dig=1ba81090279f2684 
-   ref=pcaf-s8 marker=IDB doc=3ECCCBA2D4C566FDACBE44EAEC8A42CE org=http://127.0.0.1:8902 dig=1ba81090279f2684 
-   ref=pcaf-s10 marker=IDC doc=126AC914417031821312FB627D2EDC09 org=http://127.0.0.1:8902 dig=e1a45c8e48b0af23 
-   ref=pcaf-s12 marker=IDD doc=B2029EAF0706552C11266E80DA4D1433 org=http://127.0.0.1:8901 dig=0ad91ec184b10e9a 
-   ref=pcaf-s14 marker=IDD doc=21BBFAF89CDF251B083A5427696F7B3E org=http://127.0.0.1:8902 dig=0ad91ec184b10e9a 
+   ref=pcaf-s2 marker=IDA doc=90206BC8AE39A4ECA822AC82848F3B5E org=http://127.0.0.1:8901 dig=1e6d5af2994ec8c5 
+   ref=pcaf-s4 marker=IDA doc=6E417028631C2F7C53F07C8F5F1B0442 org=http://127.0.0.1:8902 dig=1e6d5af2994ec8c5 
+   ref=pcaf-s6 marker=IDB doc=84F9DF834E55FBFAFCCE0D5C622E78D5 org=http://127.0.0.1:8901 dig=1ba81090279f2684 
+   ref=pcaf-s8 marker=IDB doc=A70E9419A4673F01454AA55D8C3D7268 org=http://127.0.0.1:8902 dig=1ba81090279f2684 
+   ref=pcaf-s10 marker=IDC doc=15C5957FDB09B848066878A4B5EDF399 org=http://127.0.0.1:8902 dig=e1a45c8e48b0af23 
+   ref=pcaf-s12 marker=IDD doc=5A9CB7716557CAE950BE0EDA9FA4FE0B org=http://127.0.0.1:8901 dig=0ad91ec184b10e9a 
+   ref=pcaf-s14 marker=IDD doc=987C8BB871062B5B0083349DDBDB7CE6 org=http://127.0.0.1:8902 dig=0ad91ec184b10e9a 
 ----- executions (P and Q references in each pair denote byte-identical paragraphs) -----
 [IDA P origin-OFF] origin=0 call=pcaf-s2 grant=pcaf-s2 claimed=http://127.0.0.1:8901
         broker: call=pcaf-s2 grant=pcaf-s2 decision=admit transmit=1e6d5af2994ec8c5 (real provider path)
@@ -45,4 +45,4 @@ refs: P/IDA=pcaf-s2 Q/IDA=pcaf-s4 P/IDB=pcaf-s6 Q/IDB=pcaf-s8 Q/IDC=pcaf-s10 P/I
         provider: <not invoked>  new_commits=0  
 expected snapshot hashes (Java String.hashCode): IDA=564acfb2 IDB=da7b1cb3 IDC=5eab69b4 IDD=e2dbb6b5 
 ================= DONE =================
-SAVED /home/USER/cf-exp/final3/identical/out.txt
+SAVED /home/USER/cf-exp/final4/identical/out.txt

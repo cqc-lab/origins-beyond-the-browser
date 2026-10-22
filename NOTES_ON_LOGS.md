@@ -35,10 +35,15 @@ These notes record known quirks in the raw logs so that a reader does not misrea
 
 6. Build lineage. All §6 results in the paper come from `gate/final-build/logs/`, produced by one build
    (committed-origin stamp with the active-document field, authenticity check on, browser certificate
-   pinned, broker snapshot substitution, decision-time live re-validation; system.img sha256 prefix
-   248c42aa15bf738d, booted `system-qemu.img` 05393892d93e3b02, ContentShell.apk 41d5af533196cc67).
+   pinned, broker snapshot substitution, decision-time live re-validation, mediation fix of item 23;
+   system.img sha256 prefix b4fc6471c3165338, booted `system-qemu.img` c33aa7c07a63e9ea, ContentShell.apk
+   41d5af533196cc67).
    Harness headers log the `system.img` hash; the emulator boots the `system-qemu.img` that the same
    build produces from it (`harness/boot_emu.sh`). Earlier bundles:
+   - `gate/final-build/history/2026-10-16-live-revalidation/` (system.img 248c42aa15bf738d, system-qemu 05393892d93e3b02): the
+     same decisions for every cited condition, before the mediation fix (a call naming no reference skipped
+     the gate; an empty grant skipped check 1; an internal gate error fell through to the provider). Its
+     `logs/finalize_out.txt` is the 2026-10-22 run of `f_finalize2.sh` on that build.
    - `gate/final-build/history/2026-10-15-snapshot-substitution/` (system.img 55533aa76416f4dd,
      ContentShell 1fc708ea51df65e0 without the `act` field): the same admit/withhold decisions, except
      that its live check was the two-second observation-gap heuristic (in-place: live admitted) and its
@@ -146,13 +151,13 @@ These notes record known quirks in the raw logs so that a reader does not misrea
       id, which had been reassigned after the instrumented call toggled accessibility, so the no-navigation
       control was wrongly withheld (`stale-gone`, 16 µs, no connection) -> fixed by the uid-based lookup
       (`live_fix2.py`); (2) S1–S3 minted nothing because all scenarios reused one marker (TTL rule above) ->
-      per-scenario markers. `attempts/live_dev3_superseded/` is the third development run, with the same
+      per-scenario markers. `gate/final-build/history/2026-10-16-live-revalidation/attempts/live_dev3_superseded/` is the third development run, with the same
       outcome as `logs/live_out.txt`.
-    - `attempts/ablation_INVALID_same_booted_image/` (with `harness/f_ablation.sh`): an attempt to run
+    - `gate/final-build/history/2026-10-16-live-revalidation/attempts/ablation_INVALID_same_booted_image/` (with `harness/f_ablation.sh` there): an attempt to run
       `f_live.sh` on the previous (heuristic) build by swapping `system.img` only. The emulator boots
       `system-qemu.img`, so it ran the current build (its LIVE-CHK lines show the probe). Invalid and not
       cited; no heuristic-vs-probe comparison is claimed.
-    - `logs/b1b2_out.txt` section B2 "navigates" by restarting the browser process; with the probe the old
+    - `gate/final-build/history/2026-10-16-live-revalidation/logs/b1b2_out.txt` section B2 "navigates" by restarting the browser process; with the probe the old
       window's node is gone (`stale-gone`). Its B1 section is an earlier ledger-only probe. Neither is cited.
 
 17. Measurement files that are not the source of a paper number, and environment facts:
@@ -170,13 +175,13 @@ These notes record known quirks in the raw logs so that a reader does not misrea
     - Unreferenced but harmless: `measurement/android/extended-fixture/uiautomator_aosp.xml` (a raw
       uiautomator dump of the research-image run).
 
-18. Finalization (2026-10-22). `logs/finalize_out.txt` is `harness/f_finalize2.sh` on the same build
-    (`harness/run_finalize2_driver.log`): between preparation and finalization the frame navigates by
+18. Finalization. `logs/finalize_out.txt` is `harness/f_finalize2.sh` on the same build
+    (`harness/run_all4.log`): between preparation and finalization the frame navigates by
     script, without restarting the browser, to a new document that contains the same selected paragraph, so
     the object is re-observed and the document-instance comparison decides
-    (`SRCREF-COMMIT-ABORT … armedDoc=3056… currentDoc=ED58…`). This also shows the document identifier
-    changing on a same-origin new document. The earlier run (`attempts/finalize_restart_superseded/`, also
-    `harness/run_finalize.log` and `harness/f_finalize.sh`) restarted the browser on a document without the
+    (`SRCREF-COMMIT-ABORT … armedDoc=33A2… currentDoc=381B…`). This also shows the document identifier
+    changing on a same-origin new document. The earlier run (`gate/final-build/history/2026-10-16-live-revalidation/attempts/finalize_restart_superseded/`,
+    with `harness/run_finalize.log` and `harness/f_finalize.sh` there) restarted the browser on a document without the
     selected text, so the object was never re-observed and the comparison did not run.
     `f_nontuple.sh` reuses the emulator that `f_auth.sh` booted (every other harness boots it fresh), so
     the first two lines of `logs/nontuple_stream.txt` are auth's T4 decision replayed from the logcat
@@ -202,3 +207,13 @@ These notes record known quirks in the raw logs so that a reader does not misrea
 
 22. `gate/src/aosp/untracked_files.txt` lists the ten files added to frameworks/base (including
     `PcafLiveProbe.java`); `new_files/` contains exactly these.
+
+23. Mediation fix (2026-10-22, `gate/src/mediation_fix.py`). While the gate is enabled
+    (`debug.pcaf.srcref=1`) the broker decides every call it routes: a call naming no reference is withheld
+    as `no-ref`, a call whose grant names no reference as `no-grant` (check 1 is no longer skipped), and an
+    internal gate error as `gate-error` instead of falling through to the provider. `debug.pcaf.srcref_fault=1`
+    is a test hook that injects such an error. `logs/mediation_out.txt` (`harness/f_mediation.sh`) runs the
+    six cases on a fresh boot; M1 is issued before the harness ever sets `debug.pcaf.call_ref` or
+    `debug.pcaf.grant_ref`, so the request genuinely names no reference (the header prints both as empty).
+    This covers calls through the AppFunctions broker; other platform interfaces are not mediated. All other
+    §6 experiments were re-run on the same build and give the same decisions as before.

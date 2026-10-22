@@ -1,0 +1,15 @@
+================= MEDIATION AND ERROR-PATH REGRESSION =================
+BUILD system.img sha256=b4fc6471c3165338 system-qemu.img sha256=c33aa7c07a63e9ea ContentShell.apk sha256=41d5af533196cc67
+props before M1: call_ref='' grant_ref='' (empty = never set on this boot)
+mint P: ref=pcaf-s2 org=http://127.0.0.1:8901 dig=d76f84ef857fb99b 
+mint Q: ref=pcaf-s4 org=http://127.0.0.1:8902 dig=5429d36a5e926594 
+----- executions -----
+[M1 no reference, no approval] gate=decision=no-ref provider=<not invoked> commits=0 
+[M2 P reference, no approval] gate=decision=no-grant provider=<not invoked> commits=0 
+[M3 P reference under its approval] gate=decision=admit provider=decision=ADMIT commits=1 storedtextHash=5349f542
+[M4 Q reference under its approval] gate=decision=origin-policy provider=<not invoked> commits=0 
+[M5 never-issued reference] gate=decision=unknown-ref provider=<not invoked> commits=0 
+[M6 P reference, injected internal gate error] gate=decision=gate-error provider=<not invoked> commits=0  (gate error: java.lang.IllegalStateException: injected gate fault (test hook))
+expected stored hash for P (Java String.hashCode): 5349f542
+================= DONE =================
+SAVED /home/USER/cf-exp/final4/mediation/out.txt

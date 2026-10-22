@@ -118,7 +118,7 @@ index b488eecdefc9..88d41eabfdb9 100644
  
      private List<AccessibilityWindowInfo> getWindowsByDisplayLocked(int displayId) {
 diff --git a/services/accessibility/java/com/android/server/accessibility/AccessibilityManagerService.java b/services/accessibility/java/com/android/server/accessibility/AccessibilityManagerService.java
-index ca079f8b1d8c..334a5d66f37d 100644
+index ca079f8b1d8c..eb6a18fb076b 100644
 --- a/services/accessibility/java/com/android/server/accessibility/AccessibilityManagerService.java
 +++ b/services/accessibility/java/com/android/server/accessibility/AccessibilityManagerService.java
 @@ -262,6 +262,9 @@ public class AccessibilityManagerService extends IAccessibilityManager.Stub
@@ -492,7 +492,7 @@ index c504b9035321..b34cd5d673c3 100644
  
          if (!bindServiceResult) {
 diff --git a/services/appfunctions/java/com/android/server/appfunctions/RunAppFunctionServiceCallback.java b/services/appfunctions/java/com/android/server/appfunctions/RunAppFunctionServiceCallback.java
-index bae44a42e4f2..a13b8f9c1482 100644
+index bae44a42e4f2..27350a5353a9 100644
 --- a/services/appfunctions/java/com/android/server/appfunctions/RunAppFunctionServiceCallback.java
 +++ b/services/appfunctions/java/com/android/server/appfunctions/RunAppFunctionServiceCallback.java
 @@ -16,6 +16,7 @@
@@ -602,7 +602,7 @@ index bae44a42e4f2..a13b8f9c1482 100644
      }
  
      @Override
-@@ -60,14 +127,422 @@ public class RunAppFunctionServiceCallback implements RunServiceCallCallback<IAp
+@@ -60,14 +127,439 @@ public class RunAppFunctionServiceCallback implements RunServiceCallCallback<IAp
          try {
              mSafeExecuteAppFunctionCallback.setExecutionStartTimeAfterBindMillis(
                      SystemClock.elapsedRealtime());
@@ -886,16 +886,23 @@ index bae44a42e4f2..a13b8f9c1482 100644
 +            android.app.appsearch.GenericDocument pcafParams = base.getParameters();
 +            // PCAFTRACE_BROKER
 +            // PCAF: source-reference binding + lifetime gate on the REAL provider path.
-+            // On any non-admit the provider is never called (no write); on admit the transmitted
-+            // basis is the record snapshot, not the model-submitted text.
++            // While the gate is enabled every call is decided (a call naming no reference is
++            // withheld as no-ref); on any non-admit, and on an internal gate error, the provider is
++            // never called; on admit the transmitted basis is the record snapshot, not the
++            // model-submitted text.
++            final boolean pcafGateOn =
++                    android.os.SystemProperties.getBoolean("debug.pcaf.srcref", false);
 +            try {
-+                if (android.os.SystemProperties.getBoolean("debug.pcaf.srcref", false)) {
++                if (pcafGateOn) {
++                    if (android.os.SystemProperties.getBoolean("debug.pcaf.srcref_fault", false)) {
++                        throw new IllegalStateException("injected gate fault (test hook)");
++                    }
 +                    String srCall = "";
 +                    try { srCall = base.getParameters().getPropertyString("srcRef"); }
 +                    catch (Throwable ig) {}
 +                    if (srCall == null) srCall = "";
 +                    if (srCall.isEmpty()) srCall = android.os.SystemProperties.get("debug.pcaf.call_ref", "");
-+                    if (!srCall.isEmpty()) {
++                    {
 +                        String srGrant =
 +                                android.os.SystemProperties.get("debug.pcaf.grant_ref", "");
 +                        String srApproved =
@@ -973,6 +980,16 @@ index bae44a42e4f2..a13b8f9c1482 100644
 +                }
 +            } catch (Throwable srT) {
 +                Slog.w(PcafToken.TAG, "pcaf srcref gate failed: " + srT);
++                if (pcafGateOn) {
++                    // Fail closed: an internal gate error never falls through to the provider.
++                    Slog.i(PcafToken.TAG, "pcaf srcref gate decision=gate-error transmit=-"
++                            + " (real provider path)");
++                    mSafeExecuteAppFunctionCallback.onError(new AppFunctionException(
++                            AppFunctionException.ERROR_APP_UNKNOWN_ERROR,
++                            "pcaf-srcref:gate-error"));
++                    serviceUsageCompleteListener.onCompleted();
++                    return;
++                }
 +            }
 +            com.android.server.PcafTrace.emit("broker-token", mCallingUid,
 +                    mRequestInternal.getCallingPackage(), effectiveSources,

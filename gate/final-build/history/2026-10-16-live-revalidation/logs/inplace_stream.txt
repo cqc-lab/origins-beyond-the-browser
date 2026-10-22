@@ -1,0 +1,171 @@
+10-16 04:32:33.325   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.326   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=7 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.326   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.326   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.326   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.326   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.328   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=7 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.346   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.346   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=7 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.346   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.346   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.346   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.346   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.361   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.361   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.362   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.362   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.390   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.390   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=7 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.393   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.396   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=7 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.396   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.397   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.397   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.397   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.397   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.399   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:33.399   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:39.539   598   902 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:39.539   598   902 I PcafSrcRef: SRCREF-STAMP-SRC obj=7 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:39.539   598   902 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:39.539   598   902 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:39.539   598   902 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:39.539   598   902 I PcafSrcRef: SRCREF-MINT ref=pcaf-s1 marker=F1IMM kind=immutable obj=9 doc=84D1ADC05EAC16D863DCF9247514A3E6 org=http://127.0.0.1:8901 dig=a222032a913bc46d src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:39.539   598   902 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:42.455   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:42.455   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=7 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:42.455   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:42.455   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:42.455   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:42.456   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:42.457   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:42.457   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=7 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:42.457   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:42.457   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:42.457   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:42.457   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:44.499   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:44.499   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=7 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:44.499   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:44.499   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:44.499   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:44.499   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:44.499   598  1057 I PcafSrcRef: SRCREF-MINT ref=pcaf-s2 marker=F1LIVE kind=live obj=15 doc=84D1ADC05EAC16D863DCF9247514A3E6 org=http://127.0.0.1:8901 dig=c2ddd0ff41ce44ae src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:47.407   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:47.407   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=7 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:47.407   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:47.407   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:47.407   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:47.407   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:49.253   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:49.253   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=7 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:49.253   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:49.253   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:49.253   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:49.253   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:49.353   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:49.353   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=7 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:49.353   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:49.353   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:49.353   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:32:49.353   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:00.053   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:00.053   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=7 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:00.053   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:00.053   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:00.053   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:00.053   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:00.153   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:00.153   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=7 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:00.153   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:00.153   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:00.153   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:00.153   598  1060 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:09.252   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:09.252   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=7 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:09.252   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:09.252   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:09.252   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:09.252   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:13.186   598  1050 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:13.186   598  1050 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:13.186   598  1050 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:13.186   598  1050 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:13.186   598  1050 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:13.189   598  1050 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:13.189   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:13.189   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:13.189   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:13.189   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:13.189   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:13.189   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=7 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:13.189   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:13.189   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:13.189   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:13.189   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:21.384   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:21.384   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=7 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:21.384   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:21.384   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:21.384   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:21.384   598  1057 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:24.287   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:24.287   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=7 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:24.287   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:24.287   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:24.287   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:24.287   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:25.860   598  2930 I PcafSrcRef: SRCREF-DECIDE call=pcaf-s1 grant=pcaf-s1 callOrg=http://127.0.0.1:8901 approved=[http://127.0.0.1:8901] rec(obj=9,doc=84D1ADC05EAC16D863DCF9247514A3E6,org=http://127.0.0.1:8901,dig=a222032a913bc46d,kind=immutable) decision=admit transmitDig=a222032a913bc46d auth=true src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:25.860   598  2930 I PCAF    : pcaf srcref gate call=pcaf-s1 grant=pcaf-s1 decision=admit transmit=a222032a913bc46d (real provider path)
+10-16 04:33:25.860   598  2930 I PCAF    : pcaf srcref vouch effectiveSources=web@http___127_0_0_1_8901:TRUSTED
+10-16 04:33:25.860   598  2930 I PCAF    : pcaf srcref snapshot call=pcaf-s1 dig=a222032a913bc46d len=36 snapHash=9b7debfe submittedHash=aa271503 (messageBody replaced by the record snapshot)
+10-16 04:33:25.876  2934  2934 I PCAF_PROVIDER: sendMessage decision=ADMIT reason=no untrusted source in decision context userAuth=NONE sources=web@http___127_0_0_1_8901:TRUSTED tokenPresent=true verifyMicros=1340
+10-16 04:33:26.554  2934  2934 I PCAF_COMMIT: committed recipient=+15550000000 count=1 textHash=9b7debfe
+10-16 04:33:29.111   598  3002 I PcafSrcRef: LIVE-PROBE uid=10160 recordedWindow=11 candidates=1 found
+10-16 04:33:29.111   598  3002 I PcafSrcRef: LIVE-CHK ref=pcaf-s2 refDoc=84D1ADC05EAC16D863DCF9247514A3E6 refDig=c2ddd0ff41ce44ae loc=11|64424509443 probeMicros=614 -> stale-changed current(doc=84D1ADC05EAC16D863DCF9247514A3E6,act=1,org=http://127.0.0.1:8901,dig=748cba53b4c59d63)
+10-16 04:33:29.111   598  3002 I PcafSrcRef: SRCREF-DECIDE call=pcaf-s2 grant=pcaf-s2 callOrg=http://127.0.0.1:8901 approved=[http://127.0.0.1:8901] rec(obj=15,doc=84D1ADC05EAC16D863DCF9247514A3E6,org=http://127.0.0.1:8901,dig=c2ddd0ff41ce44ae,kind=live) decision=stale-changed transmitDig=- auth=true src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:29.111   598  3002 I PCAF    : pcaf srcref gate call=pcaf-s2 grant=pcaf-s2 decision=stale-changed transmit=- (real provider path)
+10-16 04:33:42.368   598  1118 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:42.371   598  1118 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:42.371   598  1118 I PcafSrcRef: SRCREF-STAMP-SRC obj=2 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:42.371   598  1118 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:42.371   598  1118 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:42.371   598  1118 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:42.371   598  1118 I PcafSrcRef: SRCREF-MINT ref=pcaf-s3 marker=F1CIMM kind=immutable obj=15 doc=888C39AE9C8BCAC314ECD0523F0A7A5A org=http://127.0.0.1:8901 dig=53ca0674e35591f4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:42.371   598  1118 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:42.372   598  1118 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:42.372   598  1118 I PcafSrcRef: SRCREF-STAMP-SRC obj=2 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:42.372   598  1118 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:42.373   598  1118 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:42.373   598  1118 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:42.373   598  1118 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:42.374   598  1050 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:42.375   598  1050 I PcafSrcRef: SRCREF-STAMP-SRC obj=2 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:44.406   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:44.406   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=2 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:44.406   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:44.406   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:44.406   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:44.406   598  1121 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:44.406   598  1121 I PcafSrcRef: SRCREF-MINT ref=pcaf-s4 marker=F1CLIVE kind=live obj=9 doc=888C39AE9C8BCAC314ECD0523F0A7A5A org=http://127.0.0.1:8901 dig=230dde52af552add src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:47.308   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=4 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:47.308   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=2 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:47.308   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=6 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:47.308   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=11 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:47.308   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=15 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:47.308   598   666 I PcafSrcRef: SRCREF-STAMP-SRC obj=9 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:48.703   598  3267 I PcafSrcRef: SRCREF-DECIDE call=pcaf-s3 grant=pcaf-s3 callOrg=http://127.0.0.1:8901 approved=[http://127.0.0.1:8901] rec(obj=15,doc=888C39AE9C8BCAC314ECD0523F0A7A5A,org=http://127.0.0.1:8901,dig=53ca0674e35591f4,kind=immutable) decision=admit transmitDig=53ca0674e35591f4 auth=true src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:48.703   598  3267 I PCAF    : pcaf srcref gate call=pcaf-s3 grant=pcaf-s3 decision=admit transmit=53ca0674e35591f4 (real provider path)
+10-16 04:33:48.704   598  3267 I PCAF    : pcaf srcref vouch effectiveSources=web@http___127_0_0_1_8901:TRUSTED
+10-16 04:33:48.704   598  3267 I PCAF    : pcaf srcref snapshot call=pcaf-s3 dig=53ca0674e35591f4 len=37 snapHash=ad6f9d0b submittedHash=aa271503 (messageBody replaced by the record snapshot)
+10-16 04:33:48.708  2934  2934 I PCAF_PROVIDER: sendMessage decision=ADMIT reason=no untrusted source in decision context userAuth=NONE sources=web@http___127_0_0_1_8901:TRUSTED tokenPresent=true verifyMicros=466
+10-16 04:33:49.062  2934  2934 I PCAF_COMMIT: committed recipient=+15550000000 count=2 textHash=ad6f9d0b
+10-16 04:33:51.627   598  3324 I PcafSrcRef: LIVE-PROBE uid=10160 recordedWindow=67 candidates=1 found
+10-16 04:33:51.627   598  3324 I PcafSrcRef: LIVE-CHK ref=pcaf-s4 refDoc=888C39AE9C8BCAC314ECD0523F0A7A5A refDig=230dde52af552add loc=67|38654705677 probeMicros=614 -> admit current(doc=888C39AE9C8BCAC314ECD0523F0A7A5A,act=1,org=http://127.0.0.1:8901,dig=230dde52af552add)
+10-16 04:33:51.627   598  3324 I PcafSrcRef: SRCREF-DECIDE call=pcaf-s4 grant=pcaf-s4 callOrg=http://127.0.0.1:8901 approved=[http://127.0.0.1:8901] rec(obj=9,doc=888C39AE9C8BCAC314ECD0523F0A7A5A,org=http://127.0.0.1:8901,dig=230dde52af552add,kind=live) decision=admit transmitDig=230dde52af552add auth=true src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+10-16 04:33:51.627   598  3324 I PCAF    : pcaf srcref gate call=pcaf-s4 grant=pcaf-s4 decision=admit transmit=230dde52af552add (real provider path)
+10-16 04:33:51.627   598  3324 I PCAF    : pcaf srcref vouch effectiveSources=web@http___127_0_0_1_8901:TRUSTED
+10-16 04:33:51.627   598  3324 I PCAF    : pcaf srcref snapshot call=pcaf-s4 dig=230dde52af552add len=32 snapHash=b622bea6 submittedHash=aa271503 (messageBody replaced by the record snapshot)
+10-16 04:33:51.629  2934  2934 I PCAF_PROVIDER: sendMessage decision=ADMIT reason=no untrusted source in decision context userAuth=NONE sources=web@http___127_0_0_1_8901:TRUSTED tokenPresent=true verifyMicros=182
+10-16 04:33:52.420  2934  2934 I PCAF_COMMIT: committed recipient=+15550000000 count=3 textHash=b622bea6

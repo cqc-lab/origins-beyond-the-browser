@@ -20,7 +20,7 @@ CSAPK=~/chromium/src/out/webview/apks/ContentShell.apk
 P_ORG="http://127.0.0.1:8901"; Q_ORG="http://127.0.0.1:8902"; NOSEL="ZZZNOSEL"
 TA="IDA quarterly figures total"; TB="IDB quarterly figures total"
 TC="IDC quarterly figures total"; TD="IDD quarterly figures total"
-D=~/cf-exp/final3/identical; mkdir -p $D/a $D/b $D/host
+D=~/cf-exp/final4/identical; mkdir -p $D/a $D/b $D/host
 OUT=$D/out.txt; : > $OUT
 log(){ echo "$@" | tee -a $OUT; }
 sp(){ $ADB shell setprop "$1" "$2" >/dev/null 2>&1; }

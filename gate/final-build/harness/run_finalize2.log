@@ -1,0 +1,17 @@
+================= PREPARATION / FINALIZATION with script-initiated navigation =================
+BUILD system.img sha256=b4fc6471c3165338 system-qemu.img sha256=c33aa7c07a63e9ea ContentShell.apk sha256=41d5af533196cc67
+all preparation/finalization steps run first; executions last (an instrumented call disrupts observation)
+-- control: prepare on v1, finalize with no navigation --
+   prepare:  SRCREF-ARM marker=E4MARK obj=13 doc=7F96C7A4F40EEC1A1AEB91ACE713C43C org=http://127.0.0.1:8901
+   finalize: SRCREF-MINT ref=pcaf-s1 marker=E4MARK kind=immutable obj=13 doc=7F96C7A4F40EEC1A1AEB91ACE713C43C org=http://127.0.0.1:8901 dig=a5386daee295f515 (two-phase commit) src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+-- race: prepare on v1, frame navigates to v2 (same paragraph, new document), then finalize --
+   prepare:  SRCREF-ARM marker=E5MARK obj=9 doc=33A2262DF23A80442055CAB7F04B7057 org=http://127.0.0.1:8901
+   navigation: frame loaded v2 (beacon seen), browser not restarted
+   finalize: SRCREF-COMMIT-ABORT marker=E5MARK armedDoc=33A2262DF23A80442055CAB7F04B7057 currentDoc=381B155A09E875A0F11032DCAF818F79 no longer current (document replaced before commit); no reference minted
+   references minted for E5MARK: 0 (expect 0)
+   commit-abort lines: 2
+-- executions (last) --
+   control reference (pcaf-s1): gate=decision=admit provider=decision=ADMIT commits=1
+   never-issued reference id (pcaf-sNONE): gate=decision=unknown-ref provider= commits=0
+================= DONE =================
+SAVED /home/USER/cf-exp/final4/finalize2/out.txt

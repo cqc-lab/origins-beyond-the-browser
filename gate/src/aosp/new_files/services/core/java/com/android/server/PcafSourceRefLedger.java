@@ -340,7 +340,9 @@ public final class PcafSourceRefLedger {
             code = "no-ref";
         } else if ((r = get(callRef)) == null) {
             code = "unknown-ref";
-        } else if (grantRef != null && !grantRef.isEmpty() && !grantRef.equals(callRef)) {
+        } else if (grantRef == null || grantRef.isEmpty()) {
+            code = "no-grant"; // an approval must name the reference; never skip check (1)
+        } else if (!grantRef.equals(callRef)) {
             code = "object-mismatch";
         } else if (SystemProperties.getBoolean("debug.pcaf.srcref_auth", false)
                 && !refAuthenticated(callRef)) {

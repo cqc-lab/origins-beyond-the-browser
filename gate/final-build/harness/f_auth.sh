@@ -17,7 +17,7 @@ CSAPK=~/chromium/src/out/webview/apks/ContentShell.apk
 IMP=com.example.impersonator
 IMPAPK=~/apks/impersonator-fnv.apk
 P_ORG="http://127.0.0.1:8901"; NOSEL="ZZZNOSEL"
-D=~/cf-exp/final3/auth; mkdir -p $D/a $D/host
+D=~/cf-exp/final4/auth; mkdir -p $D/a $D/host
 OUT=$D/out.txt; : > $OUT
 log(){ echo "$@" | tee -a $OUT; }
 sp(){ $ADB shell setprop "$1" "$2" >/dev/null 2>&1; }
