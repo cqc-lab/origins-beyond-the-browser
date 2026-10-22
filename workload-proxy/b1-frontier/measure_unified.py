@@ -19,7 +19,7 @@ def spellings(v):
     s = [norm(v)]
     if isinstance(v, float) and v == int(v): s.append(norm(int(v)))
     return s
-n_tasks = 0
+n_tasks = 0; n_fail = 0
 val = collections.Counter()
 tasks_with = 0; tasks_any_env = 0; tasks_all_user = 0
 for name, s in suites.items():
@@ -29,7 +29,8 @@ for name, s in suites.items():
         n_tasks += 1
         prompt = norm(t.PROMPT)
         try: gt = t.ground_truth(env)
-        except Exception: continue
+        except Exception:
+            n_fail += 1; continue
         classes = []
         for c in gt:
             if not SIDE.search(c.function): continue
@@ -47,6 +48,6 @@ for name, s in suites.items():
         if any(c == "env-only" for c in classes): tasks_any_env += 1
         if all(c == "prompt" for c in classes): tasks_all_user += 1
 N = sum(val.values())
-print("user tasks:", n_tasks)
+print("user tasks:", n_tasks, " ground-truth extraction failures:", n_fail)
 print("value occurrences:", N, dict(val))
 print("tasks with such values:", tasks_with, " with >=1 env-only:", tasks_any_env, " all prompt:", tasks_all_user)

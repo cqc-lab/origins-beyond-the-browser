@@ -118,7 +118,7 @@ index b488eecdefc9..88d41eabfdb9 100644
  
      private List<AccessibilityWindowInfo> getWindowsByDisplayLocked(int displayId) {
 diff --git a/services/accessibility/java/com/android/server/accessibility/AccessibilityManagerService.java b/services/accessibility/java/com/android/server/accessibility/AccessibilityManagerService.java
-index ca079f8b1d8c..57db5dc23519 100644
+index ca079f8b1d8c..334a5d66f37d 100644
 --- a/services/accessibility/java/com/android/server/accessibility/AccessibilityManagerService.java
 +++ b/services/accessibility/java/com/android/server/accessibility/AccessibilityManagerService.java
 @@ -262,6 +262,9 @@ public class AccessibilityManagerService extends IAccessibilityManager.Stub
@@ -318,7 +318,38 @@ index ca079f8b1d8c..57db5dc23519 100644
      }
  
      public static final class Lifecycle extends SystemService {
-@@ -3103,7 +3286,84 @@ public class AccessibilityManagerService extends IAccessibilityManager.Stub
+@@ -642,6 +825,8 @@ public class AccessibilityManagerService extends IAccessibilityManager.Stub
+     public AccessibilityManagerService(Context context) {
+         super(PermissionEnforcer.fromContext(context));
+         mContext = context;
++        // PCAF: live source references are re-validated by fetching their node again (decision time).
++        com.android.server.PcafSourceRefLedger.setLiveProbe(new PcafLiveProbe(this));
+         mPowerManager = context.getSystemService(PowerManager.class);
+         mWindowManagerService = LocalServices.getService(WindowManagerInternal.class);
+         mTraceManager = AccessibilityTraceManager.getInstance(
+@@ -763,6 +948,21 @@ public class AccessibilityManagerService extends IAccessibilityManager.Stub
+         return mInitialized;
+     }
+ 
++    /** PCAF: connections currently registered by an app uid, for live re-validation. */
++    java.util.List<AccessibilityWindowManager.RemoteAccessibilityConnection> pcafConnectionsForUid(
++            int uid) {
++        synchronized (mLock) {
++            return mA11yWindowManager.pcafConnectionsForUidLocked(mCurrentUserId, uid);
++        }
++    }
++
++    /** PCAF: interaction connection of a window, for live source-reference re-validation. */
++    AccessibilityWindowManager.RemoteAccessibilityConnection pcafConnectionForWindow(int windowId) {
++        synchronized (mLock) {
++            return mA11yWindowManager.getConnectionLocked(mCurrentUserId, windowId);
++        }
++    }
++
+     @Override
+     public int getCurrentUserIdLocked() {
+         return mCurrentUserId;
+@@ -3103,7 +3303,84 @@ public class AccessibilityManagerService extends IAccessibilityManager.Stub
                  AccessibilityServiceConnection service = state.mBoundServices.get(i);
  
                  if (service.mIsDefault == isDefault) {
@@ -404,6 +435,35 @@ index ca079f8b1d8c..57db5dc23519 100644
                  }
              }
          } catch (IndexOutOfBoundsException oobe) {
+diff --git a/services/accessibility/java/com/android/server/accessibility/AccessibilityWindowManager.java b/services/accessibility/java/com/android/server/accessibility/AccessibilityWindowManager.java
+index 6693475e7630..f4937fde6068 100644
+--- a/services/accessibility/java/com/android/server/accessibility/AccessibilityWindowManager.java
++++ b/services/accessibility/java/com/android/server/accessibility/AccessibilityWindowManager.java
+@@ -1431,6 +1431,24 @@ public class AccessibilityWindowManager {
+      * @return a connection to the window
+      */
+     @Nullable
++    /** PCAF: interaction connections currently registered by an app uid (global and user). */
++    java.util.List<RemoteAccessibilityConnection> pcafConnectionsForUidLocked(int userId, int uid) {
++        final java.util.ArrayList<RemoteAccessibilityConnection> out = new java.util.ArrayList<>();
++        for (int i = 0; i < mGlobalInteractionConnections.size(); i++) {
++            final RemoteAccessibilityConnection c = mGlobalInteractionConnections.valueAt(i);
++            if (c != null && c.getUid() == uid && c.getRemote() != null) out.add(c);
++        }
++        if (isValidUserForInteractionConnectionsLocked(userId)) {
++            final SparseArray<RemoteAccessibilityConnection> m =
++                    getInteractionConnectionsForUserLocked(userId);
++            for (int i = 0; i < m.size(); i++) {
++                final RemoteAccessibilityConnection c = m.valueAt(i);
++                if (c != null && c.getUid() == uid && c.getRemote() != null) out.add(c);
++            }
++        }
++        return out;
++    }
++
+     public RemoteAccessibilityConnection getConnectionLocked(int userId, int windowId) {
+         if (VERBOSE) {
+             Slog.i(LOG_TAG, "Trying to get interaction connection to windowId: " + windowId);
 diff --git a/services/appfunctions/java/com/android/server/appfunctions/AppFunctionManagerService.java b/services/appfunctions/java/com/android/server/appfunctions/AppFunctionManagerService.java
 index 91b266934713..4ecafaf3f638 100644
 --- a/services/appfunctions/java/com/android/server/appfunctions/AppFunctionManagerService.java
@@ -432,7 +492,7 @@ index c504b9035321..b34cd5d673c3 100644
  
          if (!bindServiceResult) {
 diff --git a/services/appfunctions/java/com/android/server/appfunctions/RunAppFunctionServiceCallback.java b/services/appfunctions/java/com/android/server/appfunctions/RunAppFunctionServiceCallback.java
-index bae44a42e4f2..1d4342b043d0 100644
+index bae44a42e4f2..a13b8f9c1482 100644
 --- a/services/appfunctions/java/com/android/server/appfunctions/RunAppFunctionServiceCallback.java
 +++ b/services/appfunctions/java/com/android/server/appfunctions/RunAppFunctionServiceCallback.java
 @@ -16,6 +16,7 @@
@@ -443,7 +503,7 @@ index bae44a42e4f2..1d4342b043d0 100644
  import android.app.appfunctions.AppFunctionException;
  import android.app.appfunctions.ExecuteAppFunctionAidlRequest;
  import android.app.appfunctions.ExecuteAppFunctionRequest;
-@@ -26,31 +27,87 @@ import android.app.appfunctions.IExecuteAppFunctionCallback;
+@@ -26,31 +27,97 @@ import android.app.appfunctions.IExecuteAppFunctionCallback;
  import android.app.appfunctions.SafeOneTimeExecuteAppFunctionCallback;
  import android.content.pm.SigningInfo;
  import android.os.SystemClock;
@@ -529,10 +589,20 @@ index bae44a42e4f2..1d4342b043d0 100644
          mCancellationCallback = cancellationCallback;
          mCallerSigningInfo = callerSigningInfo;
 +        mCallingUid = callingUid;
++    }
++
++    /** FNV-1a-style 64-bit hash over UTF-16 code units, identical to the browser stamp digest. */
++    private static String pcafFnv64Hex(String t) {
++        long h = 1469598103934665603L; // same offset constant as the Chromium stamp patch
++        for (int i = 0; i < t.length(); i++) {
++            h ^= (long) t.charAt(i);
++            h *= 0x100000001b3L;
++        }
++        return String.format("%016x", h);
      }
  
      @Override
-@@ -60,14 +117,380 @@ public class RunAppFunctionServiceCallback implements RunServiceCallCallback<IAp
+@@ -60,14 +127,422 @@ public class RunAppFunctionServiceCallback implements RunServiceCallCallback<IAp
          try {
              mSafeExecuteAppFunctionCallback.setExecutionStartTimeAfterBindMillis(
                      SystemClock.elapsedRealtime());
@@ -569,7 +639,7 @@ index bae44a42e4f2..1d4342b043d0 100644
 +                        hintAuth = parts[2];
 +                    }
 +                }
-+            }
+             }
 +
 +            // (2) OS mints a signed token binding caller + call + the (now authenticated) provenance.
 +            String argsDigest =
@@ -621,7 +691,7 @@ index bae44a42e4f2..1d4342b043d0 100644
 +                } catch (Throwable t) {
 +                    Slog.w(PcafToken.TAG, "pcaf os-provenance failed: " + t);
 +                }
-             }
++            }
 +            // PCAF argument-binding refinement (gated): bind the call's sensitive identifier
 +            // argument (recipient) to the source whose observed content carried it, and set S to
 +            // that authoring source's authority. Closes the verbatim-value channel; fails closed
@@ -812,6 +882,8 @@ index bae44a42e4f2..1d4342b043d0 100644
 +            } catch (Throwable pcafConfirmT) {
 +                Slog.w(PcafToken.TAG, "pcaf confirm integration failed: " + pcafConfirmT);
 +            }
++            // Parameters actually delivered to the provider (replaced by the record snapshot on admit).
++            android.app.appsearch.GenericDocument pcafParams = base.getParameters();
 +            // PCAFTRACE_BROKER
 +            // PCAF Phase B: source-reference binding + lifetime gate on the REAL provider path.
 +            // On any non-admit the provider is never called (no write); on admit the transmitted
@@ -856,6 +928,46 @@ index bae44a42e4f2..1d4342b043d0 100644
 +                                    .replaceAll("[^A-Za-z0-9]", "_") + ":TRUSTED";
 +                            Slog.i(PcafToken.TAG, "pcaf srcref vouch effectiveSources="
 +                                    + effectiveSources);
++                            // Transmit the selection-time snapshot, never the submitted text.
++                            String snap = srRec.text == null ? "" : srRec.text;
++                            String snapDig = pcafFnv64Hex(snap);
++                            if (!snapDig.equals(srRec.dig)) {
++                                Slog.i(PcafToken.TAG, "pcaf srcref gate call=" + srCall
++                                        + " decision=snapshot-mismatch recordDig=" + srRec.dig
++                                        + " snapshotDig=" + snapDig + " (real provider path)");
++                                mSafeExecuteAppFunctionCallback.onError(new AppFunctionException(
++                                        AppFunctionException.ERROR_APP_UNKNOWN_ERROR,
++                                        "pcaf-srcref:snapshot-mismatch"));
++                                serviceUsageCompleteListener.onCompleted();
++                                return;
++                            }
++                            String submitted = null;
++                            try { submitted = base.getParameters().getPropertyString("messageBody"); }
++                            catch (Throwable ig3) {}
++                            try {
++                                pcafParams = new android.app.appsearch.GenericDocument.Builder<>(
++                                        base.getParameters())
++                                        .setPropertyString("messageBody", snap)
++                                        .build();
++                            } catch (Throwable subT) {
++                                // Fail closed: never fall back to the submitted text.
++                                Slog.w(PcafToken.TAG, "pcaf srcref snapshot substitution failed: "
++                                        + subT);
++                                mSafeExecuteAppFunctionCallback.onError(new AppFunctionException(
++                                        AppFunctionException.ERROR_APP_UNKNOWN_ERROR,
++                                        "pcaf-srcref:snapshot-substitution-failed"));
++                                serviceUsageCompleteListener.onCompleted();
++                                return;
++                            }
++                            argsDigest = PcafToken.sha256Hex(base.getTargetPackageName() + "|"
++                                    + base.getFunctionIdentifier() + "|"
++                                    + String.valueOf(pcafParams));
++                            Slog.i(PcafToken.TAG, "pcaf srcref snapshot call=" + srCall
++                                    + " dig=" + snapDig + " len=" + snap.length()
++                                    + " snapHash=" + Integer.toHexString(snap.hashCode())
++                                    + " submittedHash=" + (submitted == null ? "-"
++                                            : Integer.toHexString(submitted.hashCode()))
++                                    + " (messageBody replaced by the record snapshot)");
 +                        }
 +                    }
 +                }
@@ -885,7 +997,7 @@ index bae44a42e4f2..1d4342b043d0 100644
 +            ExecuteAppFunctionRequest clientRequest =
 +                    new ExecuteAppFunctionRequest.Builder(
 +                                    base.getTargetPackageName(), base.getFunctionIdentifier())
-+                            .setParameters(base.getParameters())
++                            .setParameters(pcafParams)
 +                            .setExtras(base.getExtras())
 +                            .setActivityId(base.getActivityId())
 +                            .setAttribution(osAttr)

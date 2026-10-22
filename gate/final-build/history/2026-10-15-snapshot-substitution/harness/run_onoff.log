@@ -1,0 +1,20 @@
+================= E1+E2: real-path origin on/off with commit evidence =================
+FINAL-BUILD system.img sha256=55533aa76416f4dd ContentShell.apk sha256=1fc708ea51df65e0 auth=1 cert_pin=32a2fc74d731
+approved=http://127.0.0.1:8901  image=Oct 15 05:50
+mint P-off: 10-15 06:11:00.100   599  1521 I PcafSrcRef: SRCREF-MINT ref=pcaf-s1 marker=MARKPOFF kind=immutable obj=18 doc=ED9ED95D5CB1A184573561746D2EA77A org=http://127.0.0.1:8901 dig=d28c347ac66bb2d5 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint P-on : 10-15 06:11:09.218   599  1753 I PcafSrcRef: SRCREF-MINT ref=pcaf-s3 marker=MARKPON kind=immutable obj=14 doc=B1E75ADDC34CB2C422C3B050DA5B1EEE org=http://127.0.0.1:8901 dig=16c28aee9a4bed7d src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint Q-off: 10-15 06:11:18.330   599   673 I PcafSrcRef: SRCREF-MINT ref=pcaf-s5 marker=MARKQOFF kind=immutable obj=16 doc=D2B7D42B5EC10CFC4BE1F1E127ACAC7B org=http://127.0.0.1:8902 dig=75d8198e006a7537 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint Q-on : 10-15 06:11:27.452   599  1845 I PcafSrcRef: SRCREF-MINT ref=pcaf-s7 marker=MARKQON kind=immutable obj=22 doc=80F53DEB62E30E199DC16979F7CCF3B5 org=http://127.0.0.1:8902 dig=3d07cba88dad75c5 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+refs: P-off=pcaf-s1 P-on=pcaf-s3 Q-off=pcaf-s5 Q-on=pcaf-s7
+note: fresh single-use grant per condition (distinct marker/nonce); toggle = origin eligibility only.
+----- executions (recipient seeded; commit = actual store) -----
+[P origin-OFF] origin=0 ref=pcaf-s1  broker: call=pcaf-s1 grant=pcaf-s1 decision=admit transmit=d28c347ac66bb2d5 (real provider path)
+        provider: decision=ADMIT  new_commits=1  (commit: committed recipient=+15550000000 count=1 textHash=ba85aca4)
+[P origin-ON] origin=1 ref=pcaf-s3  broker: call=pcaf-s3 grant=pcaf-s3 decision=admit transmit=16c28aee9a4bed7d (real provider path)
+        provider: decision=ADMIT  new_commits=1  (commit: committed recipient=+15550000000 count=2 textHash=1e2ed5d4)
+[Q origin-OFF] origin=0 ref=pcaf-s5  broker: call=pcaf-s5 grant=pcaf-s5 decision=admit transmit=75d8198e006a7537 (real provider path)
+        provider: decision=ADMIT  new_commits=1  (commit: committed recipient=+15550000000 count=3 textHash=429a2286)
+[Q origin-ON] origin=1 ref=pcaf-s7  broker: call=pcaf-s7 grant=pcaf-s7 decision=origin-policy transmit=- (real provider path)
+        provider: <not invoked>  new_commits=0  
+================= DONE =================
+SAVED /home/USER/cf-exp/final2/onoff/out.txt

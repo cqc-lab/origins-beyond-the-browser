@@ -19,7 +19,7 @@ CSAPK=~/chromium/src/out/webview/apks/ContentShell.apk
 P_ORG="http://127.0.0.1:8901"; Q_ORG="http://127.0.0.1:8902"
 APPROVED="$P_ORG"
 NOSEL="ZZZNOSEL"
-D=~/cf-exp/final/b1b2; mkdir -p $D/a $D/b $D/host
+D=~/cf-exp/final3/b1b2; mkdir -p $D/a $D/b $D/host
 OUT=$D/out.txt; : > $OUT
 log(){ echo "$@" | tee -a $OUT; }
 sp(){ $ADB shell setprop "$1" "$2" >/dev/null 2>&1; }
@@ -73,6 +73,7 @@ setsid python3 -m http.server 8902 --directory $D/b </dev/null >$D/b.log 2>&1 & 
 setsid python3 -m http.server 8900 --directory $D/host </dev/null >$D/host.log 2>&1 & disown
 sleep 2
 for PT in 8900 8901 8902; do $ADB reverse tcp:$PT tcp:$PT >/dev/null 2>&1; done
+( $ADB logcat -v threadtime | grep --line-buffered -E "pcaf srcref|PCAF_COMMIT|PCAF_PROVIDER|SRCREF-|LIVE-CHK|LIVE-PROBE" > $D/pcaf_stream.txt ) & STREAM=$!; trap "kill $STREAM 2>/dev/null" EXIT
 # baseline props: isolate the source-ref gate; initialise every prop to a NON-EMPTY sentinel
 sp debug.pcaf.srcref 1;        sp debug.pcaf.web_stamp 1;   sp debug.pcaf.os_provenance 1
 sp debug.pcaf.origin_policy off; sp debug.pcaf.bind 0;      sp debug.pcaf.confirm 0

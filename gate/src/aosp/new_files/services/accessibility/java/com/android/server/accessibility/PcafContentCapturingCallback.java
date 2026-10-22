@@ -132,7 +132,8 @@ final class PcafContentCapturingCallback extends IAccessibilityInteractionConnec
                         if (sref != null && sref.length() > 0) {
                             CharSequence stx = n.getText();
                             com.android.server.PcafSourceRefLedger.observe(mUid, sref.toString(),
-                                    stx == null ? "" : stx.toString(), mSrcUid, mSrcPkg);
+                                    stx == null ? "" : stx.toString(), mSrcUid, mSrcPkg,
+                                    n.getWindowId(), n.getSourceNodeId());
                             com.android.server.PcafSourceRefLedger.maybeDecideFromProps(mUid);
                         }
                     }

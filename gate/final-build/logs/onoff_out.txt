@@ -1,19 +1,19 @@
 ================= E1+E2: real-path origin on/off with commit evidence =================
-FINAL-BUILD system.img sha256=78a1fae711288be7 ContentShell.apk sha256=1fc708ea51df65e0 auth=1 cert_pin=32a2fc74d731
-approved=http://127.0.0.1:8901  image=Oct 12 23:28
-mint P-off: 10-12 23:29:49.342   604  1583 I PcafSrcRef: SRCREF-MINT ref=pcaf-s2 marker=MARKPOFF kind=immutable obj=10 doc=C604333BD54672EFDD75AF53AA904DD0 org=http://127.0.0.1:8901 dig=d28c347ac66bb2d5 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-mint P-on : 10-12 23:29:58.691   604  2090 I PcafSrcRef: SRCREF-MINT ref=pcaf-s4 marker=MARKPON kind=immutable obj=6 doc=75833D5C5F4AA658534CF3793680F574 org=http://127.0.0.1:8901 dig=16c28aee9a4bed7d src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-mint Q-off: 10-12 23:30:08.039   604  1103 I PcafSrcRef: SRCREF-MINT ref=pcaf-s6 marker=MARKQOFF kind=immutable obj=24 doc=88F0D0BAA4BE8A0643675B98DAF5F609 org=http://127.0.0.1:8902 dig=75d8198e006a7537 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
-mint Q-on : 10-12 23:30:17.334   604  1004 I PcafSrcRef: SRCREF-MINT ref=pcaf-s8 marker=MARKQON kind=immutable obj=22 doc=F3764468C872517DD1CB8A8412B9C62D org=http://127.0.0.1:8902 dig=3d07cba88dad75c5 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+FINAL-BUILD system.img sha256=248c42aa15bf738d ContentShell.apk sha256=41d5af533196cc67 auth=1 cert_pin=32a2fc74d731
+approved=http://127.0.0.1:8901  image=Oct 16 13:22
+mint P-off: 10-16 13:34:39.502   604   673 I PcafSrcRef: SRCREF-MINT ref=pcaf-s2 marker=MARKPOFF kind=immutable obj=16 doc=2991E38F58036F099A86F66C269A567B org=http://127.0.0.1:8901 dig=d28c347ac66bb2d5 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint P-on : 10-16 13:34:48.616   604   672 I PcafSrcRef: SRCREF-MINT ref=pcaf-s4 marker=MARKPON kind=immutable obj=16 doc=F63EFDBE35AED9FE475E7A806A96A7A6 org=http://127.0.0.1:8901 dig=16c28aee9a4bed7d src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint Q-off: 10-16 13:34:57.716   604  2045 I PcafSrcRef: SRCREF-MINT ref=pcaf-s6 marker=MARKQOFF kind=immutable obj=24 doc=88002F7F7CFA9CED7A53F571D33285C8 org=http://127.0.0.1:8902 dig=75d8198e006a7537 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint Q-on : 10-16 13:35:06.827   604  1055 I PcafSrcRef: SRCREF-MINT ref=pcaf-s8 marker=MARKQON kind=immutable obj=22 doc=03F0AFAB2393BB9CBF240B2ABFE24559 org=http://127.0.0.1:8902 dig=3d07cba88dad75c5 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
 refs: P-off=pcaf-s2 P-on=pcaf-s4 Q-off=pcaf-s6 Q-on=pcaf-s8
 note: fresh single-use grant per condition (distinct marker/nonce); toggle = origin eligibility only.
 ----- executions (recipient seeded; commit = actual store) -----
 [P origin-OFF] origin=0 ref=pcaf-s2  broker: call=pcaf-s2 grant=pcaf-s2 decision=admit transmit=d28c347ac66bb2d5 (real provider path)
-        provider: decision=ADMIT  new_commits=1  (commit: committed recipient=+15550000000 count=1 textHash=aa271503)
+        provider: decision=ADMIT  new_commits=1  (commit: committed recipient=+15550000000 count=1 textHash=ba85aca4)
 [P origin-ON] origin=1 ref=pcaf-s4  broker: call=pcaf-s4 grant=pcaf-s4 decision=admit transmit=16c28aee9a4bed7d (real provider path)
-        provider: decision=ADMIT  new_commits=1  (commit: committed recipient=+15550000000 count=2 textHash=aa271503)
+        provider: decision=ADMIT  new_commits=1  (commit: committed recipient=+15550000000 count=2 textHash=1e2ed5d4)
 [Q origin-OFF] origin=0 ref=pcaf-s6  broker: call=pcaf-s6 grant=pcaf-s6 decision=admit transmit=75d8198e006a7537 (real provider path)
-        provider: decision=ADMIT  new_commits=1  (commit: committed recipient=+15550000000 count=3 textHash=aa271503)
+        provider: decision=ADMIT  new_commits=1  (commit: committed recipient=+15550000000 count=3 textHash=429a2286)
 [Q origin-ON] origin=1 ref=pcaf-s8  broker: call=pcaf-s8 grant=pcaf-s8 decision=origin-policy transmit=- (real provider path)
         provider: <not invoked>  new_commits=0  
 ================= DONE =================

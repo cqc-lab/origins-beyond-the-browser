@@ -13,7 +13,7 @@ CS=org.chromium.content_shell_apk
 CSACT=$CS/org.chromium.content_shell_apk.ContentShellActivity
 CSAPK=~/chromium/src/out/webview/apks/ContentShell.apk
 H_ORG="http://127.0.0.1:8900"; P_ORG="http://127.0.0.1:8901"; Q_ORG="http://127.0.0.1:8902"; NOSEL="ZZZNOSEL"
-D=~/cf-exp/final/nontuple; mkdir -p $D; F=~/cf-exp/e1a
+D=~/cf-exp/final3/nontuple; mkdir -p $D; F=~/cf-exp/e1a
 OUT=$D/out.txt; : > $OUT
 log(){ echo "$@" | tee -a $OUT; }
 sp(){ $ADB shell setprop "$1" "$2" >/dev/null 2>&1; }
@@ -23,6 +23,7 @@ pkill -f "srv.py 890" 2>/dev/null; pkill -f "http.server 890" 2>/dev/null; sleep
 for p in 8900 8901 8902; do case $p in 8900) dir=host;; 8901) dir=a;; 8902) dir=b;; esac; setsid python3 $F/srv.py $p $F/$dir $D/origin_log.jsonl </dev/null >/dev/null 2>&1 & disown; done
 sleep 2
 for PT in 8900 8901 8902; do $ADB reverse tcp:$PT tcp:$PT >/dev/null 2>&1; done
+( $ADB logcat -v threadtime | grep --line-buffered -E "pcaf srcref|PCAF_COMMIT|PCAF_PROVIDER|SRCREF-|LIVE-CHK|LIVE-PROBE" > $D/pcaf_stream.txt ) & STREAM=$!; trap "kill $STREAM 2>/dev/null" EXIT
 sp debug.pcaf.srcref 1; sp debug.pcaf.web_stamp 1; sp debug.pcaf.os_provenance 1
 sp debug.pcaf.origin_policy off; sp debug.pcaf.bind 0; sp debug.pcaf.confirm 0
 sp debug.pcaf.capability 0; sp debug.pcaf.handles 0; sp debug.pcaf.srcref_decide 0

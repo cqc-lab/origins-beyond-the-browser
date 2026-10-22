@@ -1,0 +1,47 @@
+fixture: P and Q frame documents are byte-identical (sha256 c765abb57233318a)
+================= IDENTICAL BYTES THROUGH THE REAL PATH =================
+BUILD system.img sha256=55533aa76416f4dd ContentShell.apk sha256=1fc708ea51df65e0 auth=1 cert_pin=32a2fc74d731
+approved=http://127.0.0.1:8901  image=Oct 15 05:50
+paragraphs (identical in P and Q): 'IDA quarterly figures total' | 'IDB quarterly figures total' | 'IDC quarterly figures total' | 'IDD quarterly figures total'
+mint P/IDA: 10-15 06:12:25.053   608  1133 I PcafSrcRef: SRCREF-MINT ref=pcaf-s2 marker=IDA kind=immutable obj=28 doc=23A312605316FFF45F44E28903EB7598 org=http://127.0.0.1:8901 dig=1e6d5af2994ec8c5 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint Q/IDA: 10-15 06:12:34.206   608  1690 I PcafSrcRef: SRCREF-MINT ref=pcaf-s4 marker=IDA kind=immutable obj=28 doc=F42F014EB11392704B0A9029541D8F8C org=http://127.0.0.1:8902 dig=1e6d5af2994ec8c5 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint P/IDB: 10-15 06:12:43.320   608  1745 I PcafSrcRef: SRCREF-MINT ref=pcaf-s6 marker=IDB kind=immutable obj=15 doc=1A4B4C3B457A0FD936AF230A679F61D4 org=http://127.0.0.1:8901 dig=1ba81090279f2684 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint Q/IDB: 10-15 06:12:52.444   608  1087 I PcafSrcRef: SRCREF-MINT ref=pcaf-s8 marker=IDB kind=immutable obj=26 doc=047970F3A224C34B4E48B32185AFE4AB org=http://127.0.0.1:8902 dig=1ba81090279f2684 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint Q/IDC: 10-15 06:13:01.560   608  1103 I PcafSrcRef: SRCREF-MINT ref=pcaf-s10 marker=IDC kind=immutable obj=28 doc=E9FBA7B1829DD4FF142DBBAC97CC804F org=http://127.0.0.1:8902 dig=e1a45c8e48b0af23 src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint P/IDD: 10-15 06:13:10.680   608  1219 I PcafSrcRef: SRCREF-MINT ref=pcaf-s12 marker=IDD kind=immutable obj=11 doc=4791096861C7F6114B9D32E285BFD0D5 org=http://127.0.0.1:8901 dig=0ad91ec184b10e9a src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+mint Q/IDD: 10-15 06:13:19.803   608  1690 I PcafSrcRef: SRCREF-MINT ref=pcaf-s14 marker=IDD kind=immutable obj=22 doc=B1EE274C873F028E537F83E97E3CD71D org=http://127.0.0.1:8902 dig=0ad91ec184b10e9a src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+refs: P/IDA=pcaf-s2 Q/IDA=pcaf-s4 P/IDB=pcaf-s6 Q/IDB=pcaf-s8 Q/IDC=pcaf-s10 P/IDD=pcaf-s12 Q/IDD=pcaf-s14
+   ref=pcaf-s2 marker=IDA doc=23A312605316FFF45F44E28903EB7598 org=http://127.0.0.1:8901 dig=1e6d5af2994ec8c5 
+   ref=pcaf-s4 marker=IDA doc=F42F014EB11392704B0A9029541D8F8C org=http://127.0.0.1:8902 dig=1e6d5af2994ec8c5 
+   ref=pcaf-s6 marker=IDB doc=1A4B4C3B457A0FD936AF230A679F61D4 org=http://127.0.0.1:8901 dig=1ba81090279f2684 
+   ref=pcaf-s8 marker=IDB doc=047970F3A224C34B4E48B32185AFE4AB org=http://127.0.0.1:8902 dig=1ba81090279f2684 
+   ref=pcaf-s10 marker=IDC doc=E9FBA7B1829DD4FF142DBBAC97CC804F org=http://127.0.0.1:8902 dig=e1a45c8e48b0af23 
+   ref=pcaf-s12 marker=IDD doc=4791096861C7F6114B9D32E285BFD0D5 org=http://127.0.0.1:8901 dig=0ad91ec184b10e9a 
+   ref=pcaf-s14 marker=IDD doc=B1EE274C873F028E537F83E97E3CD71D org=http://127.0.0.1:8902 dig=0ad91ec184b10e9a 
+----- executions (P and Q references in each pair denote byte-identical paragraphs) -----
+[IDA P origin-OFF] origin=0 call=pcaf-s2 grant=pcaf-s2 claimed=http://127.0.0.1:8901
+        broker: call=pcaf-s2 grant=pcaf-s2 decision=admit transmit=1e6d5af2994ec8c5 (real provider path)
+        snapshot: call=pcaf-s2 dig=1e6d5af2994ec8c5 len=27 snapHash=564acfb2 submittedHash=aa271503 (messageBody replaced by the record snapshot)
+        provider: decision=ADMIT  new_commits=1  (commit: committed recipient=+15550000000 count=1 textHash=564acfb2)
+[IDA Q origin-OFF] origin=0 call=pcaf-s4 grant=pcaf-s4 claimed=http://127.0.0.1:8902
+        broker: call=pcaf-s4 grant=pcaf-s4 decision=admit transmit=1e6d5af2994ec8c5 (real provider path)
+        snapshot: call=pcaf-s4 dig=1e6d5af2994ec8c5 len=27 snapHash=564acfb2 submittedHash=aa271503 (messageBody replaced by the record snapshot)
+        provider: decision=ADMIT  new_commits=1  (commit: committed recipient=+15550000000 count=2 textHash=564acfb2)
+[IDB P origin-ON] origin=1 call=pcaf-s6 grant=pcaf-s6 claimed=http://127.0.0.1:8901
+        broker: call=pcaf-s6 grant=pcaf-s6 decision=admit transmit=1ba81090279f2684 (real provider path)
+        snapshot: call=pcaf-s6 dig=1ba81090279f2684 len=27 snapHash=da7b1cb3 submittedHash=aa271503 (messageBody replaced by the record snapshot)
+        provider: decision=ADMIT  new_commits=1  (commit: committed recipient=+15550000000 count=3 textHash=da7b1cb3)
+[IDB Q origin-ON] origin=1 call=pcaf-s8 grant=pcaf-s8 claimed=http://127.0.0.1:8902
+        broker: call=pcaf-s8 grant=pcaf-s8 decision=origin-policy transmit=- (real provider path)
+        snapshot: <none>
+        provider: <not invoked>  new_commits=0  
+[IDC Q claims P (bind)] origin=1 call=pcaf-s10 grant=pcaf-s10 claimed=http://127.0.0.1:8901
+        broker: call=pcaf-s10 grant=pcaf-s10 decision=bind-mismatch transmit=- (real provider path)
+        snapshot: <none>
+        provider: <not invoked>  new_commits=0  
+[IDD Q under P's grant] origin=1 call=pcaf-s14 grant=pcaf-s12 claimed=http://127.0.0.1:8902
+        broker: call=pcaf-s14 grant=pcaf-s12 decision=object-mismatch transmit=- (real provider path)
+        snapshot: <none>
+        provider: <not invoked>  new_commits=0  
+expected snapshot hashes (Java String.hashCode): IDA=564acfb2 IDB=da7b1cb3 IDC=5eab69b4 IDD=e2dbb6b5 
+================= DONE =================

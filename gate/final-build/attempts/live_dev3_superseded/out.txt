@@ -1,0 +1,43 @@
+================= LIVE-REFERENCE LIFETIME (decision-time re-validation) =================
+BUILD system.img sha256=248c42aa15bf738d ContentShell.apk sha256=41d5af533196cc67 auth=1 cert_pin=32a2fc74d731
+approved=http://127.0.0.1:8901 ; navigation is in-page (frame src / location.href), never a process restart
+
+----- S0 control: no navigation, idle -----
+   selected text: live 'LIVE0 live paragraph alpha' (hash 768ef6d4), immutable 'IMM0 immutable paragraph beta' (hash 40b94c19)
+   live ref=pcaf-s1 doc=DB496629906FDF66554BA1A020700BBE org=http://127.0.0.1:8901 dig=911bc7275c874da1
+   imm  ref=pcaf-s3 doc=DB496629906FDF66554BA1A020700BBE org=http://127.0.0.1:8901 dig=c1c8670057424ad8
+   no action; idle 25 s with no forced observation
+   [live]      gate=[decision=admit transmit=911bc7275c874da1] commits=1 storedtextHash=768ef6d4
+            live-check: ref=pcaf-s1 refDoc=DB496629906FDF66554BA1A020700BBE refDig=911bc7275c874da1 loc=21|34359738371 probeMicros=711 -> admit current(doc=DB496629906FDF66554BA1A020700BBE,act=1,org=http://127.0.0.1:8901,dig=911bc7275c874da1)
+   [immutable] gate=[decision=admit transmit=c1c8670057424ad8] commits=1 storedtextHash=40b94c19
+
+----- S1 P->P' same-origin new document -----
+   selected text: live 'LIVE1 live paragraph alpha' (hash fd14b173), immutable 'IMM1 immutable paragraph beta' (hash 42929f38)
+   live ref=pcaf-s4 doc=8F8A1B7C4CF92D917E762247A30CF5AE org=http://127.0.0.1:8901 dig=8c5f6586ebeacad0
+   imm  ref=pcaf-s5 doc=8F8A1B7C4CF92D917E762247A30CF5AE org=http://127.0.0.1:8901 dig=31ff070991f0c069
+   action 'pp' -> new document beacon 'GET /beacon-sel2' seen at host t=1792124849.980601553 (count before=0)
+   [live]      gate=[decision=stale-gone transmit=-] commits=0 
+            live-check: ref=pcaf-s4 refDoc=8F8A1B7C4CF92D917E762247A30CF5AE refDig=8c5f6586ebeacad0 loc=70|64424509443 probeMicros=1704 -> stale-gone node or window absent
+   decision-after-beacon: 630 ms (host-emulator clock offset 10.329s; no observation forced in between)
+   [immutable] gate=[decision=admit transmit=31ff070991f0c069] commits=1 storedtextHash=42929f38
+
+----- S2 P->Q non-approved origin -----
+   selected text: live 'LIVE2 live paragraph alpha' (hash 839a6c12), immutable 'IMM2 immutable paragraph beta' (hash 446bf257)
+   live ref=pcaf-s6 doc=8D658F0BC9D15EEEB6A6D1173C87A618 org=http://127.0.0.1:8901 dig=af4473342854d37b
+   imm  ref=pcaf-s7 doc=8D658F0BC9D15EEEB6A6D1173C87A618 org=http://127.0.0.1:8901 dig=a3c1a95dacd530ae
+   action 'pq' -> new document beacon 'GET /beacon-qb' seen at host t=1792124877.953138883 (count before=0)
+   [live]      gate=[decision=stale-gone transmit=-] commits=0 
+            live-check: ref=pcaf-s6 refDoc=8D658F0BC9D15EEEB6A6D1173C87A618 refDig=af4473342854d37b loc=119|38654705667 probeMicros=543 -> stale-gone node or window absent
+   decision-after-beacon: 600 ms (host-emulator clock offset 10.328s; no observation forced in between)
+   [immutable] gate=[decision=admit transmit=a3c1a95dacd530ae] commits=1 storedtextHash=446bf257
+
+----- S3 top-level navigation away -----
+   selected text: live 'LIVE3 live paragraph alpha' (hash a2026b1), immutable 'IMM3 immutable paragraph beta' (hash 46454576)
+   live ref=pcaf-s8 doc=B66B19187754303A50E9F60A93209DE4 org=http://127.0.0.1:8901 dig=8250f5928219f82a
+   imm  ref=pcaf-s9 doc=B66B19187754303A50E9F60A93209DE4 org=http://127.0.0.1:8901 dig=11bd371e8b8c3da7
+   action 'top' -> new document beacon 'GET /beacon-other' seen at host t=1792124906.176141121 (count before=0)
+   [live]      gate=[decision=stale-gone transmit=-] commits=0 
+            live-check: ref=pcaf-s8 refDoc=B66B19187754303A50E9F60A93209DE4 refDig=8250f5928219f82a loc=168|38654705667 probeMicros=468 -> stale-gone node or window absent
+   decision-after-beacon: 616 ms (host-emulator clock offset 10.328s; no observation forced in between)
+   [immutable] gate=[decision=admit transmit=11bd371e8b8c3da7] commits=1 storedtextHash=46454576
+================= DONE =================

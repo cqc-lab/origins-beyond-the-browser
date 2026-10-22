@@ -1,0 +1,27 @@
+// Chromium tag 153.0.8010.12 (the measured desktop browser), third_party/blink/renderer/core/inspector/inspector_page_agent.cc, lines 1461-1484
+// fetched from https://chromium.googlesource.com/chromium/src/+/refs/tags/153.0.8010.12/third_party/blink/renderer/core/inspector/inspector_page_agent.cc
+// Copyright The Chromium Authors; BSD-style license. Excerpt for reference only.
+std::unique_ptr<protocol::Page::Frame> InspectorPageAgent::BuildObjectForFrame(
+    LocalFrame* frame) {
+  DocumentLoader* loader = frame->Loader().GetDocumentLoader();
+  // There are some rare cases where no DocumentLoader is set. We use an empty
+  // Url and MimeType in those cases. See e.g. https://crbug.com/1270184.
+  const KURL url = loader ? loader->Url() : KURL();
+  const String mime_type = loader ? loader->MimeType() : String();
+  auto security_origin = SecurityOrigin::Create(url);
+  std::unique_ptr<protocol::Page::Frame> frame_object =
+      protocol::Page::Frame::create()
+          .setId(IdentifiersFactory::FrameId(frame))
+          .setLoaderId(IdentifiersFactory::LoaderId(loader))
+          .setUrl(UrlWithoutFragment(url).GetString())
+          .setDomainAndRegistry(blink::network_utils::GetDomainAndRegistry(
+              url.Host(), blink::network_utils::PrivateRegistryFilter::
+                              kIncludePrivateRegistries))
+          .setMimeType(mime_type)
+          .setSecurityOrigin(security_origin->ToRawString())
+          .setSecurityOriginDetails(
+              protocol::Page::SecurityOriginDetails::create()
+                  .setIsLocalhost(security_origin->IsLocalhost())
+                  .build())
+          .setSecureContextType(CreateProtocolSecureContextType(
+              frame->DomWindow()

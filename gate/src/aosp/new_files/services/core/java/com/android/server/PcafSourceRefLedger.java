@@ -51,11 +51,27 @@ public final class PcafSourceRefLedger {
     private static final ConcurrentHashMap<String, Rec> BY_REF = new ConcurrentHashMap<>();
     // one ref per (uid|marker) within the TTL, so a repeated fetch does not mint duplicates.
     private static final ConcurrentHashMap<String, String> BY_MARKER = new ConcurrentHashMap<>();
-    // document-instance presence: tree_id -> last observed time; a live ref stays valid only
-    // while its bound document-instance is still seen in the current accessibility tree.
-    private static final ConcurrentHashMap<String, Long> CURRENT_DOCS = new ConcurrentHashMap<>();
-    private static volatile long LAST_OBSERVE = 0L;
-    private static final long LIVE_GRACE_MS = 2000L;
+    // ---------------- live-reference re-validation at decision time ----------------
+    /** The referenced node as fetched again from the window that delivered it. */
+    public static final class Probed {
+        public final boolean found; public final int srcUid; public final String srcPkg, srcref;
+        public final long micros;
+        public Probed(boolean found, int srcUid, String srcPkg, String srcref, long micros) {
+            this.found = found; this.srcUid = srcUid; this.srcPkg = srcPkg; this.srcref = srcref;
+            this.micros = micros;
+        }
+    }
+    /** Implemented by the accessibility manager: fetch one node through a window's connection. */
+    public interface LiveProbe {
+        /** null = cannot verify (no connection of that uid, or no reply in time);
+         *  found=false = the delivering app no longer has the node. */
+        Probed fetch(int windowId, long sourceNodeId, int srcUid);
+    }
+    private static volatile LiveProbe LIVE_PROBE;
+    public static void setLiveProbe(LiveProbe p) { LIVE_PROBE = p; }
+    /** uid|obj -> "windowId|sourceNodeId" of the latest observation; refId -> the same at mint. */
+    private static final ConcurrentHashMap<String, String> OBJ_LOC = new ConcurrentHashMap<>();
+    private static final ConcurrentHashMap<String, String> REF_LOC = new ConcurrentHashMap<>();
     private static final class Pend {
         final String obj, doc, org, dig, text; final long ts;
         Pend(String o, String d, String g, String di, String t, long ts) {
@@ -136,6 +152,34 @@ public final class PcafSourceRefLedger {
         return isTrustedBrowser(uid, pkg, cert);
     }
 
+    /** As below, also recording where the node lives (window, accessibility node id) so a live
+     *  reference can be re-validated against the browser at decision time. */
+    public static void observe(int uid, String srcref, String text, int srcUid, String srcPkg,
+                               int windowId, long sourceNodeId) {
+        if (!SystemProperties.getBoolean("debug.pcaf.srcref", false)) return;
+        if (srcref == null || srcref.isEmpty()) return;
+        String o = parse(srcref)[0];
+        if (!o.isEmpty() && windowId >= 0) OBJ_LOC.put(uid + "|" + o, windowId + "|" + sourceNodeId);
+        observe(uid, srcref, text, srcUid, srcPkg);
+    }
+
+    /** One field of a stamp ("" if absent). */
+    public static String field(String ref, String key) {
+        if (ref == null) return "";
+        for (String kv : ref.split(";")) {
+            int e = kv.indexOf('=');
+            if (e > 0 && kv.substring(0, e).equals(key)) return kv.substring(e + 1);
+        }
+        return "";
+    }
+
+    private static int recordedSrcUid(String refId) {
+        String s = REF_SRC.get(refId);
+        if (s == null) return -1;
+        String[] p = s.split("\\|", -1);
+        try { return p.length > 1 ? Integer.parseInt(p[1]) : -1; } catch (NumberFormatException e) { return -1; }
+    }
+
     /** OS a11y delivery records the stamp together with the delivering app authenticated identity. */
     public static void observe(int uid, String srcref, String text, int srcUid, String srcPkg) {
         if (!SystemProperties.getBoolean("debug.pcaf.srcref", false)) return;
@@ -191,7 +235,6 @@ public final class PcafSourceRefLedger {
         if (obj.isEmpty()) return;
         long now = SystemClock.uptimeMillis();
         OBSERVED.put(uid + "|" + obj, new Obs(doc, org, dig, text, now));
-        if (!doc.isEmpty()) { CURRENT_DOCS.put(doc, now); LAST_OBSERVE = now; }
         String ph = SystemProperties.get("debug.pcaf.srcref_phase", "off");
         if (!"off".equals(ph)) { maybeArmOrCommit(uid, obj, doc, org, dig, text, ph); return; }
         maybeSelect(uid, obj, doc, org, dig, text, now);
@@ -230,6 +273,7 @@ public final class PcafSourceRefLedger {
                 BY_REF.put(refId, new Rec(refId, uid, p.obj, p.doc, p.org, p.dig, p.text, live,
                         SystemClock.uptimeMillis()));
                 REF_SRC.put(refId, OBJ_SRC.getOrDefault(uid + "|" + p.obj, "-|-1|-|0"));
+                REF_LOC.put(refId, OBJ_LOC.getOrDefault(uid + "|" + p.obj, ""));
                 Slog.i(TAG, "SRCREF-MINT ref=" + refId + " marker=" + marker + " kind="
                         + (live ? "live" : "immutable") + " obj=" + p.obj + " doc=" + p.doc
                         + " org=" + canonOrigin(p.org) + " dig=" + p.dig + " (two-phase commit)"
@@ -265,6 +309,7 @@ public final class PcafSourceRefLedger {
         BY_REF.put(refId, new Rec(refId, uid, obj, doc, org, dig, text, live, now));
         BY_MARKER.put(mkey, refId);
         REF_SRC.put(refId, OBJ_SRC.getOrDefault(uid + "|" + obj, "-|-1|-|0"));
+        REF_LOC.put(refId, OBJ_LOC.getOrDefault(uid + "|" + obj, ""));
         Slog.i(TAG, "SRCREF-MINT ref=" + refId + " marker=" + marker + " kind="
                 + (live ? "live" : "immutable") + " obj=" + obj + " doc=" + doc
                 + " org=" + canonOrigin(org) + " dig=" + dig + " src=" + REF_SRC.get(refId));
@@ -308,15 +353,44 @@ public final class PcafSourceRefLedger {
                 && !approvedContains(approvedCsv, canonOrigin(r.org))) {
             code = "origin-policy";
         } else {
-            // lifetime: a live reference must still denote the same document-instance and origin.
+            // lifetime: a live reference is re-validated now, against the browser's current
+            // stamp for the same node, fetched by the OS through the delivering window.
             if (r.live) {
-                Long seen = CURRENT_DOCS.get(r.doc);
-                Slog.i(TAG, "LIVE-CHK refDoc=" + r.doc + " seen=" + seen + " lastObserve="
-                        + LAST_OBSERVE + " diff=" + (seen == null ? -1 : (LAST_OBSERVE - seen))
-                        + " ndocs=" + CURRENT_DOCS.size());
-                if (seen == null) code = "stale-gone";
-                else if (LAST_OBSERVE - seen > LIVE_GRACE_MS) code = "stale-navigated";
-                else { code = "admit"; transmit = r.dig; }
+                String loc = REF_LOC.getOrDefault(r.refId, "");
+                int winId = -1; long nodeId = -1;
+                try {
+                    String[] lp = loc.split("\\|");
+                    winId = Integer.parseInt(lp[0]); nodeId = Long.parseLong(lp[1]);
+                } catch (Throwable ignore) { }
+                LiveProbe probe = LIVE_PROBE;
+                Probed pr = (probe == null || winId < 0) ? null
+                        : probe.fetch(winId, nodeId, recordedSrcUid(r.refId));
+                String why;
+                if (pr == null) {
+                    code = "stale-unverified";
+                    why = probe == null ? "no probe"
+                            : (winId < 0 ? "no location" : "no connection or no reply");
+                } else if (!pr.found) {
+                    code = "stale-gone"; why = "node or window absent";
+                } else if (pr.srcUid != recordedSrcUid(r.refId)) {
+                    code = "stale-gone"; why = "window now delivered by uid " + pr.srcUid;
+                } else {
+                    String cDoc = field(pr.srcref, "doc"), cOrg = field(pr.srcref, "org");
+                    String cDig = field(pr.srcref, "dig"), cAct = field(pr.srcref, "act");
+                    if (!r.doc.equals(cDoc) || !"1".equals(cAct)
+                            || !canonOrigin(r.org).equals(canonOrigin(cOrg))) {
+                        code = "stale-navigated";
+                    } else if (!r.dig.equals(cDig)) {
+                        code = "stale-changed";
+                    } else {
+                        code = "admit"; transmit = r.dig;
+                    }
+                    why = "current(doc=" + cDoc + ",act=" + cAct + ",org=" + canonOrigin(cOrg)
+                            + ",dig=" + cDig + ")";
+                }
+                Slog.i(TAG, "LIVE-CHK ref=" + r.refId + " refDoc=" + r.doc + " refDig=" + r.dig
+                        + " loc=" + loc + " probeMicros=" + (pr == null ? -1 : pr.micros)
+                        + " -> " + code + " " + why);
             } else {
                 code = "admit"; transmit = r.dig; // immutable snapshot survives navigation
             }

@@ -1,0 +1,9 @@
+// E2 impersonator (zero-permission native app writing browser-style stamps), built in-tree.
+// Default test key, i.e. NOT the browser certificate and NOT the platform certificate.
+// Not listed in PRODUCT_PACKAGES, so it is not part of the system image; installed via adb.
+android_app {
+    name: "PcafImpersonator",
+    srcs: ["src/**/*.java"],
+    sdk_version: "current",
+    dex_preopt: { enabled: false },
+}

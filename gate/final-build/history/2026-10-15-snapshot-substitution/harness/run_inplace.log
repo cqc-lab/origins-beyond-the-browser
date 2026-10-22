@@ -1,0 +1,23 @@
+================= F1: in-place same-document text change vs selection snapshot =================
+FINAL-BUILD system.img sha256=55533aa76416f4dd ContentShell.apk sha256=1fc708ea51df65e0 auth=1 cert_pin=32a2fc74d731
+semantics: the approved snapshot is the ARM-time bytes; the provider transmits that snapshot; a
+           live reference additionally requires the object unchanged (document-instance AND bytes).
+
+-- mutation case: mint immutable+live on ORIGINAL bytes (single load, no reload), then in-place change --
+   immutable ref=pcaf-s1 approved-dig=a222032a913bc46d
+   live      ref=pcaf-s2 approved-dig=c2ddd0ff41ce44ae
+   minted on original bytes: immutable yes  live yes  (minted 10s after load; mutation at 40s)
+   waiting for the page's in-place mutation (no navigation)...
+   mutation visible in accessibility dump: 1 file(s) matched
+   expected stored-text hashes (Java String.hashCode): imm original=9b7debfe changed=67bc3406; live original=23e5a3d3 changed=aa122e84
+   [immutable execute] (expect admit; transmit = approved snapshot dig a222032a913bc46d, NOT mutated bytes):
+      gate=[decision=admit transmit=a222032a913bc46d] commits=1 storedtextHash=9b7debfe
+   [live execute]      (expect stale-mutated; current bytes != approved):
+      gate=[decision=admit transmit=c2ddd0ff41ce44ae] commits=1 storedtextHash=23e5a3d3
+
+-- control: no mutation --
+   immutable ref=pcaf-s3 ; live ref=pcaf-s4
+   [immutable execute] (expect admit): gate=[decision=admit transmit=53ca0674e35591f4] commits=1 storedtextHash=ad6f9d0b
+   [live execute]      (expect admit, no change): gate=[decision=admit transmit=230dde52af552add] commits=1 storedtextHash=b622bea6
+================= DONE F1 =================
+SAVED /home/USER/cf-exp/final2/inplace/out.txt

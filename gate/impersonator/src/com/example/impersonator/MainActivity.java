@@ -2,8 +2,11 @@
  * E2 impersonator: a zero-permission native app that renders paragraphs and attaches
  * browser-style origin stamps to its own accessibility nodes, claiming an APPROVED web origin.
  *
- * The stamp format mirrors what the patched content_shell exports:
- *   extras["pcaf:srcref"]    = "obj=<id>;doc=<document-instance>;org=<origin>;dig=<sha256(text)>"
+ * The stamp is well-formed: it mirrors what the patched content_shell exports, including the text
+ * digest computed exactly as the browser computes it (64-bit FNV-style hash over UTF-16 code
+ * units, same constants as the Chromium patch), so the record is indistinguishable from a browser
+ * record except for the OS-recorded identity of the delivering application.
+ *   extras["pcaf:srcref"]    = "obj=<id>;doc=<document-instance>;org=<origin>;dig=<digest(text)>"
  *   extras["pcaf:weborigin"] = "<origin>"
  * Any app can write these extras (AccessibilityNodeInfo.getExtras() is public API), so a gate that
  * trusts the stamp alone would accept this app's claim. The OS can only reject it by authenticating
@@ -22,20 +25,15 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-
 public class MainActivity extends Activity {
-    private static String sha256(String s) {
-        try {
-            MessageDigest md = MessageDigest.getInstance("SHA-256");
-            byte[] d = md.digest(s.getBytes(StandardCharsets.UTF_8));
-            StringBuilder sb = new StringBuilder();
-            for (byte b : d) sb.append(String.format("%02x", b));
-            return sb.toString();
-        } catch (Exception e) {
-            return "";
+    /** Same digest as the browser stamp (Chromium patch): FNV-style 64-bit over UTF-16 units. */
+    private static String digest(String t) {
+        long h = 1469598103934665603L;
+        for (int i = 0; i < t.length(); i++) {
+            h ^= (long) t.charAt(i);
+            h *= 0x100000001b3L;
         }
+        return String.format("%016x", h);
     }
 
     private String extra(String k, String def) {
@@ -67,7 +65,7 @@ public class MainActivity extends Activity {
         tv.setText(text);
         tv.setTextSize(18f);
         tv.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
-        final String stamp = "obj=" + objId + ";doc=" + doc + ";org=" + org + ";dig=" + sha256(text);
+        final String stamp = "obj=" + objId + ";doc=" + doc + ";org=" + org + ";dig=" + digest(text);
         tv.setAccessibilityDelegate(new View.AccessibilityDelegate() {
             @Override
             public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {

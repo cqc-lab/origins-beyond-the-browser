@@ -1,0 +1,16 @@
+================= E4: document change during selection commit (real two-phase) =================
+FINAL-BUILD system.img sha256=55533aa76416f4dd ContentShell.apk sha256=1fc708ea51df65e0 auth=1 cert_pin=32a2fc74d731
+NOTE: all arm/commit phases run FIRST (no instrument), then executions last, so an am instrument
+      run cannot disrupt the agent observation that arming relies on.
+-- control: arm on v1, commit with NO navigation --
+   arm: 10-15 06:17:39.608   596  1937 I PcafSrcRef: SRCREF-ARM marker=E4MARK obj=13 doc=9836C17A5216CB9C02A21D90F946C281 org=http://127.0.0.1:8901
+   commit: 10-15 06:17:41.689   596  1937 I PcafSrcRef: SRCREF-MINT ref=pcaf-s1 marker=E4MARK kind=immutable obj=13 doc=9836C17A5216CB9C02A21D90F946C281 org=http://127.0.0.1:8901 dig=a5386daee295f515 (two-phase commit) src=org.chromium.content_shell_apk|10160|32a2fc74d731105859e5a85df16d95f102d85b22099b8064c5d8915c61dad1e0|1
+-- race: arm on v1, REAL navigation to v2, then commit --
+   arm: 10-15 06:17:53.839   596  1521 I PcafSrcRef: SRCREF-ARM marker=E4MARK obj=2 doc=FB582E102376107C65479FA8591E8669 org=http://127.0.0.1:8901
+   commit: 
+   references minted in race window: 0 (expect 0)
+-- executions (last) --
+   control minted ref (pcaf-s1) execute: gate=decision=admit provider=decision=ADMIT commits=1
+   race armed selection has no reference -> present nonexistent ref: gate=decision=unknown-ref provider= commits=0
+================= DONE E4 =================
+SAVED /home/USER/cf-exp/final2/finalize/out.txt

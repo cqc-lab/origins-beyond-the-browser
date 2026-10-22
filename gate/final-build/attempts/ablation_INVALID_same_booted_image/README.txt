@@ -1,0 +1,1 @@
+INVALID: only system.img was swapped, but the emulator boots system-qemu.img (see emulator log: Using direct system image: .../system-qemu.img), so this run used the live-revalidation build, as its LIVE-CHK lines (probeMicros) show. Not cited.

@@ -1,5 +1,5 @@
 diff --git a/content/browser/accessibility/web_contents_accessibility_android.cc b/content/browser/accessibility/web_contents_accessibility_android.cc
-index a2038e545b..2b7985a489 100644
+index a2038e545b..b43cf578e1 100644
 --- a/content/browser/accessibility/web_contents_accessibility_android.cc
 +++ b/content/browser/accessibility/web_contents_accessibility_android.cc
 @@ -34,6 +34,8 @@
@@ -11,7 +11,7 @@ index a2038e545b..2b7985a489 100644
  #include "content/public/browser/scoped_accessibility_mode.h"
  #include "content/public/common/content_features.h"
  #include "net/base/data_url.h"
-@@ -64,6 +66,31 @@ using base::android::ScopedJavaLocalRef;
+@@ -64,6 +66,38 @@ using base::android::ScopedJavaLocalRef;
  using base::android::ToJavaIntArray;
  
  namespace content {
@@ -39,11 +39,18 @@ index a2038e545b..2b7985a489 100644
 +  }
 +  return out;
 +}
++
++// PCAF: lifecycle of the document that owns an accessibility tree ("1" = active document of its
++// frame; "0" = back/forward-cached, pending deletion, or unknown).
++std::string PcafActiveForTree(const ui::AXTreeID& tree_id) {
++  RenderFrameHostImpl* rfh = RenderFrameHostImpl::FromAXTreeID(tree_id);
++  return (rfh && rfh->IsActive()) ? "1" : "0";
++}
 +}  // namespace
  
  namespace {
  
-@@ -1678,6 +1705,50 @@ void WebContentsAccessibilityAndroid::
+@@ -1678,6 +1712,55 @@ void WebContentsAccessibilityAndroid::
        GetCanonicalJNIString(env, node->GetBrailleRoleDescription()),
        node->ExpandedState(), node->GetChecked(),
        base::android::ToJavaIntArray(env, node->GetLabelledByAndroidIds()));
@@ -84,9 +91,14 @@ index a2038e545b..2b7985a489 100644
 +    for (int pcaf_sr_i = 60; pcaf_sr_i >= 0; pcaf_sr_i -= 4) {
 +      pcaf_sr_dig += pcaf_sr_hex[(pcaf_sr_h >> pcaf_sr_i) & 0xF];
 +    }
++    std::string pcaf_sr_act = "0";
++    if (node->manager()) {
++      pcaf_sr_act = PcafActiveForTree(node->manager()->GetTreeData().tree_id);
++    }
 +    std::string pcaf_sr_ref = "obj=" + std::to_string(node->GetUniqueId()) +
 +                              ";doc=" + pcaf_sr_doc + ";org=" + pcaf_sr_origin +
-+                              ";dig=" + pcaf_sr_dig + ";url=" + pcaf_sr_url;
++                              ";dig=" + pcaf_sr_dig + ";act=" + pcaf_sr_act +
++                              ";url=" + pcaf_sr_url;
 +    Java_AccessibilityNodeInfoBuilder_setPcafSrcRef(
 +        env, obj, info,
 +        base::android::ConvertUTF8ToJavaString(env, pcaf_sr_ref));

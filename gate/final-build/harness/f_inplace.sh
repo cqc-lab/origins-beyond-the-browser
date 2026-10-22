@@ -18,7 +18,7 @@ CS=org.chromium.content_shell_apk
 CSACT=$CS/org.chromium.content_shell_apk.ContentShellActivity
 CSAPK=~/chromium/src/out/webview/apks/ContentShell.apk
 P_ORG="http://127.0.0.1:8901"; NOSEL="ZZZNOSEL"
-D=~/cf-exp/final/inplace; mkdir -p $D/a $D/host
+D=~/cf-exp/final3/inplace; mkdir -p $D/a $D/host
 OUT=$D/out.txt; : > $OUT
 log(){ echo "$@" | tee -a $OUT; }
 sp(){ $ADB shell setprop "$1" "$2" >/dev/null 2>&1; }
@@ -30,7 +30,7 @@ cat > $D/a/mut.html <<'H'
 <script>setTimeout(function(){
   document.getElementById('a').textContent='F1IMM CHANGED immutable bytes gamma';
   document.getElementById('b').textContent='F1LIVE CHANGED live bytes delta';
-},15000);</script>
+},40000);</script>
 </body></html>
 H
 cat > $D/a/ctl.html <<'H'
@@ -59,6 +59,7 @@ setsid python3 -m http.server 8901 --directory $D/a </dev/null >$D/a.log 2>&1 & 
 setsid python3 -m http.server 8900 --directory $D/host </dev/null >$D/host.log 2>&1 & disown
 sleep 2
 for PT in 8900 8901; do $ADB reverse tcp:$PT tcp:$PT >/dev/null 2>&1; done
+( $ADB logcat -v threadtime | grep --line-buffered -E "pcaf srcref|PCAF_COMMIT|PCAF_PROVIDER|SRCREF-|LIVE-CHK|LIVE-PROBE" > $D/pcaf_stream.txt ) & STREAM=$!; trap "kill $STREAM 2>/dev/null" EXIT
 sp debug.pcaf.srcref 1; sp debug.pcaf.web_stamp 1; sp debug.pcaf.os_provenance 1
 sp debug.pcaf.origin_policy off; sp debug.pcaf.bind 0; sp debug.pcaf.confirm 0; sp debug.pcaf.capability 0; sp debug.pcaf.handles 0; sp debug.pcaf.srcref_decide 0; sp debug.pcaf.srcref_phase off
 sp debug.pcaf.approved_origins "$P_ORG"; sp debug.pcaf.srcref_origin 1
@@ -74,7 +75,7 @@ refof(){ echo "$1" | grep -oE "ref=pcaf-s[0-9]+" | cut -d= -f2; }
 digof(){ echo "$1" | grep -oE "dig=[0-9a-f]+" | head -1 | cut -d= -f2; }
 # mint WITHOUT reloading (page already loaded): just select + observe
 mint_noload(){ sp debug.pcaf.srcref_kind "$3"; sp debug.pcaf.srcref_select_org "$2"; $ADB logcat -c; sp debug.pcaf.srcref_select "$1"; obsforce; sleep 1; obsforce; sp debug.pcaf.srcref_select "$NOSEL"; $ADB logcat -d 2>/dev/null | grep SRCREF-MINT | grep marker=$1 | tail -1; }
-run_sel(){ sp debug.pcaf.srcref_origin 1; sp debug.pcaf.call_ref "$1"; sp debug.pcaf.grant_ref "$1"; sp debug.pcaf.call_org "$P_ORG"; $ADB logcat -c; $ADB shell am instrument -w -r -e class "$CLS#$METHOD" "$RUNNER" >/dev/null 2>&1; sleep 2; echo "gate=[$($ADB logcat -d 2>/dev/null | grep -i 'pcaf srcref gate' | tail -1 | grep -oE 'decision=[a-z-]+ transmit=[^ ]+')] commits=$($ADB logcat -d 2>/dev/null | grep -c PCAF_COMMIT)"; }
+run_sel(){ sp debug.pcaf.srcref_origin 1; sp debug.pcaf.call_ref "$1"; sp debug.pcaf.grant_ref "$1"; sp debug.pcaf.call_org "$P_ORG"; $ADB logcat -c; $ADB shell am instrument -w -r -e class "$CLS#$METHOD" "$RUNNER" >/dev/null 2>&1; sleep 2; echo "gate=[$($ADB logcat -d 2>/dev/null | grep -i 'pcaf srcref gate' | tail -1 | grep -oE 'decision=[a-z-]+ transmit=[^ ]+')] commits=$($ADB logcat -d 2>/dev/null | grep -c PCAF_COMMIT) stored$($ADB logcat -d 2>/dev/null | grep PCAF_COMMIT | tail -1 | grep -oE 'textHash=[0-9a-f]+')"; }
 
 log "================= F1: in-place same-document text change vs selection snapshot ================="
 log "FINAL-BUILD system.img sha256=$(sha256sum ~/aosp/out/target/product/emu64x/system.img | cut -c1-16) ContentShell.apk sha256=$(sha256sum ~/chromium/src/out/webview/apks/ContentShell.apk | cut -c1-16) auth=1 cert_pin=32a2fc74d731"
@@ -82,13 +83,20 @@ log "semantics: the approved snapshot is the ARM-time bytes; the provider transm
 log "           live reference additionally requires the object unchanged (document-instance AND bytes)."
 log ""
 log "-- mutation case: mint immutable+live on ORIGINAL bytes (single load, no reload), then in-place change --"
-loadtop "http://127.0.0.1:8900/mut.html"
+loadtop "http://127.0.0.1:8900/mut.html"; T0=$(date +%s)
 MI=$(mint_noload F1IMM "$P_ORG" immutable); MI_r=$(refof "$MI"); MI_d=$(digof "$MI")
 ML=$(mint_noload F1LIVE "$P_ORG" live);     ML_r=$(refof "$ML"); ML_d=$(digof "$ML")
 log "   immutable ref=$MI_r approved-dig=$MI_d"
 log "   live      ref=$ML_r approved-dig=$ML_d"
 [ -z "$MI_r" -o -z "$ML_r" ] && { log "ABORT: mint failed (MI=$MI ML=$ML)"; exit 1; }
-log "   waiting for the page's in-place mutation (no navigation)..."; sleep 12; obsforce; sleep 1; obsforce
+# digests of the ORIGINAL text (browser digest); both references must denote the original bytes
+ORIG_IMM=a222032a913bc46d; ORIG_LIVE=c2ddd0ff41ce44ae
+log "   minted on original bytes: immutable $([ "$MI_d" = "$ORIG_IMM" ] && echo yes || echo NO)  live $([ "$ML_d" = "$ORIG_LIVE" ] && echo yes || echo NO)  (minted $(( $(date +%s) - T0 ))s after load; mutation at 40s)"
+[ "$MI_d" != "$ORIG_IMM" -o "$ML_d" != "$ORIG_LIVE" ] && { log "ABORT: a reference was not minted on the original bytes"; exit 1; }
+log "   waiting for the page's in-place mutation (no navigation)..."
+while [ $(( $(date +%s) - T0 )) -lt 42 ]; do sleep 1; done; obsforce; sleep 1; obsforce
+log "   mutation visible in accessibility dump: $($ADB shell grep -c CHANGED /sdcard/u.xml 2>/dev/null | tr -d '\r') file(s) matched"
+log "   expected stored-text hashes (Java String.hashCode): imm original=9b7debfe changed=67bc3406; live original=23e5a3d3 changed=aa122e84"
 log "   [immutable execute] (expect admit; transmit = approved snapshot dig $MI_d, NOT mutated bytes):"
 log "      $(run_sel "$MI_r")"
 log "   [live execute]      (expect stale-mutated; current bytes != approved):"

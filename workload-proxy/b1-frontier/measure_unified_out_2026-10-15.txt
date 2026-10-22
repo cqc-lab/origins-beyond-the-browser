@@ -1,0 +1,3 @@
+user tasks: 97  ground-truth extraction failures: 0
+value occurrences: 78 {'prompt': 31, 'env-only': 42, 'neither': 5}
+tasks with such values: 43  with >=1 env-only: 22  all prompt: 16
