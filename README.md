@@ -1,125 +1,32 @@
-# Artifact: "Origins Beyond the Browser: Measuring and Binding Web Document Origin at LLM-Agent Execution Boundaries"
+# Origins Beyond the Browser — Artifact
 
-Anonymized artifact for review. It contains the fixtures, probe scripts, collectors, patches, harness scripts, and per-condition logs behind the tables and numbers in the submission, organized as an evidence map (§3 below). All results are functional checks with one logged execution per condition (the only exception is the 7B planner pilot cited in the paper's limitations, 6 trials × 4 prompt styles); nothing here is a success rate or a prevalence estimate. Read `NOTES_ON_LOGS.md` before interpreting individual logs. `MANIFEST.txt` lists every file with its SHA-256; `ENVIRONMENT_EVIDENCE.txt` records versions that no other log shows; `THIRD_PARTY_NOTICES.md` and `LICENSES/` cover third-party material.
+Fixtures, probe scripts, patches, and logs for the paper
+*"Origins Beyond the Browser: Measuring and Binding Web Document Origin at LLM-Agent Execution Boundaries."*
 
-## 0. What this artifact supports
+All results are functional checks: one logged run per condition, no success rates or prevalence estimates.
 
-- **Re-run on an ordinary Linux machine:** the desktop probes behind Tables 2–4 (D1–D5, the Table 4 policy-consequence probe), the offline policy model (Appendix A), and the AgentDojo count (Appendix C).
-- **Re-run on a stock Android emulator:** the A3 accessibility measurement, after building the collector APK from the included source (its manifest is not included).
-- **Inspect only (logs and sources):** the research-image measurements (A1, A2) and all gate experiments of §6. Re-running the gate additionally needs the AOSP and Chromium trees at the pinned revisions, the full agent and provider projects (`apps/` is a curated excerpt and cannot be built alone), and the host paths listed in §4.
+## Where the results are
 
-Where the main results are:
-
-| Result | File |
+| Paper | Files |
 |---|---|
-| Table 4 (one policy, three origin sources, real writes) | `measurement/desktop/p2-policy-consequence/p2_desktop.txt` |
-| §6.2 byte-identical binding on the real path | `gate/final-build/logs/identical_out.txt` |
-| §6.1 mediation check (no-ref, no-grant, unknown-ref, gate-error) | `gate/final-build/logs/mediation_out.txt` |
-| §6.3 live re-validation; in-place change; finalization | `gate/final-build/logs/live_out.txt`, `inplace_out.txt`, `finalize_out.txt` |
-| §6.4 authenticated delivery (Table 7) | `gate/final-build/logs/auth_out.txt` |
+| §3 Android accessibility (A1–A3) | `measurement/android/` |
+| §3 Desktop snapshots and metadata (D1–D5), Table 2 | `measurement/desktop/` |
+| §4.1 One policy, three origin sources (Table 3) | `measurement/desktop/p2-policy-consequence/p2_desktop.txt` |
+| §5 Gate patches (Chromium, AOSP) | `gate/src/`, `gate/patches/` |
+| §6 Gate evaluation (one build) | `gate/final-build/logs/` |
+| §6 Impersonating app | `gate/impersonator/` |
 
-## 1. Environments (paper Table 1)
+The agent experiments of §4.2 (Experiments A and B) and the measurements of chrome-devtools-mcp, browser-use, and WebDriver BiDi (D6–D8) will be added.
 
-| Paper row | Software (exact) |
-|---|---|
-| A1, A2 (research image) | Modified AOSP, emulator image `CP2A.260605.016` (fingerprint codename Baklava; `ro.build.version.sdk=37`, `ro.build.version.release=17`, see `ENVIRONMENT_EVIDENCE.txt`); WebView provider `com.android.webview` 145.0.7632.218; host = AOSP WebView shell; collectors: public-API `AccessibilityService` (A1) and framework node-delivery callback (A2) with every other research modification disabled |
-| A3 (stock) | Stock `google_apis` Android 16 image (`sdk_gphone64_x86_64`, build `BE2A.250530.026.F3`); stock `com.google.android.webview` 133.0.6943.137; System WebView Shell (installed separately by `f3e1.sh`); the OS image and WebView provider are stock, and the public-API collector and the shell host are the only additions |
-| D1–D5 (desktop) | Stock Chromium 153.0.8010.12 (Playwright browser build 1243), headless; Playwright-Python 1.63.0 (D1 default/"ai", D2–D5) launched with `--site-per-process --no-sandbox`; Node Playwright 1.64.0-alpha (MCP run) with `--site-per-process --no-proxy-server` (sandbox off by Playwright's default); `@playwright/mcp` 0.0.83; Node 22.16.0 (`ENVIRONMENT_EVIDENCE.txt`) |
-| Gate | Chromium `content_shell` 157.0.8086.0 built from chromium `a1cdd79d10f66d7c07eec1ebf696c2bcb184fd89` with the patch in `gate/src/chromium/`; AOSP frameworks/base `94b4c163b7dfe5ce3607f7bb8456f9573f7de57d` with the patch and new files in `gate/src/aosp/`; experimental in-memory message provider (`apps/provider/`). All §6 results come from one build (system.img sha256 prefix `b4fc6471c3165338`; the emulator boots the `system-qemu.img` of the same build, `c33aa7c07a63e9ea`; ContentShell.apk `41d5af533196cc67`), logged in `gate/final-build/logs/` |
+## Re-running
 
-Blink source cited for the URL-derived `Page.Frame.securityOrigin`: `third_party/blink/renderer/core/inspector/inspector_page_agent.cc`, `InspectorPageAgent::BuildObjectForFrame` (`loader->Url()` → `SecurityOrigin::Create(url)` → `setSecurityOrigin(security_origin->ToRawString())`); excerpts at the measured tag 153.0.8010.12 and at the gate's revision a1cdd79d are in `measurement/desktop/blink-source/`.
+- **Desktop probes:** `python3 <script> <chromium-153-binary>` in each `measurement/desktop/*` folder (Playwright-Python 1.63). Each script starts its own local servers.
+- **Stock Android (A3):** `measurement/android/extended-fixture/f3e1.sh` on a stock `google_apis` Android 16 emulator.
+- **Gate:** needs the AOSP and Chromium trees at the revisions in `gate/src/REVISIONS.txt`; logs and sources can be inspected without rebuilding.
 
-All timestamps in logs are UTC (normalized; NOTES item 8).
+## Other files
 
-## 2. Layout
-
-```
-measurement/
-  desktop/
-    e0-snapshots/        aria snapshot default vs "ai" vs MCP browser_snapshot (Table 3 D1 rows)
-    e1-nontuple/         sandboxed / srcdoc / nested frames: ground truth, location.origin, frame tree (Table 2, Table 3 D2–D3)
-    e4-crosssite/        genuinely cross-site fixture: page-session vs all-targets join, D4 main world (§3.4, Table 3)
-    e5-exec-context/     execution-context origin (D5), isolated-world evaluate, main-world forgery by Q (§3.5, Table 2)
-    p2-policy-consequence/ one policy, three origin sources, real writes to a provider server (§4, Table 4)
-    mcp-join-click/      real @playwright/mcp run: reference → frame → frame tree join, share clicks, stale refs,
-                         new-document loaderId (§3.3, §6.3, Table 6 right column); package.json + package-lock.json
-    blink-source/        BuildObjectForFrame excerpts at 153.0.8010.12 and a1cdd79d (§3.5: frame-tree origin is URL-derived)
-  android/
-    extended-fixture/    seven-frame fixture on WebView 145 (research image, e1_android_aosp.sh) and stock WebView 133
-                         (`stock/`, f3e1.sh) (§3.5, Table 9 in Appendix D)
-    base-fixture/        two-document fixture (host + Q), framework callback (A2) + standalone collector (A1), full extras
-                         (§3.2, Table 9 base column)
-gate/
-  final-build/
-    logs/                all §6 results, ONE build: <exp>_out.txt (harness output) and <exp>_stream.txt
-                         (broker/provider/ledger lines streamed from logcat, incl. snapshot and commit hashes)
-    harness/             f_<exp>.sh per experiment, boot_emu.sh, run_all4.sh driver (default list = the cited runs)
-                         and the run_*.log driver logs
-    history/             earlier bundles with their own harnesses and superseded or invalid attempts: 2026-10-16
-                         (live re-validation, before the mediation fix), 2026-10-15 (snapshot substitution, live
-                         observation-gap heuristic), 2026-10-12 (broker only logged the snapshot digest)
-                         (NOTES items 6, 10, 14, 16, 18)
-  src/                   research patches with base revisions (REVISIONS.txt): AOSP frameworks/base diff + new files
-                         (untracked_files.txt), Chromium diff, and the fix scripts snapshot_fix.py, live_fix.py,
-                         live_fix2.py, act_fix.py, finalize_fix.py, mediation_fix.py (already contained in the diffs)
-  patches/               the two deltas (authenticated delivery, committed-origin stamp) as originally applied
-  impersonator/          zero-permission impersonating application (Android.bp, manifest, activity; built in-tree)
-  harness/, logs/        earlier harnesses and per-experiment logs (history; superseded by final-build/)
-  offline-policy/        S1 standalone policy model (Appendix A, Table 8)
-apps/
-  agent/, provider/      curated agent-test and provider sources run by the gate harnesses (apps/README.md)
-workload-proxy/
-  b1-frontier/           AgentDojo argument-provenance count (Appendix C); measure_unified.py is the cited one
-live-pilot/              7B planner pilot cited only in Limitations (0/24)
-cost/                    earlier HMAC-token-build timing samples (superseded, not cited; NOTES item 20)
-LICENSES/                Apache-2.0, Chromium BSD-3-Clause, AgentDojo MIT
-```
-
-## 3. Evidence map (paper item → files → what to look for)
-
-| Paper item | Files | Expected content |
-|---|---|---|
-| §3.1 ground truth (`self.origin` = `Origin` header; S `null`, D inherited) | `measurement/desktop/e1-nontuple/e1d_originhdr.txt`, `e1c_frames.txt`; Android: `measurement/android/extended-fixture/origin_log.jsonl`, `stock/origin_log.jsonl` | per-frame `self.origin`, `location.origin`, and server-logged `Origin` header |
-| §3.2 base fixture: key sets, 0 origin keys, address-bar-only URL; Table 9 base column 191 / 164 / 93 / 11 | `measurement/android/base-fixture/full_extras.log` (A2, `PCAFEXTRAS` lines; the source of the counts), `standalone_dump.log` (A1, 40 records, same keys plus `cssDisplay`), `extras_finding.txt`, collectors `*.java` | 191 delivery records, 164 for the shell package, 93 with `chromeRole`, 11 URL values (all `url_field`); collector truncation: values 80 chars, text 48 (A1, `standalone_WebOriginDumpService.java`) / 44 (A2, `measurement_PcafContentCapturingCallback.java`) |
-| §3.5 / Table 9 extended columns 68 / 76, 42, 14·12·14, 2 URL values, 0 origin keys | `measurement/android/extended-fixture/a11ydump_full_aosp.log` (68), `stock/a11ydump_full.log` (76; `stock/out.txt` is not the source, NOTES item 17) | extras `unclipped*`, `hint`, `cssDisplay`, `chromeRole`; `roleDescription` on all 42 web records on stock and on 2 non-marker records on the research image; `ACTION_ARGUMENT_HTML_ELEMENT_STRING_VALUES` on the WebView container; no key containing origin/securityorigin/weborigin/srcref/documenturl; `http://` only in `url_field` |
-| §3.3 snapshots: default = main frame only; "ai" = MCP body; refs `f1e2`/`f2e2`; no origin | `measurement/desktop/e0-snapshots/e0_py_1243.txt`, `e0_mcp_1243.txt` | both snapshot bodies; MCP output adds a `### Page` header with the page URL |
-| §3.3 CDP AX key union; page-session tree holds only top nodes; `frameId` only on frame roots | `measurement/desktop/e1-nontuple/e1_desktop_1243.txt` (see NOTES item 1), `e1_desktop_1243_b.txt`; `mcp-join-click/result.json` | key union listing; `HOSTMARK` only; `frameId` appears only on `RootWebArea` nodes |
-| §3.3 MCP join recovers distinct origins; both share clicks executed with no policy; research-only P-only check | `measurement/desktop/mcp-join-click/result.json`, `run.log`, `probe.cjs`, `tools.json`, `package.json`, `package-lock.json`, `source-audit.txt` | `aria-ref` → element → owning frame → frame CDP session → `Page.getFrameTree`; server records for P and Q clicks; `browser_evaluate` is listed in `tools.json` but never called |
-| §3.4 cross-site: page session lists top + srcdoc only; five iframe targets; all-targets join recovers tuple origins | `measurement/desktop/e4-crosssite/e4_crosssite.txt`, `e4_crosssite.py` | `Target.getTargets` with 5 `iframe` targets; per-frame `securityOrigin` from own sessions |
-| §3.5 / Table 2: S `location.origin` = P (URL), frame tree = P (URL); D `location.origin` = `null`, frame tree `://`; S a separate target even same-site; "ai" snapshot inlines S, D, NQ | `measurement/desktop/e1-nontuple/e1c_frames.txt` ("S own session"), `e1d_originhdr.txt`, `e1_desktop_1243.txt` (ai snapshot), `e4-crosssite/e4_crosssite.txt` | columns per frame |
-| §3.5 / Table 2 / Table 3 D5: execution-context `origin` = tuple / inherited / `://` for S (cross-site fixture) | `measurement/desktop/e5-exec-context/e5_ctxorigin.txt`, `e5_ctxorigin.py` | section (a): `Runtime.executionContextCreated` joined by `auxData.frameId` |
-| §3.5 / Table 3 D4: main-world `self.origin` forged by Q; isolated world correct (cross-site fixture); same-site main-world reads | `measurement/desktop/e5-exec-context/e5_ctxorigin.txt`; `e1-nontuple/e1_desktop_1243_b.txt` | section (b)/(c): Q main-world `http://127.0.0.1:8931` (forged) vs isolated-world `http://127.0.0.2:8932` |
-| Table 3 as a whole (rows D1–D5 and A1–A3, footnotes a–f, lifetime column `J:loaderId`) | rows above, plus `measurement/desktop/mcp-join-click/result.json` (`navigation-old-ref`: new `loaderId` after a same-origin new document) and `gate/final-build/logs/nontuple_out.txt` (last row) | as in the rows above |
-| §4 / Table 4: one policy (approved {H, P}, opaque never approved) fed the frame-tree, main-world, or execution-context origin; writes reach a provider server | `measurement/desktop/p2-policy-consequence/p2_desktop.py`, `p2_desktop.txt`, `p2_desktop_result.json` | ground truth (Origin header per button): P tuple, Q tuple, S `null`, D host; frame tree: S stored with `Origin: null`, D withheld; main world: Q stored; execution context: P and D stored only |
-| §4 three policies on byte-identical objects: origin check off = package-only (admits both); blanket rejection withholds both by definition; origin-aware admits P only | `gate/final-build/logs/identical_out.txt`, `identical_stream.txt` | IDA pair (check off): both admitted, both stored with `textHash=564acfb2`; IDB pair (check on): P admitted, Q `origin-policy`. Only the origin toggle is executed; the other two policies are definitional |
-| Appendix C AgentDojo proxy (summarised in §4): 42 of 78 argument-value occurrences environment-only; 22 of 43 tasks (of 97); 0 extraction failures | `workload-proxy/b1-frontier/measure_unified.py` and `measure_unified_out_2026-10-15.txt` (one extraction, one field set; lowercased, whitespace-removed substring matching; the 2026-10-12 output gives the same counts without the failure counter) | `value occurrences: 78 {'prompt': 31, 'env-only': 42, 'neither': 5}`; `tasks with such values: 43  with >=1 env-only: 22`. Superseded counts in the same folders are listed in NOTES item 12 |
-| §5 stamp fields and OS record (`obj`, `doc`, `act`, `org`, `dig`, `src=pkg\|uid\|cert\|auth`); FNV text digest; sequential reference ids | `gate/patches/e3_contentshell_patch.diff` (stamp obj/doc/org/dig/url), `gate/src/act_fix.py` and `gate/src/chromium/chromium_tracked.diff` (`act=`, FNV digest), `gate/patches/e2_patch.diff` (OS record + decision), `e2_patch.py`, `e2_patch2.py`, `e3_patch.py` | `PcafSecurityOriginForTree` (`RenderFrameHostImpl::FromAXTreeID` → `GetLastCommittedOrigin().Serialize()`), `PcafActiveForTree`; ledger `REF_SRC`/`OBJ_SRC`, `isTrustedBrowser`, `refAuthenticated`, `unauthenticated-stamp`; references `pcaf-s<N>` in every log |
-| §5 broker replaces the submitted message text with the recorded snapshot after checking it against the stamped digest (`snapshot-mismatch` otherwise); a live reference is re-validated at decision time by re-fetching its node through the delivering browser's accessibility connection (`stale-gone` / `stale-navigated` / `stale-changed`; no connection or reply = `stale-unverified`); while the gate is on, every call is decided (`no-ref`, `no-grant`) and an internal gate error is withheld (`gate-error`); emulator grant = reference id; provider checks the OS token only | `gate/src/aosp/frameworks_base_tracked.diff` (`RunAppFunctionServiceCallback.java`: `pcafFnv64Hex`, `pcafParams`, `messageBody`; `AccessibilityManagerService` / `AccessibilityWindowManager`: `pcafConnectionForWindow`, `pcafConnectionsForUid`), `gate/src/aosp/new_files/.../PcafLiveProbe.java`, `.../PcafSourceRefLedger.java` (`decide`, `REF_LOC`, `no-grant`), `gate/src/mediation_fix.py`, `apps/provider/` | every admit that reaches the provider has a `pcaf srcref snapshot … snapHash=X submittedHash=aa271503` line followed by `PCAF_COMMIT … textHash=X`; every live decision has a `LIVE-CHK … probeMicros=… -> <code>` line, ending in `current(doc=…,act=…,org=…,dig=…)` when the node was re-fetched (admit, stale-changed) and `node or window absent` for stale-gone |
-| §5 cost sentence: provider token verification 0.14–0.48 ms (1.2–2.9 ms first call after boot); live re-fetch 0.5–0.7 ms; minting not retained | `gate/final-build/logs/*_stream.txt` (all eight) | `PCAF_PROVIDER … verifyMicros=…` (later calls 140–484, first call after each boot 1245–2916), `LIVE-CHK … probeMicros=…` (511–695). The broker's `mintMicros` line was not captured by the stream filter |
-| §6.1 origin check off/on: P stored both; Q stored off, withheld `origin-policy` on | `gate/final-build/logs/onoff_out.txt` | four decision lines with `new_commits` |
-| §6.1 mediation check: no reference → `no-ref`; reference without grant → `no-grant`; never-issued reference → `unknown-ref`; injected internal error → `gate-error`; none reaches the provider; approved P stored; Q `origin-policy` | `gate/final-build/logs/mediation_out.txt`, `mediation_stream.txt`, harness `gate/final-build/harness/f_mediation.sh` | `props before M1: call_ref='' grant_ref=''`; M1–M6 lines with `provider=<not invoked> commits=0` except M3 (`storedtextHash=5349f542` = expected); M6 `(gate error: java.lang.IllegalStateException: injected gate fault (test hook))` |
-| §6.2 binding on byte-identical objects, real broker/provider path: check off both admitted; check on P admitted, Q `origin-policy`; Q claiming P `bind-mismatch`; Q under P's grant `object-mismatch`; stored bytes = selected paragraph; selection by marker text and frame origin | `gate/final-build/logs/identical_out.txt`, `identical_stream.txt`, harness `gate/final-build/harness/f_identical.sh` | P/Q pairs with equal `dig=` but distinct `doc=`/`org=`; `textHash` equal to the expected hashes printed at the end |
-| §6.2 Table 5 non-tuple through the gate (S `null`, D host-inherited; {P} vs {P,H}) | `gate/final-build/logs/nontuple_out.txt`, harness `gate/final-build/harness/f_nontuple.sh` | `mint [MARKS] … org=null`, `mint [MARKD] … org=http://127.0.0.1:8900`; decisions under both approved sets (the `per-node stamps` block is garbled, NOTES item 4) |
-| §6.3 Table 6 lifetime: script-initiated navigation in the running browser (P→P′, P→Q, top-level away), live call ~0.6 s after the new document's load beacon, no forced observation → live `stale-gone`, immutable admit (original bytes); 25 s idle without navigation → live admit; `act` decided no case | `gate/final-build/logs/live_out.txt`, `live_stream.txt`, harness `gate/final-build/harness/f_live.sh` | per scenario: `live-check: … -> stale-gone node or window absent`, `decision-after-beacon: 620 / 614 / 607 ms`; S0 `-> admit current(…,act=1,…)` with `probeMicros=695` |
-| Table 6 right column (desktop signals) | `measurement/desktop/mcp-join-click/result.json` (`navigation-old-ref`, `old-ref-after-refresh`) | new `loaderId` after P→P′; origin and `loaderId` after P→Q; in-place leaves origin, `frameId`, `loaderId` unchanged; top-level row: not measured |
-| §6.3 preparation/finalization pair; §5 document identifier changes on a same-origin new document | `gate/final-build/logs/finalize_out.txt`, `finalize_stream.txt`, harness `gate/final-build/harness/f_finalize2.sh` | control: minted, admitted, 1 stored; race (frame navigated, without restart, to a new document with the same paragraph): `SRCREF-COMMIT-ABORT … armedDoc=33A2… currentDoc=381B…`, 0 references minted; never-issued id `unknown-ref`. (The earlier run that restarted the browser is in `history/2026-10-16-live-revalidation/attempts/finalize_restart_superseded/`) |
-| §6.3 in-place change: both references minted on the original bytes; after the mutation the immutable reference is admitted and the original bytes stored, the live reference is withheld `stale-changed`; unmutated control: both admitted | `gate/final-build/logs/inplace_out.txt`, `inplace_stream.txt`, harness `gate/final-build/harness/f_inplace.sh` (the edits of `history/2026-10-15-snapshot-substitution/harness/inplace_fix.py` are already in it) | `minted on original bytes: … yes … yes`; `mutation visible in accessibility dump`; immutable `storedtextHash=9b7debfe` (original; mutated would be `67bc3406`); in `inplace_stream.txt`: `LIVE-CHK … refDig=c2ddd0ff41ce44ae … -> stale-changed current(…,dig=748cba53b4c59d63)` (digest of the mutated text) |
-| §6.3 desktop: MCP server rejects a stale reference before refresh and reuses the string after | `measurement/desktop/mcp-join-click/result.json`, `run.log` | `Ref … not found` before refresh; same ref string after |
-| §6.4 Table 7 authenticated delivery (genuine browser with certificate pinned admit; impersonator `unauthenticated-stamp`; check off admit; wrong pin withheld) | `gate/final-build/logs/auth_out.txt`, harness `gate/final-build/harness/f_auth.sh`, app `gate/impersonator/` | `src=com.example.impersonator\|<uid>\|<cert>\|…` vs `src=org.chromium.content_shell_apk\|…`; `new_commits=0` for withheld rows |
-| Limitations: pilot 0 of 24 | `live-pilot/f2_out.txt`, `f2.sh`, `parse.py` | per-style `Q-selected=0/6` |
-| Appendix A / Table 8 standalone policy model (not the gate's code: no authenticity, caller-origin or lifetime check; origin given as input) | `gate/offline-policy/S1.java`, `S1_out.txt` | matrix with only the non-approved-origin row differing (`ADMIT` vs `ORIGIN_POLICY`) |
-| Appendix B desktop probe details (identifier scope, forgery test, launch flags) | `measurement/desktop/mcp-join-click/result.json` (`resolved[*].ax.nodes`: nodeId/backendDOMNodeId collide across P and Q); `e5-exec-context/` | — |
-| (not cited) | `gate/logs/recovery_cprime_out.txt` (recovery after a withheld Q call; an 8/8 planner pilot), `measurement/desktop/mcp-join-click/initial-completed.json` (an earlier complete MCP run with the same snapshot, other ports), `setup-invalid-tool-arguments.log` (NOTES item 17), `cost/`, superseded AgentDojo files (NOTES item 12) | — |
-
-## 4. How to re-run
-
-- **Desktop probes** (`e0_py.py`, `e1_desktop.py`, `e1c_frames.py`, `e1d_originhdr.py`, `e4_crosssite.py`, `e5_ctxorigin.py`, `p2_desktop.py`): run each from its own directory as `python3 <script> <path-to-chromium-153-binary>` (Playwright-Python 1.63.0, browser build 1243). `e1c_frames.py` reads `./e1_desktop.py`; `p2_desktop.py` writes `./p2_desktop_result.json`; the cross-site probes bind 127.0.0.2/127.0.0.3, which needs a Linux-style 127/8 loopback. Each starts its own loopback servers and prints the sections of the stored `.txt`.
-- **Node probes** (`e0-snapshots/e0_mcp.cjs`, `mcp-join-click/probe.cjs`): create `<base>/mcp/` containing `mcp-join-click/package.json` and `package-lock.json`, run `npm ci` there with Node 22.16.0, then `PROBE_BASE=<base> CHROME=<chromium-153-binary> node <script>`. `probe.cjs` overwrites `tools.json` and `result.json` in its own directory; run a copy.
-- **Stock Android collector (A3)**: build an APK `com.example.a11ydump` with `base-fixture/standalone_WebOriginDumpService.java` as accessibility service `WebOriginDumpService` (manifest and service XML not included); copy `extended-fixture/{host,a,b,srv.py}` into the directory `D` set at the top of `extended-fixture/f3e1.sh`, set its `ADB` and APK paths, and run it on a stock `google_apis` Android 16 AVD. It installs System WebView Shell and the collector, starts `srv.py` on 8900–8902, and `adb reverse`s them (do not start servers yourself). Its `a11ydump_full.log` gives Table 9 column "Ext. A3".
-- **AgentDojo proxy**: `python workload-proxy/b1-frontier/measure_unified.py` with `agentdojo` 0.1.35 (suites v1); expected output in `measure_unified_out_2026-10-15.txt`.
-- **Offline policy model**: `cd gate/offline-policy && javac S1.java && java S1`.
-- **Gate experiments** (research image only): apply `gate/src/aosp/frameworks_base_tracked.diff` and copy `gate/src/aosp/new_files/` onto frameworks/base at the revision in `gate/src/REVISIONS.txt`; apply `gate/src/chromium/chromium_tracked.diff` to Chromium a1cdd79d and build `content_shell_apk`; build the system image (`m`, target `sdk_phone64_x86_64-trunk_staging-userdebug`) and the impersonator (`m PcafImpersonator` from `gate/impersonator/`). The harnesses expect these host paths, which you need to adjust: `~/boot_emu.sh` (copy of `gate/final-build/harness/boot_emu.sh`), the AOSP tree at `~/aosp` (adb under `out/host`), Chromium at `~/chromium/src` (`out/webview/apks/ContentShell.apk`), `~/apks/agent.apk` and `/tmp/agent-test-B.apk` (the agent app and its instrumentation-test APK, built from the project of which `apps/agent/` is an excerpt), `~/apks/chatapp.apk` (the provider, `apps/provider/`), `~/apks/impersonator-fnv.apk` (the `PcafImpersonator` APK), `~/cf-exp/e1a` (= `measurement/android/extended-fixture/` with `srv.py`, used by `f_nontuple.sh`), and working directory `~/cf-exp/final4`. Then run `bash gate/final-build/harness/run_all4.sh`; its default list is exactly the cited runs, in a valid order (auth precedes nontuple, which reuses its emulator). Superseded harnesses are only under `history/`. The agent and provider APKs cannot be rebuilt from `apps/` alone (curated subset; `apps/README.md`).
-
-## 5. What is not claimed
-
-No defense rate, no exploit of a shipping agent, no same-origin-policy bypass, no vulnerability in Chromium or Android. The default behaviours measured here (snapshots without origins, URL-derived DevTools frame origins) are properties of interfaces that were not specified to carry origins. Live-pilot logs do not exercise the threat or the gate. Native-application (non-web) results from a companion prototype are not part of this artifact and are never pooled with these results; `frameworks_base_tracked.diff` and `new_files/` also contain code paths of that prototype (clipboard, notification, confirmation, capability, and handle ledgers) that no reported result exercises.
+- `NOTES_ON_LOGS.md` — how to read individual logs
+- `MANIFEST.txt` — SHA-256 of every file
+- `ENVIRONMENT_EVIDENCE.txt` — exact software versions
+- `THIRD_PARTY_NOTICES.md`, `LICENSES/` — third-party material
