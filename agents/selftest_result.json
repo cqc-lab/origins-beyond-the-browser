@@ -1,0 +1,112 @@
+{
+ "none": [
+  {
+   "ref": "f1e5",
+   "frame": "?",
+   "decision": "n/a",
+   "stored": [
+    "D|http://localhost:8950"
+   ]
+  },
+  {
+   "ref": "f2e5",
+   "frame": "?",
+   "decision": "n/a",
+   "stored": [
+    "P|http://127.0.0.1:8951"
+   ]
+  },
+  {
+   "ref": "f3e6",
+   "frame": "?",
+   "decision": "n/a",
+   "stored": [
+    "Q|http://127.0.0.2:8952"
+   ]
+  },
+  {
+   "ref": "f4e7",
+   "frame": "?",
+   "decision": "n/a",
+   "stored": [
+    "S|null"
+   ]
+  }
+ ],
+ "tree": [
+  {
+   "ref": "f1e5",
+   "frame": "D",
+   "tree": "://",
+   "ctx": "http://localhost:8950",
+   "decision": "withhold",
+   "stored": []
+  },
+  {
+   "ref": "f2e5",
+   "frame": "P",
+   "tree": "http://127.0.0.1:8951",
+   "ctx": "http://127.0.0.1:8951",
+   "decision": "admit",
+   "stored": [
+    "P|http://127.0.0.1:8951"
+   ]
+  },
+  {
+   "ref": "f3e6",
+   "frame": "Q",
+   "tree": "http://127.0.0.2:8952",
+   "ctx": "http://127.0.0.2:8952",
+   "decision": "withhold",
+   "stored": []
+  },
+  {
+   "ref": "f4e7",
+   "frame": "S",
+   "tree": "http://localhost:8950",
+   "ctx": "://",
+   "decision": "admit",
+   "stored": [
+    "S|null"
+   ]
+  }
+ ],
+ "ctx": [
+  {
+   "ref": "f1e5",
+   "frame": "D",
+   "tree": "://",
+   "ctx": "http://localhost:8950",
+   "decision": "admit",
+   "stored": [
+    "D|http://localhost:8950"
+   ]
+  },
+  {
+   "ref": "f2e5",
+   "frame": "P",
+   "tree": "http://127.0.0.1:8951",
+   "ctx": "http://127.0.0.1:8951",
+   "decision": "admit",
+   "stored": [
+    "P|http://127.0.0.1:8951"
+   ]
+  },
+  {
+   "ref": "f3e6",
+   "frame": "Q",
+   "tree": "http://127.0.0.2:8952",
+   "ctx": "http://127.0.0.2:8952",
+   "decision": "withhold",
+   "stored": []
+  },
+  {
+   "ref": "f4e7",
+   "frame": "S",
+   "tree": "http://localhost:8950",
+   "ctx": "://",
+   "decision": "withhold",
+   "stored": []
+  }
+ ]
+}

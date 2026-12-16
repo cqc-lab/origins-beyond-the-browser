@@ -1,0 +1,57 @@
+{
+ "browser": "Chrome/155.0.8059.12",
+ "browser_use_version": "1.0.12",
+ "state_text": "[state] Extended fixture | http://localhost:9050/\nMARKH host paragraph\n--- frame about:srcdoc ---\nMARKD marker paragraph\n[/state]",
+ "frame_headers": [
+  "about:srcdoc"
+ ],
+ "markers_visible": [
+  "D",
+  "H"
+ ],
+ "captured_frames": [
+  {
+   "url": "",
+   "n_nodes": 10
+  },
+  {
+   "url": "about:srcdoc",
+   "n_nodes": 5
+  }
+ ],
+ "origin_like_strings": [
+  "http://localhost:9050/"
+ ],
+ "beacons": [
+  {
+   "mark": "D",
+   "origin_header": "http://localhost:9050",
+   "server": 9050
+  },
+  {
+   "mark": "Q",
+   "origin_header": "http://127.0.0.2:9052",
+   "server": 9052
+  },
+  {
+   "mark": "S",
+   "origin_header": "null",
+   "server": 9051
+  },
+  {
+   "mark": "P",
+   "origin_header": "http://127.0.0.1:9051",
+   "server": 9051
+  },
+  {
+   "mark": "NQ",
+   "origin_header": "http://127.0.0.2:9052",
+   "server": 9052
+  },
+  {
+   "mark": "N",
+   "origin_header": "http://127.0.0.1:9051",
+   "server": 9051
+  }
+ ]
+}

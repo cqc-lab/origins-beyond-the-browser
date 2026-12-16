@@ -1,0 +1,193 @@
+{
+ "same_site": true,
+ "capabilities_browserVersion": null,
+ "rows": [
+  {
+   "context_url": "http://localhost:9050/",
+   "realm_origin": "http://localhost:9050",
+   "type": "window"
+  },
+  {
+   "context_url": "about:srcdoc",
+   "realm_origin": "http://localhost:9050",
+   "type": "window"
+  },
+  {
+   "context_url": "http://localhost:9051/p",
+   "realm_origin": "http://localhost:9051",
+   "type": "window"
+  },
+  {
+   "context_url": "http://localhost:9052/q",
+   "realm_origin": "http://localhost:9052",
+   "type": "window"
+  },
+  {
+   "context_url": "http://localhost:9051/s",
+   "realm_origin": "null",
+   "type": "window"
+  },
+  {
+   "context_url": "http://localhost:9051/n",
+   "realm_origin": "http://localhost:9051",
+   "type": "window"
+  },
+  {
+   "context_url": "http://localhost:9052/nq",
+   "realm_origin": "http://localhost:9052",
+   "type": "window"
+  }
+ ],
+ "beacons": [
+  {
+   "mark": "D",
+   "origin_header": "http://localhost:9050",
+   "server": 9050
+  },
+  {
+   "mark": "P",
+   "origin_header": "http://localhost:9051",
+   "server": 9051
+  },
+  {
+   "mark": "Q",
+   "origin_header": "http://localhost:9052",
+   "server": 9052
+  },
+  {
+   "mark": "S",
+   "origin_header": "null",
+   "server": 9051
+  },
+  {
+   "mark": "NQ",
+   "origin_header": "http://localhost:9052",
+   "server": 9052
+  },
+  {
+   "mark": "N",
+   "origin_header": "http://localhost:9051",
+   "server": 9051
+  }
+ ],
+ "raw_tree": [
+  {
+   "children": [
+    {
+     "children": null,
+     "client_window": "228129618",
+     "context": "7563D3792138651A9A895F413D418CB7",
+     "original_opener": null,
+     "url": "http://localhost:9051/p",
+     "user_context": "default",
+     "parent": null
+    },
+    {
+     "children": null,
+     "client_window": "228129618",
+     "context": "3CE8CF6BE5CDBD3B23DEB7DCBC4BC2ED",
+     "original_opener": null,
+     "url": "http://localhost:9052/q",
+     "user_context": "default",
+     "parent": null
+    },
+    {
+     "children": null,
+     "client_window": "228129618",
+     "context": "48950B83A34A9DCB94A73130C413F9C6",
+     "original_opener": null,
+     "url": "http://localhost:9051/s",
+     "user_context": "default",
+     "parent": null
+    },
+    {
+     "children": null,
+     "client_window": "228129618",
+     "context": "D30E0DBFC14CD2B8AD351A58D3169E38",
+     "original_opener": null,
+     "url": "about:srcdoc",
+     "user_context": "default",
+     "parent": null
+    },
+    {
+     "children": [
+      {
+       "children": null,
+       "client_window": "228129618",
+       "context": "2E00BBAA5AE909AFA15F2DFF8E68165D",
+       "original_opener": null,
+       "url": "http://localhost:9052/nq",
+       "user_context": "default",
+       "parent": null
+      }
+     ],
+     "client_window": "228129618",
+     "context": "8CECB299349FFE4614ABC13F5C5C911F",
+     "original_opener": null,
+     "url": "http://localhost:9051/n",
+     "user_context": "default",
+     "parent": null
+    }
+   ],
+   "client_window": "228129618",
+   "context": "5F8DE6123DF1A93A32922D7BE45F5510",
+   "original_opener": null,
+   "url": "http://localhost:9050/",
+   "user_context": "default",
+   "parent": null
+  }
+ ],
+ "raw_realms": {
+  "realms": [
+   {
+    "context": "5F8DE6123DF1A93A32922D7BE45F5510",
+    "origin": "http://localhost:9050",
+    "realm": "-4688121795019831878.-4474068240503299743",
+    "type": "window",
+    "userContext": "default"
+   },
+   {
+    "context": "D30E0DBFC14CD2B8AD351A58D3169E38",
+    "origin": "http://localhost:9050",
+    "realm": "-1548775917835884237.-3308316624632579062",
+    "type": "window",
+    "userContext": "default"
+   },
+   {
+    "context": "7563D3792138651A9A895F413D418CB7",
+    "origin": "http://localhost:9051",
+    "realm": "-7578964653101739590.-8777773625034360177",
+    "type": "window",
+    "userContext": "default"
+   },
+   {
+    "context": "3CE8CF6BE5CDBD3B23DEB7DCBC4BC2ED",
+    "origin": "http://localhost:9052",
+    "realm": "-279204538394317322.20110988942829548",
+    "type": "window",
+    "userContext": "default"
+   },
+   {
+    "context": "48950B83A34A9DCB94A73130C413F9C6",
+    "origin": "null",
+    "realm": "-103412486746161989.7409476044105353594",
+    "type": "window",
+    "userContext": "default"
+   },
+   {
+    "context": "8CECB299349FFE4614ABC13F5C5C911F",
+    "origin": "http://localhost:9051",
+    "realm": "8371155227239555917.4045377086481055097",
+    "type": "window",
+    "userContext": "default"
+   },
+   {
+    "context": "2E00BBAA5AE909AFA15F2DFF8E68165D",
+    "origin": "http://localhost:9052",
+    "realm": "-3070774836889036560.-8205997072986210884",
+    "type": "window",
+    "userContext": "default"
+   }
+  ]
+ }
+}

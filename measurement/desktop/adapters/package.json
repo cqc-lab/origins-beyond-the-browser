@@ -1,0 +1,1 @@
+{ "name": "www876-adapters", "private": true, "dependencies": { "chrome-devtools-mcp": "latest", "@modelcontextprotocol/sdk": "^1.32.1" } }

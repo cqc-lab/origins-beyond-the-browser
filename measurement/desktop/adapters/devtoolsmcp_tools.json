@@ -1,0 +1,166 @@
+[
+ {
+  "name": "list_pages",
+  "description": "Get a list of pages open in the browser.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true
+  }
+ },
+ {
+  "name": "navigate_page",
+  "description": "Go to a URL, or back, forward, or reload. Use project URL if not specified otherwise.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "pageId": {
+     "type": "number",
+     "description": "Targets a specific page by ID."
+    },
+    "type": {
+     "description": "Navigate the page by URL, back or forward in history, or reload.",
+     "type": "string",
+     "enum": [
+      "url",
+      "back",
+      "forward",
+      "reload"
+     ]
+    },
+    "url": {
+     "description": "Target URL (only type=url)",
+     "type": "string"
+    },
+    "ignoreCache": {
+     "description": "Whether to ignore cache on reload.",
+     "type": "boolean"
+    },
+    "handleBeforeUnload": {
+     "description": "Whether to auto accept or beforeunload dialogs triggered by this navigation. Default is accept.",
+     "type": "string",
+     "enum": [
+      "accept",
+      "dismiss"
+     ]
+    },
+    "initScript": {
+     "description": "A JavaScript script to be executed on each new document before any other scripts for the next navigation.",
+     "type": "string"
+    },
+    "timeout": {
+     "description": "Maximum wait time in milliseconds. If set to 0, the default timeout will be used.",
+     "type": "integer",
+     "minimum": -9007199254740991,
+     "maximum": 9007199254740991
+    }
+   },
+   "required": [
+    "pageId"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false
+  }
+ },
+ {
+  "name": "new_page",
+  "description": "Open a new tab and load a URL. Use project URL if not specified otherwise.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "url": {
+     "type": "string",
+     "description": "URL to load in a new page."
+    },
+    "background": {
+     "description": "Whether to open the page in the background without bringing it to the front. Default is false (foreground).",
+     "type": "boolean"
+    },
+    "isolatedContext": {
+     "description": "If specified, the page is created in an isolated browser context with the given name. Pages in the same browser context share cookies and storage. Pages in different browser contexts are fully isolated (useful for clean-slate testing of cookies and authentication).",
+     "type": "string"
+    },
+    "timeout": {
+     "description": "Maximum wait time in milliseconds. If set to 0, the default timeout will be used.",
+     "type": "integer",
+     "minimum": -9007199254740991,
+     "maximum": 9007199254740991
+    }
+   },
+   "required": [
+    "url"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false
+  }
+ },
+ {
+  "name": "select_page",
+  "description": "Select a page as a context for future tool calls.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "pageId": {
+     "type": "number",
+     "description": "The ID of the page to select. Call list_pages to get available pages."
+    },
+    "bringToFront": {
+     "description": "Whether to focus the page and bring it to the top.",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "pageId"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true
+  }
+ },
+ {
+  "name": "take_snapshot",
+  "description": "Take a text snapshot of the target page based on the a11y tree. The snapshot lists page elements along with a unique\nidentifier (uid). Always use the latest snapshot. Prefer taking a snapshot over taking a screenshot. The snapshot indicates the element selected\nin the DevTools Elements panel (if any).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "pageId": {
+     "type": "number",
+     "description": "Targets a specific page by ID."
+    },
+    "selector": {
+     "description": "Return the accessibility subtree of the first main-frame element matching a Puppeteer selector (CSS, ::-p-text, ::-p-xpath, or >>>). Omit for the whole page. Returns an error if the element or its accessibility content is missing.",
+     "type": "string",
+     "minLength": 1
+    },
+    "verbose": {
+     "description": "Whether to include all possible information available in the full a11y tree. Default is false.",
+     "type": "boolean"
+    },
+    "filePath": {
+     "description": "The absolute path, or a path relative to the current working directory, to save the snapshot to instead of attaching it to the response.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "pageId"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false
+  }
+ }
+]
